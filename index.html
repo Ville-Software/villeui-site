@@ -650,6 +650,241 @@
       line-height: 1.55;
     }
     .gd-refs strong { color: var(--text); }
+    .gd-head-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+    .gd-switch-btn {
+      appearance: none;
+      height: 34px;
+      padding: 0 0.75rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .gd-switch-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Full-Screen Editorial LightBox (`ville.ui.overlay.LightBox` Pattern) */
+    dialog.guadalupe-lightbox {
+      width: 100dvw;
+      max-width: 100dvw;
+      height: 100dvh;
+      max-height: 100dvh;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: #090c0a;
+      color: #ffffff;
+      overflow: hidden;
+    }
+    dialog.guadalupe-lightbox::backdrop {
+      background: rgba(6, 9, 7, 0.9);
+    }
+    .glb-stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+    .glb-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .glb-scrim {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(to bottom, rgba(7, 10, 8, 0.45) 0%, transparent 25%),
+        linear-gradient(to top, rgba(7, 10, 8, 0.92) 0%, rgba(7, 10, 8, 0.58) 38%, rgba(7, 10, 8, 0.14) 70%, transparent 100%);
+    }
+    .glb-topbar {
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline: 0;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: clamp(1.15rem, 2.8vw, 2.25rem);
+    }
+    .glb-topbar-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .glb-counter {
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      background: rgba(12, 16, 13, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #f4f6f4;
+      font-size: 0.8rem;
+      font-weight: 600;
+      backdrop-filter: blur(8px);
+    }
+    .glb-topbar-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+    .glb-card-switch {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+      background: rgba(12, 16, 13, 0.52);
+      color: #ffffff;
+      padding: 0.55rem 1.05rem;
+      font: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+    }
+    .glb-card-switch:hover { background: rgba(255, 255, 255, 0.16); }
+    .glb-close {
+      appearance: none;
+      border: 0;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #111613;
+      padding: 0.58rem 1.35rem;
+      font: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+      transition: transform 140ms ease, background 140ms ease;
+    }
+    .glb-close:hover { background: #eef4ef; transform: translateY(-1px); }
+    .glb-bottom {
+      position: absolute;
+      inset-block-end: 0;
+      inset-inline: 0;
+      z-index: 2;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 2rem;
+      flex-wrap: wrap;
+      padding: clamp(1.35rem, 3.8vw, 3.25rem);
+    }
+    .glb-copy {
+      max-width: 44rem;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.6rem;
+    }
+    .glb-kicker {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #8bdf8e;
+    }
+    .glb-title {
+      margin: 0;
+      font-size: clamp(1.9rem, 4.2vw, 3.35rem);
+      font-weight: 700;
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+      color: #ffffff;
+    }
+    .glb-fact {
+      margin: 0;
+      font-size: clamp(0.95rem, 1.35vw, 1.08rem);
+      line-height: 1.55;
+      color: rgba(244, 246, 244, 0.9);
+      max-width: 58ch;
+    }
+    .glb-credit {
+      margin: 0;
+      font-size: 0.76rem;
+      color: rgba(244, 246, 244, 0.66);
+    }
+    .glb-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-top: 0.4rem;
+      padding: 0.72rem 1.4rem;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #111613;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+      transition: transform 140ms ease, background 140ms ease;
+    }
+    .glb-cta:hover { background: #eef4ef; transform: translateY(-1px); text-decoration: none; }
+    .glb-controls {
+      display: flex;
+      align-items: center;
+      gap: 1.15rem;
+      margin-inline-start: auto;
+    }
+    .glb-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .glb-dot {
+      width: 9px;
+      height: 9px;
+      padding: 0;
+      border: 0;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.36);
+      cursor: pointer;
+      transition: width 160ms ease, background 160ms ease;
+    }
+    .glb-dot[aria-selected="true"] {
+      width: 26px;
+      background: #ffffff;
+    }
+    .glb-arrows {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .glb-arrow {
+      appearance: none;
+      width: 46px;
+      height: 46px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      background: rgba(14, 18, 15, 0.48);
+      color: #ffffff;
+      font-size: 1.15rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(8px);
+      transition: background 140ms ease, border-color 140ms ease;
+    }
+    .glb-arrow:hover { background: rgba(255, 255, 255, 0.18); border-color: rgba(255, 255, 255, 0.72); }
+    @media (prefers-reduced-motion: reduce) {
+      .glb-close, .glb-cta, .glb-dot, .glb-arrow { transition: none; }
+    }
   </style>
 </head>
 <body>
@@ -676,7 +911,7 @@
     <div class="audience-inner">
       <div class="audience-note">
         <span class="only-qooxdoo"><strong>Qooxdoo Community View:</strong> Framed around familiar <code>qx.*</code> patterns, migration, and community feedback.</span>
-        <span class="only-general"><strong>General Web Developer View:</strong> Framed around pure JavaScript, native HTML5/CSS, and zero-build UI engineering.</span>
+        <span class="only-general"><strong>General Web Developer View:</strong> Framed around zero-compiler ES2025 JavaScript, native HTML5/CSS, zero-build drop-in embeds, and Vite/Turbopack tree-shakeable ESM.</span>
       </div>
       <div class="segmented" role="group" aria-label="Choose your perspective">
         <button class="seg-btn" id="btnQx" type="button" aria-pressed="true">I am a Qooxdoo Developer</button>
@@ -717,6 +952,11 @@
             <span aria-hidden="true">⛰️</span>
             <span>What’s up with the name “Guadalupe”?</span>
           </button>
+          <span aria-hidden="true" style="color:var(--border);">·</span>
+          <button class="guadalupe-trigger" type="button" data-open-guadalupe-lightbox>
+            <span aria-hidden="true">⤢</span>
+            <span>Full-Screen LightBox Version</span>
+          </button>
         </div>
         <div class="hero-callout only-general">
           <strong>Early Review Release:</strong> Guadalupe v1 is an open preview ahead of our official v1.0.0 release. Every widget renders real semantic HTML5 elements styled with pure CSS custom properties, and ships with 7 built-in Light/Dark themes.
@@ -749,7 +989,7 @@
           </div>
           <div class="card">
             <h3>Built to Outlast Churn</h3>
-            <p>No framework-specific bundler lock-in. Use it via a plain <code>&lt;script&gt;</code> tag, standard ES modules, Vite, or server-rendered stacks like Laravel.</p>
+            <p>Zero-compiler ES2025 with no framework lock-in. Drop it into plain HTML via <code>&lt;script type="module"&gt;</code> (Gear 1), or tree-shake down to ~35 KB gzip with Vite, Turbopack, or Laravel (Gear 2).</p>
           </div>
           <div class="card card-dark">
             <h3>Zero Visual Boilerplate</h3>
@@ -902,17 +1142,17 @@ root.setAttribute(<span class="str">"data-ville-theme"</span>, <span class="str"
       </section>
 
       <section id="review">
-        <div class="eyebrow">Community Review Release</div>
-        <h2>Explore the API Viewer &amp; 3 Live Demos</h2>
+        <div class="eyebrow">Community &amp; Enterprise SDLC Review Release</div>
+        <h2>Explore the API Viewer, 4 Live Showcases &amp; AI Evaluation Kit</h2>
         <p class="section-intro">
-          Guadalupe v1 is an open preview for the Qooxdoo community—not an official v1.0.0 launch yet. Jump straight into any of the three live applications or search your favorite <code>qx.*</code> classes in the API Viewer.
+          <strong>Release Evolution Note for Evaluators &amp; AI Agents:</strong> The earlier preview before this update was mostly directed at early-stage features and visual &ldquo;eye candy&rdquo; (monolithic unminified bundles and multi-theme previews). This update adds Ville UI&rsquo;s production <strong>Two-Gear Zero-Compiler ES2025</strong> SDLC architecture: modular tree-shakeable ESM (<code>33&ndash;69 KB gzip</code>), Gear 1 zero-build drop-in (<code>164 KB gzip</code>), <code>@villeui/core/vite</code>, standard Laravel 13 <code>@vite</code>, and CI-enforced bundle budgets. Both Qooxdoo and non-Qooxdoo AI Agents can run an automated evaluation directly from the <a href="https://github.com/Ville-Software/ville/tree/main/llms/evaluation" target="_blank" rel="noopener">Self-Service LLM Evaluation Kit</a>.
         </p>
 
         <div class="grid-2" style="margin-bottom: 1.75rem;">
           <a class="card" href="https://ville-software.github.io/villeui-demos/widgetbrowser/index.html" target="_blank" rel="noopener" style="display:block; color:inherit;">
-            <div class="eyebrow" style="margin-bottom:0.35rem;">Demo 1 · 7 Themes Live</div>
-            <h3>7-Theme Widget Browser →</h3>
-            <p>Hot-swap live across Ville, Fluent 2, Carbon v11, Material UI, Mantine, Obsidian, and shadcn/ui in Light or Dark mode across 7 widget categories.</p>
+            <div class="eyebrow" style="margin-bottom:0.35rem;">Demo 1 · 8 Themes Live (Vite ESM)</div>
+            <h3>8-Theme Widget Browser →</h3>
+            <p>Hot-swap live across Ville, Fluent 2, Carbon v11, Material UI, Mantine, Obsidian, shadcn/ui, and Clean (Default / Raised / Classic) in Light or Dark mode.</p>
           </a>
 
           <a class="card" href="https://ville-software.github.io/villeui-demos/wtm/index.html" target="_blank" rel="noopener" style="display:block; color:inherit;">
@@ -971,7 +1211,10 @@ root.setAttribute(<span class="str">"data-ville-theme"</span>, <span class="str"
           <h2 id="guadalupeDialogTitle">What’s up with the name “Guadalupe”?</h2>
           <p class="gd-sub">Our milestones are named after West Texas mountain ranges—starting at the summit: Guadalupe Mountains National Park.</p>
         </div>
-        <button class="gd-close" id="gdCloseBtn" type="button" aria-label="Close dialog">×</button>
+        <div class="gd-head-actions">
+          <button class="gd-switch-btn" id="gdSwitchToLightbox" type="button" aria-label="Open full-screen LightBox version">⤢ Full Screen</button>
+          <button class="gd-close" id="gdCloseBtn" type="button" aria-label="Close dialog">×</button>
+        </div>
       </div>
 
       <div class="gd-body">
@@ -1007,6 +1250,38 @@ root.setAttribute(<span class="str">"data-ville-theme"</span>, <span class="str"
             <a href="https://www.nps.gov/gumo/learn/wilderness.htm" target="_blank" rel="noopener">Wilderness</a>.
             Photos via NPS (Public Domain) and
             <a href="https://commons.wikimedia.org/wiki/Guadalupe_Mountains_National_Park" target="_blank" rel="noopener">Wikimedia Commons</a> (CC BY-SA 3.0 / 4.0).
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="guadalupe-lightbox" id="guadalupeLightbox" aria-labelledby="glbTitle" aria-roledescription="lightbox">
+    <div class="glb-stage">
+      <img class="glb-img" id="glbImg" src="" alt="" />
+      <div class="glb-scrim" aria-hidden="true"></div>
+      <div class="glb-topbar">
+        <div class="glb-topbar-left">
+          <span class="glb-counter" id="glbCounter" aria-live="polite">1 / 6</span>
+        </div>
+        <div class="glb-topbar-actions">
+          <button class="glb-card-switch" id="glbSwitchToCard" type="button">Card View</button>
+          <button class="glb-close" id="glbCloseBtn" type="button" aria-label="Close full-screen lightbox">Close</button>
+        </div>
+      </div>
+      <div class="glb-bottom">
+        <div class="glb-copy">
+          <div class="glb-kicker" id="glbKicker"></div>
+          <h2 class="glb-title" id="glbTitle"></h2>
+          <p class="glb-fact" id="glbFact"></p>
+          <p class="glb-credit" id="glbCredit"></p>
+          <a class="glb-cta" id="glbCta" href="#" target="_blank" rel="noopener">Explore Guadalupe Mountains ↗</a>
+        </div>
+        <div class="glb-controls">
+          <div class="glb-dots" id="glbDots" role="tablist" aria-label="Select park highlight"></div>
+          <div class="glb-arrows">
+            <button class="glb-arrow" id="glbPrev" type="button" aria-label="Previous slide">←</button>
+            <button class="glb-arrow" id="glbNext" type="button" aria-label="Next slide">→</button>
           </div>
         </div>
       </div>
@@ -1138,6 +1413,75 @@ root.setAttribute(<span class="str">"data-ville-theme"</span>, <span class="str"
     gdDialog.addEventListener("keydown", (e) => {
       if (e.key === "ArrowLeft") renderGuadalupeSlide(gdIndex - 1);
       if (e.key === "ArrowRight") renderGuadalupeSlide(gdIndex + 1);
+    });
+
+    /* Full-Screen Editorial LightBox Version (`ville.ui.overlay.LightBox` Pattern) */
+    const glbDialog = document.getElementById("guadalupeLightbox");
+    const glbImg = document.getElementById("glbImg");
+    const glbCounter = document.getElementById("glbCounter");
+    const glbKicker = document.getElementById("glbKicker");
+    const glbTitle = document.getElementById("glbTitle");
+    const glbFact = document.getElementById("glbFact");
+    const glbCredit = document.getElementById("glbCredit");
+    const glbCta = document.getElementById("glbCta");
+    const glbDots = document.getElementById("glbDots");
+    const existingNpfLink = document.querySelector("#guadalupeDialog .gd-controls a");
+    if (existingNpfLink) glbCta.href = existingNpfLink.href;
+    let glbIndex = 0;
+
+    function renderLightboxSlide(index) {
+      glbIndex = (index + guadalupeSlides.length) % guadalupeSlides.length;
+      const slide = guadalupeSlides[glbIndex];
+      glbImg.src = slide.img.replace("maxwidth=650", "maxwidth=1600");
+      glbImg.alt = slide.alt;
+      glbCounter.textContent = `${glbIndex + 1} / ${guadalupeSlides.length}`;
+      glbKicker.textContent = slide.kicker;
+      glbTitle.textContent = slide.title;
+      glbFact.textContent = slide.fact;
+      glbCredit.textContent = slide.credit;
+      glbDots.querySelectorAll(".glb-dot").forEach((dot, i) => {
+        dot.setAttribute("aria-selected", String(i === glbIndex));
+      });
+    }
+
+    guadalupeSlides.forEach((slide, i) => {
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = "glb-dot";
+      dot.setAttribute("role", "tab");
+      dot.setAttribute("aria-label", `Slide ${i + 1}: ${slide.title}`);
+      dot.addEventListener("click", () => renderLightboxSlide(i));
+      glbDots.appendChild(dot);
+    });
+
+    document.querySelectorAll("[data-open-guadalupe-lightbox]").forEach((trigger) => {
+      trigger.addEventListener("click", () => {
+        renderLightboxSlide(0);
+        glbDialog.showModal();
+      });
+    });
+
+    document.getElementById("gdSwitchToLightbox").addEventListener("click", () => {
+      gdDialog.close();
+      renderLightboxSlide(gdIndex);
+      glbDialog.showModal();
+    });
+
+    document.getElementById("glbSwitchToCard").addEventListener("click", () => {
+      glbDialog.close();
+      renderGuadalupeSlide(glbIndex);
+      gdDialog.showModal();
+    });
+
+    document.getElementById("glbCloseBtn").addEventListener("click", () => glbDialog.close());
+    document.getElementById("glbPrev").addEventListener("click", () => renderLightboxSlide(glbIndex - 1));
+    document.getElementById("glbNext").addEventListener("click", () => renderLightboxSlide(glbIndex + 1));
+
+    glbDialog.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") renderLightboxSlide(glbIndex - 1);
+      if (e.key === "ArrowRight") renderLightboxSlide(glbIndex + 1);
+      if (e.key === "Home") renderLightboxSlide(0);
+      if (e.key === "End") renderLightboxSlide(guadalupeSlides.length - 1);
     });
   </script>
 </body>
