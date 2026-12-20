@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    try {
+      const saved = localStorage.getItem("color-scheme");
+      document.querySelector('meta[name="color-scheme"]').content = saved || "light dark";
+    } catch (_) {}
+  </script>
+  <title>Ville UI Ecosystem — Tools, Services &amp; Integrations</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/villeui_logo.svg" />
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      --bg-light: #fafafa;
+      --bg-dark: #0a0b0c;
+      --surface-light: #ffffff;
+      --surface-dark: #111315;
+      --surface-hover-light: #f3f4f6;
+      --surface-hover-dark: #181b1f;
+      --border-light: rgba(15, 23, 42, 0.08);
+      --border-dark: rgba(255, 255, 255, 0.08);
+      --border-hover-light: rgba(15, 23, 42, 0.16);
+      --border-hover-dark: rgba(255, 255, 255, 0.18);
+
+      --text-light: #18181b;
+      --text-dark: #f4f4f5;
+      --muted-light: #52525b;
+      --muted-dark: #a1a1aa;
+      --faint-light: rgba(24, 24, 27, 0.055);
+      --faint-dark: rgba(244, 244, 245, 0.045);
+
+      --accent-light: #25962b;
+      --accent-dark: #69d66c;
+      --accent-soft-light: rgba(37, 150, 43, 0.10);
+      --accent-soft-dark: rgba(105, 214, 108, 0.14);
+
+      /* Fallback defaults (light) */
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-hover: var(--surface-hover-light);
+      --border: var(--border-light);
+      --border-hover: var(--border-hover-light);
+      --text: var(--text-light);
+      --muted: var(--muted-light);
+      --faint: var(--faint-light);
+      --accent: var(--accent-light);
+      --accent-soft: var(--accent-soft-light);
+
+      @media (prefers-color-scheme: dark) {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --surface-hover: var(--surface-hover-dark);
+        --border: var(--border-dark);
+        --border-hover: var(--border-hover-dark);
+        --text: var(--text-dark);
+        --muted: var(--muted-dark);
+        --faint: var(--faint-dark);
+        --accent: var(--accent-dark);
+        --accent-soft: var(--accent-soft-dark);
+      }
+
+      @supports (color: light-dark(white, black)) {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --surface-hover: light-dark(var(--surface-hover-light), var(--surface-hover-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --border-hover: light-dark(var(--border-hover-light), var(--border-hover-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --muted: light-dark(var(--muted-light), var(--muted-dark));
+        --faint: light-dark(var(--faint-light), var(--faint-dark));
+        --accent: light-dark(var(--accent-light), var(--accent-dark));
+        --accent-soft: light-dark(var(--accent-soft-light), var(--accent-soft-dark));
+      }
+
+      &:has(> head > meta[name="color-scheme"][content="dark"]) {
+        color-scheme: dark;
+      }
+      &:has(> head > meta[name="color-scheme"][content="light"]) {
+        color-scheme: light;
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scrollbar-color: light-dark(#b4b4bc, #3f3f46) transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Visually hidden utility for accessible labels */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Minimal Top Navigation Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      background: color-mix(in oklab, var(--bg) 82%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: -0.015em;
+    }
+
+    .brand-link img {
+      width: 26px;
+      height: 26px;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .back-link {
+      font-size: 0.84rem;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 0.35rem 0.65rem;
+      border-radius: 8px;
+      transition: color 140ms ease, background-color 140ms ease;
+    }
+
+    .back-link:hover {
+      color: var(--text);
+      background: var(--surface-hover);
+    }
+
+    /* Two-state accessible color-scheme toggle (CSS-driven icon branching) */
+    .scheme-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      height: 2.15rem;
+      padding: 0 0.72rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font: inherit;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: color 140ms ease, border-color 140ms ease, background-color 140ms ease;
+    }
+
+    .scheme-toggle:hover {
+      color: var(--text);
+      border-color: var(--border-hover);
+      background: var(--surface-hover);
+    }
+
+    .scheme-toggle:focus-visible,
+    .back-link:focus-visible,
+    .jump-pill:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .scheme-toggle .opt-light { display: none; }
+    .scheme-toggle .opt-dark { display: inline-flex; align-items: center; gap: 0.38rem; }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .scheme-toggle .opt-dark {
+        display: none;
+      }
+      :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .scheme-toggle .opt-light {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.38rem;
+      }
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) .scheme-toggle .opt-dark {
+      display: none;
+    }
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) .scheme-toggle .opt-light {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 3.5rem 1.5rem 5rem;
+    }
+
+    /* Compact, antfu.me-inspired Typographic Intro */
+    .intro {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 3.25rem;
+    }
+
+    .intro h1 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.15;
+    }
+
+    .intro p {
+      margin: 0.85rem 0 0;
+      font-size: 1rem;
+      color: var(--muted);
+    }
+
+    .jump-nav {
+      margin-top: 1.5rem;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .jump-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.76rem;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 0.3rem 0.72rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      transition: color 140ms ease, border-color 140ms ease, background-color 140ms ease;
+    }
+
+    .jump-pill:hover {
+      color: var(--accent);
+      border-color: color-mix(in oklab, var(--accent) 45%, transparent);
+      background: var(--accent-soft);
+    }
+
+    /* Category Sections (clean editorial headers, no background watermark) */
+    .category {
+      position: relative;
+      margin-top: 2.75rem;
+      scroll-margin-top: 5rem;
+    }
+
+    .category-head {
+      display: flex;
+      align-items: baseline;
+      gap: 0.65rem;
+      margin-bottom: 1.1rem;
+      padding-bottom: 0.55rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .category-head h2 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+
+    .category-count {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.75rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--muted);
+      opacity: 0.8;
+    }
+
+    /* Strict 2-Column Max Board */
+    .board-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem 1.25rem;
+    }
+
+    @media (max-width: 640px) {
+      .board-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* Minimal, Flat-DOM Card (icon + title + full description) */
+    .tool-card {
+      display: grid;
+      grid-template-columns: 2.5rem minmax(0, 1fr);
+      grid-template-rows: auto 1fr;
+      column-gap: 0.9rem;
+      row-gap: 0.22rem;
+      align-items: start;
+      padding: 0.95rem 1.05rem;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: transparent;
+      transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+    }
+
+    .tool-card:hover {
+      background: var(--surface);
+      border-color: var(--border);
+      transform: translateY(-1px);
+    }
+
+    .tool-icon {
+      grid-column: 1;
+      grid-row: 1 / span 2;
+      width: 2.5rem;
+      height: 2.5rem;
+      padding: 0.45rem;
+      border-radius: 10px;
+      color: var(--ic);
+      background: color-mix(in oklab, var(--ic) 12%, transparent);
+      align-self: start;
+      margin-top: 0.1rem;
+      transition: background-color 160ms ease, transform 160ms ease;
+    }
+
+    .tool-card:hover .tool-icon {
+      background: color-mix(in oklab, var(--ic) 18%, transparent);
+      transform: scale(1.04);
+    }
+
+    .tool-card h3 {
+      grid-column: 2;
+      grid-row: 1;
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.3;
+      color: var(--text);
+    }
+
+    .tool-card p {
+      grid-column: 2;
+      grid-row: 2;
+      margin: 0;
+      font-size: 0.86rem;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .tool-card p code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.86em;
+      color: var(--text);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .tool-card,
+      .tool-icon,
+      .scheme-toggle,
+      .jump-pill {
+        transition: none;
+      }
+      .tool-card:hover,
+      .tool-card:hover .tool-icon {
+        transform: none;
+      }
+    }
+
+    footer {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 1.75rem 1.5rem 3rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    footer code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.8em;
+      padding: 0.12rem 0.4rem;
+      border-radius: 5px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-link" href="./index.html">
+        <img src="./assets/villeui_logo.svg" alt="" width="26" height="26" />
+        <span>Ville UI Ecosystem</span>
+      </a>
+      <div class="nav-right">
+        <a class="back-link" href="./index.html">Overview</a>
+        <a class="back-link" href="./ecosystem.html" style="color:var(--text);font-weight:600;" aria-current="page">Ecosystem</a>
+        <a class="back-link" href="./themes.html">Themes</a>
+        <a class="back-link" href="./brand.html">Brand</a>
+        <a class="back-link" href="./qooxdoo.html">Qooxdoo</a>
+        <button class="scheme-toggle" id="schemeToggle" type="button">
+          <span class="opt-dark">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            <span>Dark</span>
+            <span class="sr-only">Switch to dark theme</span>
+          </span>
+          <span class="opt-light">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <span>Light</span>
+            <span class="sr-only">Switch to light theme</span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="intro">
+      <h1>Ville UI Ecosystem</h1>
+      <p>Tools, build integrations, rendering targets, and governance services built around Zero-Compiler ES2025 &amp; Baseline Web Standards.</p>
+      <nav class="jump-nav" aria-label="Ecosystem categories">
+        <a class="jump-pill" href="#rendering">Rendering</a>
+        <a class="jump-pill" href="#delivery">Delivery</a>
+        <a class="jump-pill" href="#platforms">Platforms</a>
+        <a class="jump-pill" href="#bridges">Bridges</a>
+        <a class="jump-pill" href="#styling-icons">Styling &amp; Icons</a>
+        <a class="jump-pill" href="#data">Data</a>
+        <a class="jump-pill" href="#ai">AI</a>
+        <a class="jump-pill" href="#audits">Audits</a>
+        <a class="jump-pill" href="#ownership">Ownership</a>
+      </nav>
+    </div>
+
+    <!-- 1. Rendering -->
+    <section class="category" id="rendering" aria-labelledby="cat-rendering">
+      <div class="category-head">
+        <h2 id="cat-rendering">Rendering</h2>
+        <span class="category-count">02</span>
+      </div>
+      <div class="board-grid">
+        <article class="tool-card" style="--ic: light-dark(#0284c7, #38bdf8);">
+          <svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><path d="M6 6.5h.01M6 17.5h.01"/></svg>
+          <h3>SSR</h3>
+          <p>Sub-millisecond headless Node.js server rendering via <code>@villeui/core/ssr</code> with zero Playwright or browser overhead.</p>
+        </article>
+
+        <article class="tool-card" style="--ic: light-dark(#059669, #34d399);">
+          <svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="m10 13-2 2 2 2m4-4 2 2-2 2"/></svg>
+          <h3>SSG</h3>
+          <p>Pre-renders pure semantic HTML5 pages and bundled CSS directly from Ville UI views for zero-runtime edge hosting.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2. Delivery -->
+    <section class="category" id="delivery" aria-labelledby="cat-delivery">
+      <div class="category-head">
+        <h2 id="cat-delivery">Delivery</h2>
+        <span class="category-count">02</span>
+      </div>
+      <div class="board-grid">
+        <article class="tool-card" style="--ic: light-dark(#7c3aed, #a78bfa);">
+          <svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>
+          <h3>Build Tools (Vite &amp; Turbopack)</h3>
+          <p>Tree-shakeable Gear 2 ESM, the <code>@villeui/core/vite</code> ambient QxDX plugin, and minified Gear 1 zero-build bundles.</p>
+        </article>
+
+        <article class="tool-card" style="--ic: light-dark(#0d9488, #2dd4bf);">
+          <svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2.5"/><path d="M9 18h6"/><path d="M9.5 9.5a3.5 3.5 0 0 1 5 0"/><path d="M12 12h.01"/></svg>
+          <h3>PWA</h3>
+          <p>Installable, offline-capable web apps using responsive <code>AppShell</code> chrome, <code>100dvh</code> layouts, and native browser APIs.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. Platforms -->
+    <section class="category" id="platforms" aria-labelledby="cat-platforms">
+      <div class="category-head">
+        <h2 id="cat-platforms">Platforms</h2>
+        <span class="category-count">02</span>
+      </div>
+      <div class="board-grid">
+        <article class="tool-card" style="--ic: light-dark(#dc2626, #f87171);">
+          <svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 4.5v11L12 22l-9-4.5v-11L12 2Z"/><path d="M12 22V11"/><path d="m21 6.5-9 4.5-9-4.5"/></svg>
+          <h3>Laravel Starter Kit</h3>
+          <p>Turnkey Laravel 13, Inertia v3, and Fortify auth scaffolding with standard <code>@vite</code> builds and lazy <code>PartLoader</code> chunks.</p>
+        </article>
+
+        <article class="tool-card" style="--ic: light-dark(#2563eb, #60a5fa);">
+          <svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/><path d="M3 8v8M21 8v8"/></svg>
+          <h3>NativeScript</h3>
+          <p>Run the exact same pure-JS widgets, data models, and bindings on NativeScript V8 to drive native iOS and Android views.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. Bridges -->
+    <section class="category" id="bridges" aria-labelledby="cat-bridges">
+      <div class="category-head">
+        <h2 id="cat-bridges">Bridges</h2>
+        <span class="category-count">02</span>
+      </div>
+      <div class="board-grid">
+        <article class="tool-card" style="--ic: light-dark(#25962b, #69d66c);">
+          <svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg>
+          <h3>Qooxdoo</h3>
+          <p>Zero-skip migration scanner, 198-symbol class map, <code>qx.*</code> aliases, and an optional <code>node:test</code> unit-test bridge.</p>
+        </article>
+
+        <article class="tool-card" style="--ic: light-dark(#0891b2, #22d3ee);">
+          <svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
+          <h3>Backend Shapes</h3>
+          <p>Clean REST, Inertia, and JSON contract adapters tailored for PHP, Java, Rust, Go, and Python 3 backend stacks.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. Styling & Icons -->
+    <section class="category" id="styling-icons" aria-labelledby="cat-styling-icons">
+      <div class="category-head">
+        <h2 id="cat-styling-icons">Styling &amp; Icons</h2>
+        <span class="category-count">02</span>
+      </div>
+      <div class="board-grid">
+        <article class="tool-card" style="--ic: light-dark(#e11d48, #fb7185);">
+          <svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".7" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".7" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".7" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".7" fill="currentColor"/><path d="M12 2a10 10 0 0 0 0 20 1.67 1.67 0 0 0 1.67-1.67c0-.43-.17-.83-.44-1.13a1.65 1.65 0 0 1 1.24-2.75H16a6 6 0 0 0 6-6c0-4.96-4.48-8.45-10-8.45Z"/></svg>
+          <h3>CSS Framework Integrator</h3>
+          <p>First-party MIT themes (Ville &amp; Clean) plus optional compatibility presets (Fluent, Carbon, MUI, Mantine, shadcn, Graphite) via 3-layer CSS.</p>
+        </article>
+
+        <article class="tool-card" style="--ic: light-dark(#d97706, #fbbf24);">
+          <svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <h3>Iconify</h3>
+          <p>Crisp inline SVG icon generation and Iconify-compatible asset pipelines with zero icon-font flicker or payload bloat.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 6. Data -->
+    <section class="category" id="data" aria-labelledby="cat-data">
+      <div class="category-head">
+        <h2 id="cat-data">Data</h2>
+        <span class="category-count">02</span>
+      </div>
+      <div class="board-grid">
+        <article class="tool-card" style="--ic: light-dark(#4f46e5, #818cf8);">
+          <svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 16v-4"/><path d="M12 16V8"/><path d="M17 16v-6"/><circle cx="7" cy="9" r="1.2" fill="currentColor"/><circle cx="12" cy="5.5" r="1.2" fill="currentColor"/><circle cx="17" cy="7.5" r="1.2" fill="currentColor"/></svg>
+          <h3>Plotly.js</h3>
+          <p>Tier 1 partial-bundle optimizer that ships only the trace types your app renders, synced automatically to light/dark themes.</p>
+        </article>
+
+        <article class="tool-card" style="--ic: light-dark(#ea580c, #fb923c);">
+          <svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
+          <h3>DuckDB-WASM &amp; Big Data</h3>
+          <p>Off-thread Web Worker SQL, Apache Parquet VFS, and windowed 100k+ row semantic tables that keep UI interactions fluid.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 7. AI -->
+    <section class="category" id="ai" aria-labelledby="cat-ai">
+      <div class="category-head">
+        <h2 id="cat-ai">AI</h2>
+        <span class="category-count">02</span>
+      </div>
+      <div class="board-grid">
+        <article class="tool-card" style="--ic: light-dark(#9333ea, #c084fc);">
+          <svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a4 4 0 0 0-4 4v1a3 3 0 0 0-3 3 3 3 0 0 0 2 2.83V16a4 4 0 0 0 4 4h2a4 4 0 0 0 4-4v-2.17A3 3 0 0 0 19 11a3 3 0 0 0-3-3V7a4 4 0 0 0-4-4Z"/><path d="M12 3v17"/></svg>
+          <h3>AI Design Intelligence (Skills)</h3>
+          <p>Portable <code>AGENTS.md</code> and agent skills for parity audits, GTM widget scoring, and self-service LLM evaluation kits.</p>
+        </article>
+
+        <article class="tool-card" style="--ic: light-dark(#c026d3, #e879f9);">
+          <svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/><path d="M8 9h8M8 13h5"/></svg>
+          <h3>AI Chat</h3>
+          <p>Composable streaming assistant docks, prompt inputs, and structured tool-output panels built on native HTML5 controls.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 8. Audits -->
+    <section class="category" id="audits" aria-labelledby="cat-audits">
+      <div class="category-head">
+        <h2 id="cat-audits">Audits</h2>
+        <span class="category-count">02</span>
+      </div>
+      <div class="board-grid">
+        <article class="tool-card" style="--ic: light-dark(#65a30d, #a3e635);">
+          <svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+          <h3>Modern Web Guidance</h3>
+          <p>Compile-time Baseline 2025–2026 standards hook that flags legacy DOM, CSS, and accessibility patterns before commit.</p>
+        </article>
+
+        <article class="tool-card" style="--ic: light-dark(#ca8a04, #facc15);">
+          <svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+          <h3>Audit</h3>
+          <p>Automated 4-pillar MIT licensing, zero-legacy-leak checks (<code>audit:risk</code>), and strict CI gzipped bundle budgets.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 9. Ownership -->
+    <section class="category" id="ownership" aria-labelledby="cat-ownership">
+      <div class="category-head">
+        <h2 id="cat-ownership">Ownership</h2>
+        <span class="category-count">01</span>
+      </div>
+      <div class="board-grid">
+        <article class="tool-card" style="--ic: light-dark(#e1523d, #fb7a66);">
+          <svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>
+          <h3>Use Your Own Namespace</h3>
+          <p>Sovereign <code>&lt;ns&gt;.ui.*</code> runtime aliasing (<code>ville-own.js</code>) paired with a verifiable <code>ville-origins.lock.json</code> lockfile.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Ville UI v1.0.0 (Guadalupe) · Ecosystem (Tools &amp; Services)</span>
+    <span>Maintained by <a href="https://villesoftware.com" style="color:var(--accent);text-decoration:none;font-weight:600;">Ville Software</a></span>
+  </footer>
+
+  <script>
+    (() => {
+      const meta = document.querySelector('meta[name="color-scheme"]');
+      const btn = document.getElementById("schemeToggle");
+      const mql = window.matchMedia("(prefers-color-scheme: dark)");
+
+      function readStored() {
+        try {
+          const v = localStorage.getItem("color-scheme");
+          return v === "light" || v === "dark" ? v : null;
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function applyScheme(stored) {
+        meta.content = stored || "light dark";
+      }
+
+      btn.addEventListener("click", () => {
+        const system = mql.matches ? "dark" : "light";
+        const current = readStored() || system;
+        const target = current === "dark" ? "light" : "dark";
+
+        // If target matches system preference, clear override so page resumes following OS
+        if (target === system) {
+          try { localStorage.removeItem("color-scheme"); } catch (_) {}
+          applyScheme(null);
+        } else {
+          try { localStorage.setItem("color-scheme", target); } catch (_) {}
+          applyScheme(target);
+        }
+      });
+
+      window.addEventListener("storage", (e) => {
+        if (e.key === "color-scheme") {
+          applyScheme(readStored());
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

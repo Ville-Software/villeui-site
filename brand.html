@@ -1,0 +1,3112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    try {
+      const saved = localStorage.getItem("color-scheme");
+      document.querySelector('meta[name="color-scheme"]').content = saved || "light dark";
+    } catch (_) {}
+  </script>
+  <title>Ville Brand Kit &amp; Layout Specimen — Ville Software &amp; Ville UI</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/villeui_logo.svg" />
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      /* Official Ville UI 10-Stop Green Brand Scale */
+      --villeui-color-0: #effbef;
+      --villeui-color-1: #ddf4de;
+      --villeui-color-2: #b5eab7;
+      --villeui-color-3: #8bdf8e;
+      --villeui-color-4: #69d66c;
+      --villeui-color-5: #54d056;
+      --villeui-color-6: #48cd4a;
+      --villeui-color-7: #3ab53c;
+      --villeui-color-8: #30a133;
+      --villeui-color-9: #25962b;
+
+      --bg-light: #fafafa;
+      --bg-dark: #0a0b0c;
+      --surface-light: #ffffff;
+      --surface-dark: #111315;
+      --surface-subtle-light: #f4f5f7;
+      --surface-subtle-dark: #16191d;
+      --surface-hover-light: #f3f4f6;
+      --surface-hover-dark: #181b1f;
+      --border-light: rgba(15, 23, 42, 0.08);
+      --border-dark: rgba(255, 255, 255, 0.08);
+      --border-hover-light: rgba(15, 23, 42, 0.16);
+      --border-hover-dark: rgba(255, 255, 255, 0.18);
+
+      --text-light: #18181b;
+      --text-dark: #f4f4f5;
+      --muted-light: #52525b;
+      --muted-dark: #a1a1aa;
+      --faint-light: rgba(24, 24, 27, 0.055);
+      --faint-dark: rgba(244, 244, 245, 0.045);
+
+      --accent-light: #25962b;
+      --accent-dark: #69d66c;
+      --accent-soft-light: rgba(37, 150, 43, 0.10);
+      --accent-soft-dark: rgba(105, 214, 108, 0.14);
+
+      /* Fallback defaults (light) */
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-subtle: var(--surface-subtle-light);
+      --surface-hover: var(--surface-hover-light);
+      --border: var(--border-light);
+      --border-hover: var(--border-hover-light);
+      --text: var(--text-light);
+      --muted: var(--muted-light);
+      --faint: var(--faint-light);
+      --accent: var(--accent-light);
+      --accent-soft: var(--accent-soft-light);
+
+      @media (prefers-color-scheme: dark) {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --surface-subtle: var(--surface-subtle-dark);
+        --surface-hover: var(--surface-hover-dark);
+        --border: var(--border-dark);
+        --border-hover: var(--border-hover-dark);
+        --text: var(--text-dark);
+        --muted: var(--muted-dark);
+        --faint: var(--faint-dark);
+        --accent: var(--accent-dark);
+        --accent-soft: var(--accent-soft-dark);
+      }
+
+      @supports (color: light-dark(white, black)) {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --surface-subtle: light-dark(var(--surface-subtle-light), var(--surface-subtle-dark));
+        --surface-hover: light-dark(var(--surface-hover-light), var(--surface-hover-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --border-hover: light-dark(var(--border-hover-light), var(--border-hover-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --muted: light-dark(var(--muted-light), var(--muted-dark));
+        --faint: light-dark(var(--faint-light), var(--faint-dark));
+        --accent: light-dark(var(--accent-light), var(--accent-dark));
+        --accent-soft: light-dark(var(--accent-soft-light), var(--accent-soft-dark));
+      }
+
+      &:has(> head > meta[name="color-scheme"][content="dark"]) {
+        color-scheme: dark;
+      }
+      &:has(> head > meta[name="color-scheme"][content="light"]) {
+        color-scheme: light;
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scrollbar-color: light-dark(#b4b4bc, #3f3f46) transparent;
+    }
+
+    body {
+      margin: 0;
+      min-block-size: 100dvh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .sr-only {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Sticky Frosted Top Navigation Bar */
+    .topbar {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      background: color-mix(in oklab, var(--bg) 82%, transparent);
+      border-block-end: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-inline-size: 1080px;
+      margin-inline: auto;
+      padding-block: 0.85rem;
+      padding-inline: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: -0.015em;
+    }
+
+    .brand-link img {
+      display: block;
+      inline-size: 26px;
+      block-size: 26px;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+    }
+
+    .back-link {
+      font-size: 0.84rem;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 0.35rem 0.65rem;
+      border-radius: 8px;
+      transition: color 140ms ease, background-color 140ms ease;
+    }
+
+    .back-link:hover {
+      color: var(--text);
+      background: var(--surface-hover);
+    }
+
+    /* System-Aware Light / Dark Toggle */
+    .scheme-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      block-size: 2.15rem;
+      padding-inline: 0.72rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font: inherit;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: color 140ms ease, border-color 140ms ease, background-color 140ms ease;
+    }
+
+    .scheme-toggle:hover {
+      color: var(--text);
+      border-color: var(--border-hover);
+      background: var(--surface-hover);
+    }
+
+    .scheme-toggle:focus-visible,
+    .back-link:focus-visible,
+    .jump-pill:focus-visible,
+    .ctrl-btn:focus-visible,
+    .swatch-chip:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .scheme-toggle .opt-light { display: none; }
+    .scheme-toggle .opt-dark { display: inline-flex; align-items: center; gap: 0.38rem; }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .scheme-toggle .opt-dark { display: none; }
+      :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .scheme-toggle .opt-light { display: inline-flex; align-items: center; gap: 0.38rem; }
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) .scheme-toggle .opt-dark { display: none; }
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) .scheme-toggle .opt-light { display: inline-flex; align-items: center; gap: 0.38rem; }
+
+    /* Centered Main Container (1080px rhythm) */
+    main {
+      max-inline-size: 1080px;
+      margin-inline: auto;
+      padding: 3.5rem 1.5rem 5rem;
+    }
+
+    .intro {
+      text-align: center;
+      max-inline-size: 720px;
+      margin-inline: auto;
+      margin-block-end: 3.25rem;
+    }
+
+    .intro h1 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.15;
+    }
+
+    .intro p {
+      margin: 0.85rem 0 0;
+      font-size: 1rem;
+      color: var(--muted);
+    }
+
+    .jump-nav {
+      margin-block-start: 1.5rem;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      flex-wrap: balance;
+      gap: 0.45rem;
+    }
+
+    .jump-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.76rem;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 0.3rem 0.72rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      transition: color 140ms ease, border-color 140ms ease, background-color 140ms ease;
+    }
+
+    .jump-pill:hover {
+      color: var(--accent);
+      border-color: color-mix(in oklab, var(--accent) 45%, transparent);
+      background: var(--accent-soft);
+    }
+
+    /* Watermarked Section Headers */
+    .category {
+      position: relative;
+      margin-block-start: 4rem;
+      scroll-margin-block-start: 5rem;
+    }
+
+    .category:first-of-type {
+      margin-block-start: 2rem;
+    }
+
+    .category-head {
+      position: relative;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-block-end: 1.45rem;
+      padding-block-start: 1.25rem;
+    }
+
+    .category-head-left {
+      position: relative;
+      display: flex;
+      align-items: baseline;
+      gap: 0.75rem;
+    }
+
+    .category-watermark {
+      position: absolute;
+      inset-block-start: -1.75rem;
+      inset-inline-start: -0.2rem;
+      font-size: clamp(2.6rem, 6.8vw, 4.2rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      color: transparent;
+      -webkit-text-stroke: 1.5px var(--faint);
+      user-select: none;
+      pointer-events: none;
+      white-space: nowrap;
+      overflow: clip;
+      max-inline-size: 100%;
+    }
+
+    .category-head h2 {
+      position: relative;
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+
+    .category-count {
+      position: relative;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.75rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--muted);
+      opacity: 0.85;
+    }
+
+    .section-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font: inherit;
+      font-size: 0.76rem;
+      font-weight: 500;
+      padding: 0.32rem 0.68rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+      transition: color 140ms ease, border-color 140ms ease, background-color 140ms ease;
+    }
+
+    .ctrl-btn:hover,
+    .ctrl-btn[aria-pressed="true"] {
+      color: var(--text);
+      border-color: color-mix(in oklab, var(--accent) 55%, var(--border));
+      background: var(--accent-soft);
+    }
+
+    /* Section 1: Asset Inventory Grid (12 assets in clean 4-col rows) */
+    .asset-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    @media (max-width: 960px) {
+      .asset-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 560px) {
+      .asset-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .asset-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: clip;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 160ms ease, transform 160ms ease;
+    }
+
+    .asset-card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-1px);
+    }
+
+    .asset-stage {
+      position: relative;
+      display: grid;
+      place-items: center;
+      block-size: 152px;
+      padding: 1.2rem;
+      background-color: var(--mat-bg, var(--surface-subtle));
+      background-image: radial-gradient(color-mix(in oklab, var(--text) 10%, transparent) 1px, transparent 1px);
+      background-size: 14px 14px;
+      border-block-end: 1px solid var(--border);
+    }
+
+    .asset-stage-dark-disc {
+      --mat-bg: #0f1114;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+    }
+
+    .asset-grid[data-mat="light"] .asset-stage {
+      --mat-bg: #f4f5f7;
+      background-image: radial-gradient(rgba(15, 23, 42, 0.10) 1px, transparent 1px);
+    }
+
+    .asset-grid[data-mat="dark"] .asset-stage {
+      --mat-bg: #0f1114;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+    }
+
+    .asset-stage img {
+      display: block;
+      max-inline-size: 100%;
+      max-block-size: 104px;
+      inline-size: auto;
+      block-size: auto;
+      object-fit: contain;
+    }
+
+    /* Circular mask for studio glow-up renders so they sit cleanly on light or dark mats */
+    .orb-crop {
+      inline-size: 104px !important;
+      block-size: 104px !important;
+      border-radius: 50%;
+      object-fit: cover !important;
+      transform: scale(1.02);
+      box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.55);
+    }
+
+    .orb-crop-sm {
+      inline-size: 24px !important;
+      block-size: 24px !important;
+      border-radius: 50%;
+      object-fit: cover !important;
+    }
+
+    .asset-body {
+      padding: 0.85rem 0.95rem 0.95rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      flex: 1;
+    }
+
+    .asset-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .asset-body h3 {
+      margin: 0;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.66rem;
+      padding: 0.12rem 0.44rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .pill-green {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-color: color-mix(in oklab, var(--accent) 30%, transparent);
+    }
+
+    .asset-file {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.71rem;
+      color: var(--muted);
+      word-break: break-all;
+    }
+
+    .asset-meta {
+      margin-block-start: auto;
+      padding-block-start: 0.45rem;
+      font-size: 0.74rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    /* Motion Grids */
+    .motion-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .motion-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .motion-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    @media (max-width: 880px) {
+      .motion-grid-3,
+      .motion-grid-2 { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .motion-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .motion-stage {
+      display: grid;
+      place-items: center;
+      block-size: 204px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      cursor: pointer;
+    }
+
+    .motion-stage-dark {
+      background: radial-gradient(circle at 50% 35%, rgba(72, 205, 74, 0.14), transparent 64%), #0d1013;
+      border-color: rgba(255, 255, 255, 0.10);
+    }
+
+    .motion-stage-space {
+      background: radial-gradient(circle at 50% 42%, rgba(148, 163, 184, 0.14), transparent 66%), #080a0f;
+      border-color: rgba(255, 255, 255, 0.10);
+    }
+
+    .motion-card h3 {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 600;
+    }
+
+    .motion-card p {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .motion-card code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.84em;
+      color: var(--text);
+    }
+
+    .motion-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-block-start: auto;
+    }
+
+    /* =====================================================================
+       VILLE SOFTWARE STUDIO ANIMATIONS (Space Flight & 1 -> V Unfold)
+       ===================================================================== */
+    .studio-anim-svg {
+      display: block;
+      inline-size: 146px;
+      block-size: 146px;
+      overflow: visible;
+    }
+
+    /* 1. Flying Through Space */
+    .space-v {
+      transform-origin: 40px 40px;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+    }
+
+    .space-stars-fast,
+    .space-stars-slow {
+      opacity: 0.42;
+      transition: opacity 0.35s ease;
+    }
+
+    .space-trails {
+      opacity: 0;
+      transform-origin: 40px 40px;
+      transition: opacity 0.35s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes starStreamFast {
+      from { transform: translate(22px, -22px); }
+      to   { transform: translate(-28px, 28px); }
+    }
+
+    @keyframes starStreamSlow {
+      from { transform: translate(14px, -14px); }
+      to   { transform: translate(-18px, 18px); }
+    }
+
+    @keyframes spaceCruising {
+      0%, 100% { transform: translate(2px, -2px) rotate(-6deg) scale(1.03); }
+      50%      { transform: translate(4px, -4.5px) rotate(-8deg) scale(1.05); }
+    }
+
+    @keyframes spaceWarpBurst {
+      0%   { transform: translate(-14px, 14px) rotate(-12deg) scale(0.86); opacity: 0.35; }
+      45%  { transform: translate(5px, -5px) rotate(-7deg) scale(1.08); opacity: 1; }
+      100% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+    }
+
+    .motion-stage:hover .space-v,
+    .motion-stage:focus-within .space-v {
+      animation: spaceCruising 1.7s ease-in-out infinite;
+      filter: drop-shadow(-3px 4px 5px rgba(255, 255, 255, 0.38));
+    }
+
+    .motion-stage:hover .space-stars-fast,
+    .motion-stage:focus-within .space-stars-fast,
+    .space-replay .space-stars-fast {
+      opacity: 0.95;
+      animation: starStreamFast 0.72s linear infinite;
+    }
+
+    .motion-stage:hover .space-stars-slow,
+    .motion-stage:focus-within .space-stars-slow,
+    .space-replay .space-stars-slow {
+      opacity: 0.75;
+      animation: starStreamSlow 1.35s linear infinite;
+    }
+
+    .motion-stage:hover .space-trails,
+    .motion-stage:focus-within .space-trails,
+    .space-replay .space-trails {
+      opacity: 0.85;
+      transform: translate(-1px, 1px);
+    }
+
+    .space-replay .space-v {
+      animation: spaceWarpBurst 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      filter: drop-shadow(-4px 5px 6px rgba(255, 255, 255, 0.45));
+    }
+
+    /* 2. "1 -> V" Unfold Animation (exact canonical V split at vertex 40.5, 58.5) */
+    .v-arm-left,
+    .v-arm-right {
+      transform-origin: 40.5px 58.5px;
+      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+    }
+
+    /* At rest (hover mode): folded upright into a crisp serif "1" */
+    .one-to-v-hover .v-arm-left  { transform: rotate(19.5deg); }
+    .one-to-v-hover .v-arm-right { transform: rotate(-20.5deg); opacity: 0.08; }
+
+    .motion-stage:hover .one-to-v-hover .v-arm-left,
+    .motion-stage:focus-within .one-to-v-hover .v-arm-left,
+    .motion-stage:hover .one-to-v-hover .v-arm-right,
+    .motion-stage:focus-within .one-to-v-hover .v-arm-right {
+      transform: rotate(0deg);
+      opacity: 1;
+    }
+
+    @keyframes unfoldLeftFromOne {
+      0%, 18% { transform: rotate(19.5deg); }
+      100%    { transform: rotate(0deg); }
+    }
+
+    @keyframes unfoldRightFromOne {
+      0%, 18% { transform: rotate(-20.5deg); opacity: 0.08; }
+      38%     { opacity: 1; }
+      100%    { transform: rotate(0deg); opacity: 1; }
+    }
+
+    .one-to-v-replay .v-arm-left  { animation: unfoldLeftFromOne 1.05s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .one-to-v-replay .v-arm-right { animation: unfoldRightFromOne 1.05s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+    /* =====================================================================
+       VILLE UI SPROUT LEAF-FANNING ANIMATIONS (Closed Stem-Rooted Paths)
+       ===================================================================== */
+    .ville-fan-svg {
+      display: block;
+      inline-size: 148px;
+      block-size: 148px;
+      overflow: visible;
+    }
+
+    .ville-fan-exact .leaf {
+      transform-origin: -83.65px 295.74px;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .ville-fan-geo .leaf {
+      transform-origin: 50px 100px;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hover-fan .leaf-outer-left  { transform: rotate(24deg); }
+    .hover-fan .leaf-inner-left  { transform: rotate(9deg); }
+    .hover-fan .leaf-inner-right { transform: rotate(-11deg); }
+    .hover-fan .leaf-outer-right { transform: rotate(-26deg); }
+
+    .motion-stage:hover .hover-fan .leaf,
+    .motion-stage:focus-within .hover-fan .leaf,
+    .hero-card:hover .hover-fan .leaf,
+    .og-card:hover .hover-fan .leaf {
+      transform: rotate(0deg);
+    }
+
+    @keyframes fanOut {
+      from { transform: rotate(var(--start-angle, 0deg)); }
+      to   { transform: rotate(0deg); }
+    }
+
+    .animate-on-load .leaf-outer-left  { --start-angle: 24deg;  animation: fanOut 0.85s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .animate-on-load .leaf-inner-left  { --start-angle: 9deg;   animation: fanOut 0.85s cubic-bezier(0.22, 1, 0.36, 1) 40ms both; }
+    .animate-on-load .leaf-inner-right { --start-angle: -11deg; animation: fanOut 0.85s cubic-bezier(0.22, 1, 0.36, 1) 60ms both; }
+    .animate-on-load .leaf-outer-right { --start-angle: -26deg; animation: fanOut 0.85s cubic-bezier(0.22, 1, 0.36, 1) 90ms both; }
+
+    /* Glassy SVG Dynamic Colorways */
+    .glass-svg {
+      --g1-a: #69f07a; --g1-b: #1fa82c;
+      --g2-a: #3be858; --g2-b: #0b8a24;
+      --g3-a: #25962b; --g3-b: #105e1a;
+      --g4-a: #54e865; --g4-b: #128e27;
+      --g-stroke: rgba(255, 255, 255, 0.52);
+    }
+    .glass-svg[data-tint="blue"] {
+      --g1-a: #7dd3fc; --g1-b: #0284c7;
+      --g2-a: #38bdf8; --g2-b: #1d4ed8;
+      --g3-a: #2563eb; --g3-b: #1e3a8a;
+      --g4-a: #60a5fa; --g4-b: #0369a1;
+    }
+    .glass-svg[data-tint="orange"] {
+      --g1-a: #fdba74; --g1-b: #ea580c;
+      --g2-a: #fb923c; --g2-b: #c2410c;
+      --g3-a: #f97316; --g3-b: #9a3412;
+      --g4-a: #fbbf24; --g4-b: #d97706;
+    }
+    .glass-svg[data-tint="purple"] {
+      --g1-a: #d8b4fe; --g1-b: #7c3aed;
+      --g2-a: #c084fc; --g2-b: #6d28d9;
+      --g3-a: #9333ea; --g3-b: #4c1d95;
+      --g4-a: #a78bfa; --g4-b: #5b21b6;
+    }
+
+    /* Flat vs Glassy finish toggle for Pride, Multi-Theme & Fire SVGs */
+    .finish-toggle-svg[data-finish="glass"] .leaf {
+      fill-opacity: 0.78;
+      stroke: rgba(255, 255, 255, 0.55);
+      stroke-width: 3.2;
+      stroke-linejoin: round;
+    }
+    .finish-toggle-svg[data-finish="flat"] .leaf {
+      fill-opacity: 1;
+      stroke: none;
+    }
+
+    /* Living Fire SVG Edition (Solar / Blue Torch / Wildfire Emerald + organic CSS flicker) */
+    .fire-svg {
+      --f-core: #fef08a;
+      --f-mid: #f97316;
+      --f-tip: #b91c1c;
+      --f-glow: rgba(249, 115, 22, 0.45);
+      filter: drop-shadow(0 0 12px var(--f-glow));
+    }
+    .fire-svg[data-flame="blue"] {
+      --f-core: #e0f2fe;
+      --f-mid: #38bdf8;
+      --f-tip: #1d4ed8;
+      --f-glow: rgba(56, 189, 248, 0.48);
+    }
+    .fire-svg[data-flame="green"] {
+      --f-core: #ecfccb;
+      --f-mid: #48cd4a;
+      --f-tip: #15803d;
+      --f-glow: rgba(72, 205, 74, 0.48);
+    }
+
+    @keyframes flameFlickerA {
+      0%, 100% { transform: rotate(0deg) scaleY(1); }
+      30%      { transform: rotate(-2.4deg) scaleY(1.045); }
+      65%      { transform: rotate(1.8deg) scaleY(0.975); }
+    }
+    @keyframes flameFlickerB {
+      0%, 100% { transform: rotate(0deg) scaleY(1); }
+      40%      { transform: rotate(2.6deg) scaleY(1.05); }
+      75%      { transform: rotate(-1.6deg) scaleY(0.97); }
+    }
+    .fire-flicker .leaf-inner-left  { animation: flameFlickerA 1.65s ease-in-out infinite; }
+    .fire-flicker .leaf-inner-right { animation: flameFlickerB 1.45s ease-in-out 120ms infinite; }
+    .fire-flicker .leaf-outer-left  { animation: flameFlickerB 1.85s ease-in-out 240ms infinite; }
+    .fire-flicker .leaf-outer-right { animation: flameFlickerA 1.55s ease-in-out 80ms infinite; }
+
+    .motion-stage-fire {
+      background: radial-gradient(circle at 50% 62%, rgba(249, 115, 22, 0.16), transparent 64%), #0d0c0e;
+      border-color: rgba(255, 255, 255, 0.10);
+    }
+
+    /* =====================================================================
+       RAISED / SOLID HAND-MADE DEPTH STUDIES (Clean Raised Aesthetic)
+       ===================================================================== */
+    .raised-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    @media (max-width: 820px) {
+      .raised-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .raised-stage {
+      display: grid;
+      place-items: center;
+      block-size: 224px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      cursor: pointer;
+      overflow: clip;
+    }
+
+    .raised-stage-dark {
+      background: #0f1114;
+      border-color: rgba(255, 255, 255, 0.10);
+    }
+
+    .raised-svg {
+      display: block;
+      inline-size: 162px;
+      block-size: 162px;
+      overflow: visible;
+    }
+
+    /* Solid hand-made shadow offsets driven by --lift (0 = flat, 1 = raised, 2 = deep focal lift) */
+    .raised-scope {
+      --lift: 1;
+    }
+    .raised-scope[data-depth="flat"] { --lift: 0; }
+    .raised-scope[data-depth="raised"] { --lift: 1; }
+    .raised-scope[data-depth="focal"] { --lift: 1.85; }
+
+    .raised-card:hover {
+      --lift: 1.75;
+    }
+
+    .depth-layer,
+    .depth-shadow,
+    .extrude-step {
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+    }
+
+    /* Stepped solid depth planes for the 4 Ville UI leaves (back -> front) */
+    .depth-tier-1 { transform: translate(calc(3px * var(--lift)), calc(-3px * var(--lift))); }
+    .depth-tier-2 { transform: translate(calc(5px * var(--lift)), calc(-5px * var(--lift))); }
+    .depth-tier-3 { transform: translate(calc(7.5px * var(--lift)), calc(-7.5px * var(--lift))); }
+    .depth-tier-4 { transform: translate(calc(10px * var(--lift)), calc(-10px * var(--lift))); }
+
+    .shadow-tier-1 { transform: translate(calc(-4px * var(--lift)), calc(5px * var(--lift))); }
+    .shadow-tier-2 { transform: translate(calc(-5.5px * var(--lift)), calc(6.5px * var(--lift))); }
+    .shadow-tier-3 { transform: translate(calc(-7px * var(--lift)), calc(8.5px * var(--lift))); }
+    .shadow-tier-4 { transform: translate(calc(-8.5px * var(--lift)), calc(10px * var(--lift))); }
+
+    /* Raised Ville Software disc + V hand-made shadows */
+    .studio-disc-shadow {
+      transform: translate(calc(-3.6px * var(--lift)), calc(4.2px * var(--lift)));
+    }
+    .studio-disc-face {
+      transform: translate(calc(1.2px * var(--lift)), calc(-1.4px * var(--lift)));
+    }
+    .studio-v-shadow {
+      transform: translate(calc(-2.4px * var(--lift)), calc(2.9px * var(--lift)));
+    }
+    .studio-v-face {
+      transform: translate(calc(1.8px * var(--lift)), calc(-2.1px * var(--lift)));
+    }
+
+    /* Pure-SVG 3D extruded V stepped stack */
+    .ext-1 { transform: translate(calc(-0.8px * var(--lift)), calc(0.9px * var(--lift))); }
+    .ext-2 { transform: translate(calc(-1.6px * var(--lift)), calc(1.8px * var(--lift))); }
+    .ext-3 { transform: translate(calc(-2.4px * var(--lift)), calc(2.7px * var(--lift))); }
+    .ext-4 { transform: translate(calc(-3.2px * var(--lift)), calc(3.6px * var(--lift))); }
+    .ext-5 { transform: translate(calc(-4.0px * var(--lift)), calc(4.5px * var(--lift))); }
+    .ext-cast { transform: translate(calc(-6.0px * var(--lift)), calc(6.8px * var(--lift))); }
+    .ext-top { transform: translate(calc(1.4px * var(--lift)), calc(-1.6px * var(--lift))); }
+
+    /* Glass + Depth dynamic tinting */
+    .raised-glass-svg {
+      --rg-sh: #052e16;
+      --rg-1a: #69f07a; --rg-1b: #1fa82c;
+      --rg-2a: #3be858; --rg-2b: #0b8a24;
+      --rg-3a: #25962b; --rg-3b: #105e1a;
+      --rg-4a: #54e865; --rg-4b: #128e27;
+    }
+    .raised-glass-svg[data-tint="blue"] {
+      --rg-sh: #082047;
+      --rg-1a: #7dd3fc; --rg-1b: #0284c7;
+      --rg-2a: #38bdf8; --rg-2b: #1d4ed8;
+      --rg-3a: #2563eb; --rg-3b: #1e3a8a;
+      --rg-4a: #60a5fa; --rg-4b: #0369a1;
+    }
+    .raised-glass-svg[data-tint="orange"] {
+      --rg-sh: #431407;
+      --rg-1a: #fdba74; --rg-1b: #ea580c;
+      --rg-2a: #fb923c; --rg-2b: #c2410c;
+      --rg-3a: #f97316; --rg-3b: #9a3412;
+      --rg-4a: #fbbf24; --rg-4b: #d97706;
+    }
+    .raised-glass-svg[data-tint="purple"] {
+      --rg-sh: #240b4d;
+      --rg-1a: #d8b4fe; --rg-1b: #7c3aed;
+      --rg-2a: #c084fc; --rg-2b: #6d28d9;
+      --rg-3a: #9333ea; --rg-3b: #4c1d95;
+      --rg-4a: #a78bfa; --rg-4b: #5b21b6;
+    }
+
+    /* Studio Raised Accent Plate Switch */
+    .studio-raised-svg {
+      --plate-shadow: #27272a;
+      --disc-stroke: rgba(255, 255, 255, 0.16);
+      --v-shadow: #3f3f46;
+    }
+    .studio-raised-svg[data-plate="green"] {
+      --plate-shadow: #1b6d20;
+      --disc-stroke: rgba(105, 214, 108, 0.55);
+      --v-shadow: #25962b;
+    }
+
+    .render-3d-img {
+      display: block;
+      inline-size: 176px;
+      block-size: 176px;
+      border-radius: 14px;
+      object-fit: cover;
+    }
+
+    .hidden-view {
+      display: none !important;
+    }
+
+    /* Archived Motion Exploration Disclosure */
+    .archive-box {
+      margin-block-start: 1rem;
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      background: color-mix(in oklab, var(--surface) 60%, transparent);
+      padding: 0.75rem 1rem;
+    }
+
+    .archive-box summary {
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--muted);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .archive-box summary::-webkit-details-marker { display: none; }
+
+    .archive-box[open] summary {
+      margin-block-end: 0.9rem;
+      color: var(--text);
+    }
+
+    /* =====================================================================
+       VILLE UI SPROUT WIDGET LOADERS (Pure CSS, 16px -> 64px Scalable)
+       ===================================================================== */
+    .loaders-scope {
+      --loader-size: 48px;
+    }
+    .loaders-scope[data-size="16"] { --loader-size: 16px; }
+    .loaders-scope[data-size="28"] { --loader-size: 28px; }
+    .loaders-scope[data-size="48"] { --loader-size: 48px; }
+    .loaders-scope[data-size="64"] { --loader-size: 64px; }
+
+    .loaders-scope[data-paused="true"] .loader-svg *,
+    .loaders-scope[data-paused="true"] .widget-demo-loader * {
+      animation-play-state: paused !important;
+    }
+
+    .loader-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    @media (max-width: 880px) {
+      .loader-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 560px) {
+      .loader-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .loader-stage {
+      display: grid;
+      place-items: center;
+      block-size: 148px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+    }
+
+    .loader-svg {
+      display: block;
+      inline-size: var(--loader-size);
+      block-size: var(--loader-size);
+      overflow: visible;
+      transition: inline-size 180ms ease, block-size 180ms ease;
+    }
+
+    /* 1. Sequential Leaf Wave */
+    @keyframes leafWave {
+      0%, 100% { opacity: 0.28; transform: scale(0.92); }
+      35%      { opacity: 1;    transform: scale(1.04); }
+      65%      { opacity: 0.45; transform: scale(0.96); }
+    }
+    .ldr-wave .leaf {
+      transform-origin: -83.65px 295.74px;
+      animation: leafWave 1.4s ease-in-out infinite;
+    }
+    .ldr-wave .l-1 { animation-delay: 0ms; }
+    .ldr-wave .l-2 { animation-delay: 160ms; }
+    .ldr-wave .l-3 { animation-delay: 320ms; }
+    .ldr-wave .l-4 { animation-delay: 480ms; }
+
+    /* 2. Breathing Fan */
+    @keyframes leafBreathe {
+      0%, 100% { transform: rotate(var(--fold-a, 0deg)) scale(0.95); }
+      50%      { transform: rotate(0deg) scale(1.02); }
+    }
+    .ldr-breathe .leaf {
+      transform-origin: -83.65px 295.74px;
+      animation: leafBreathe 1.9s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+    }
+    .ldr-breathe .l-1 { --fold-a: 24deg; }
+    .ldr-breathe .l-2 { --fold-a: 9deg; }
+    .ldr-breathe .l-3 { --fold-a: -10deg; }
+    .ldr-breathe .l-4 { --fold-a: -24deg; }
+
+    /* 3. Stem Bloom Cascade */
+    @keyframes stemBloom {
+      0%, 12%  { transform: scale(0.12) rotate(var(--fold-a, 0deg)); opacity: 0; }
+      38%, 74% { transform: scale(1) rotate(0deg); opacity: 1; }
+      92%, 100%{ transform: scale(0.75) rotate(0deg); opacity: 0; }
+    }
+    .ldr-bloom .leaf {
+      transform-origin: -83.65px 295.74px;
+      animation: stemBloom 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    .ldr-bloom .l-1 { --fold-a: 20deg;  animation-delay: 0ms; }
+    .ldr-bloom .l-2 { --fold-a: 8deg;   animation-delay: 110ms; }
+    .ldr-bloom .l-3 { --fold-a: -8deg;  animation-delay: 220ms; }
+    .ldr-bloom .l-4 { --fold-a: -20deg; animation-delay: 330ms; }
+
+    /* 4. Vector Outline Trace */
+    @keyframes outlineTrace {
+      0%   { stroke-dashoffset: 620; opacity: 0.45; }
+      50%  { stroke-dashoffset: 0;   opacity: 1; }
+      100% { stroke-dashoffset: -620; opacity: 0.45; }
+    }
+    .ldr-trace .leaf {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 14;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 620;
+      animation: outlineTrace 2.1s ease-in-out infinite;
+    }
+    .ldr-trace .l-1 { animation-delay: 0ms; }
+    .ldr-trace .l-2 { animation-delay: 150ms; }
+    .ldr-trace .l-3 { animation-delay: 300ms; }
+    .ldr-trace .l-4 { animation-delay: 450ms; }
+
+    /* 5. Sprout Orbit Ring */
+    @keyframes orbitSpin {
+      to { transform: rotate(360deg); }
+    }
+    @keyframes orbitArc {
+      0%   { stroke-dashoffset: 240; }
+      50%  { stroke-dashoffset: 75; }
+      100% { stroke-dashoffset: 240; }
+    }
+    .ldr-orbit-ring {
+      transform-origin: 60px 60px;
+      animation: orbitSpin 1.15s linear infinite;
+    }
+    .ldr-orbit-arc {
+      stroke-dasharray: 290;
+      animation: orbitArc 1.6s ease-in-out infinite;
+    }
+
+    /* 6. Raised Depth Tactile Ripple */
+    @keyframes raisedRipple {
+      0%, 100% { transform: translate(0px, 0px); }
+      35%      { transform: translate(11px, -11px); }
+      70%      { transform: translate(2px, -2px); }
+    }
+    .ldr-raised .lift-leaf {
+      animation: raisedRipple 1.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    .ldr-raised .r-1 { animation-delay: 0ms; }
+    .ldr-raised .r-2 { animation-delay: 160ms; }
+    .ldr-raised .r-3 { animation-delay: 320ms; }
+    .ldr-raised .r-4 { animation-delay: 480ms; }
+
+    /* Live Widget Context Strip */
+    .widget-loader-strip {
+      margin-block-start: 1rem;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    @media (max-width: 820px) {
+      .widget-loader-strip { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .widget-demo-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .widget-demo-label {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.69rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .demo-btn-loading {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      align-self: flex-start;
+      padding: 0.52rem 0.95rem;
+      border-radius: 10px;
+      background: var(--villeui-color-6);
+      color: #09210a;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .demo-query-pill {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.55rem 0.8rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      font-size: 0.82rem;
+      color: var(--text);
+    }
+
+    .demo-overlay-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      padding: 0.75rem;
+      border-radius: 10px;
+      border: 1px dashed var(--border);
+      background: var(--surface-subtle);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* Section 4: Real Ville UI Layout Scenarios */
+    .scenarios {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.35rem;
+    }
+
+    .scenario-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.25rem 1.35rem 1.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .scenario-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
+    }
+
+    .scenario-head h3 {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 600;
+    }
+
+    .scenario-head span {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .mock-headers {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.75rem;
+    }
+
+    .mock-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding: 0.72rem 1rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+    }
+
+    .mock-bar-dark {
+      background: #111316;
+      border-color: rgba(255, 255, 255, 0.10);
+      color: #f4f4f5;
+    }
+
+    .mock-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 650;
+      font-size: 0.92rem;
+      letter-spacing: -0.015em;
+    }
+
+    .mock-brand img,
+    .mock-brand svg {
+      display: block;
+      inline-size: 24px;
+      block-size: 24px;
+    }
+
+    .mock-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.9rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .mock-bar-dark .mock-nav { color: #a1a1aa; }
+
+    .mock-cta {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.3rem 0.68rem;
+      border-radius: 8px;
+      background: var(--villeui-color-6);
+      color: #09210a;
+    }
+
+    .mock-cta-studio {
+      background: var(--text);
+      color: var(--bg);
+    }
+
+    .hero-pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    @media (max-width: 820px) {
+      .hero-pair { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .hero-card {
+      padding: 1.45rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .hero-card-product {
+      background:
+        radial-gradient(circle at 92% 14%, color-mix(in oklab, var(--accent) 16%, transparent), transparent 48%),
+        var(--surface-subtle);
+    }
+
+    .hero-lockup {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .hero-lockup img {
+      display: block;
+      inline-size: 36px;
+      block-size: 36px;
+    }
+
+    .hero-domain {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .hero-card h4 {
+      margin: 0;
+      font-size: 1.24rem;
+      font-weight: 700;
+      letter-spacing: -0.028em;
+      line-height: 1.22;
+    }
+
+    .hero-card p {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .spec-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-block-start: auto;
+      padding-block-start: 0.35rem;
+    }
+
+    /* Scenario C: PWA Shell & Optical Size Ladder */
+    .pwa-shell {
+      display: grid;
+      grid-template-columns: 56px 215px minmax(0, 1fr);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      overflow: clip;
+      min-block-size: 215px;
+    }
+
+    @media (max-width: 720px) {
+      .pwa-shell { grid-template-columns: 52px minmax(0, 1fr); }
+      .pwa-sidebar { display: none; }
+    }
+
+    .pwa-ribbon {
+      background: #121417;
+      border-inline-end: 1px solid rgba(255, 255, 255, 0.08);
+      padding-block: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .pwa-ribbon img {
+      display: block;
+      inline-size: 26px;
+      block-size: 26px;
+      border-radius: 6px;
+      object-fit: contain;
+    }
+
+    .pwa-ribbon .rail-sep {
+      inline-size: 22px;
+      block-size: 1px;
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .pwa-sidebar {
+      background: var(--surface-subtle);
+      border-inline-end: 1px solid var(--border);
+      padding: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      font-size: 0.78rem;
+    }
+
+    .pwa-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.36rem 0.5rem;
+      border-radius: 7px;
+      color: var(--muted);
+    }
+
+    .pwa-item.active {
+      background: var(--accent-soft);
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .pwa-item img,
+    .pwa-item svg {
+      display: block;
+      inline-size: 16px;
+      block-size: 16px;
+      object-fit: contain;
+      flex: none;
+    }
+
+    .pwa-canvas {
+      padding: 1rem 1.15rem;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .size-ladder {
+      display: flex;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 1.15rem;
+    }
+
+    .size-step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.3rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.68rem;
+      color: var(--muted);
+    }
+
+    .size-step img {
+      display: block;
+      object-fit: contain;
+    }
+
+    /* Scenario D: 1200x630 Open Graph Social Card */
+    .og-card {
+      position: relative;
+      aspect-ratio: 1200 / 630;
+      inline-size: 100%;
+      max-inline-size: 760px;
+      margin-inline: auto;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background:
+        radial-gradient(circle at 86% 24%, rgba(72, 205, 74, 0.22), transparent 46%),
+        radial-gradient(circle at 12% 88%, rgba(37, 150, 43, 0.16), transparent 48%),
+        #0b0d10;
+      color: #f4f4f5;
+      padding: clamp(1.25rem, 3.6vw, 2.5rem);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: clip;
+    }
+
+    .og-contours {
+      position: absolute;
+      inset: 0;
+      inline-size: 100%;
+      block-size: 100%;
+      opacity: 0.14;
+      pointer-events: none;
+    }
+
+    .og-top,
+    .og-main,
+    .og-bottom {
+      position: relative;
+      z-index: 1;
+    }
+
+    .og-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .og-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-weight: 650;
+      font-size: clamp(0.95rem, 2vw, 1.15rem);
+    }
+
+    .og-ver {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: clamp(0.68rem, 1.3vw, 0.78rem);
+      color: #69d66c;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid rgba(105, 214, 108, 0.34);
+      background: rgba(105, 214, 108, 0.12);
+    }
+
+    .og-main h4 {
+      margin: 0;
+      font-size: clamp(1.25rem, 3.3vw, 2.05rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.14;
+      max-inline-size: 26ch;
+    }
+
+    .og-main p {
+      margin: 0.65rem 0 0;
+      font-size: clamp(0.76rem, 1.6vw, 0.96rem);
+      color: #a1a1aa;
+      max-inline-size: 52ch;
+    }
+
+    .og-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      padding-block-start: 0.75rem;
+      border-block-start: 1px solid rgba(255, 255, 255, 0.10);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: clamp(0.64rem, 1.2vw, 0.74rem);
+      color: #a1a1aa;
+    }
+
+    .og-steward {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      color: #f4f4f5;
+    }
+
+    .mock-footer {
+      padding: 1rem 1.15rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .steward-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    /* Section 5: Brand Palette & Tokens */
+    .palette-strip {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.65rem;
+    }
+
+    @media (max-width: 760px) {
+      .palette-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .swatch-chip {
+      text-align: start;
+      padding: 0.65rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      font: inherit;
+      transition: border-color 140ms ease, transform 140ms ease;
+    }
+
+    .swatch-chip:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-1px);
+    }
+
+    .swatch-bar {
+      block-size: 34px;
+      border-radius: 6px;
+      background: var(--sw);
+      border: 1px solid color-mix(in oklab, var(--text) 12%, transparent);
+    }
+
+    .swatch-name {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.7rem;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .swatch-hex {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.68rem;
+      color: var(--muted);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .asset-card,
+      .swatch-chip,
+      .scheme-toggle,
+      .ctrl-btn,
+      .jump-pill,
+      .back-link,
+      .ville-fan-exact .leaf,
+      .ville-fan-geo .leaf,
+      .space-v,
+      .space-stars-fast,
+      .space-stars-slow,
+      .space-trails,
+      .v-arm-left,
+      .v-arm-right,
+      .depth-layer,
+      .depth-shadow,
+      .extrude-step,
+      .loader-svg *,
+      .widget-demo-loader *,
+      .fire-flicker .leaf {
+        transition: none;
+        animation: none !important;
+      }
+      .hover-fan .leaf-outer-left,
+      .hover-fan .leaf-inner-left,
+      .hover-fan .leaf-inner-right,
+      .hover-fan .leaf-outer-right,
+      .one-to-v-hover .v-arm-left,
+      .one-to-v-hover .v-arm-right {
+        transform: rotate(0deg);
+        opacity: 1;
+      }
+      .asset-card:hover,
+      .swatch-chip:hover {
+        transform: none;
+      }
+    }
+
+    footer {
+      max-inline-size: 1080px;
+      margin-inline: auto;
+      padding: 1.75rem 1.5rem 3rem;
+      border-block-start: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    footer code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.8em;
+      padding: 0.12rem 0.4rem;
+      border-radius: 5px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-link" href="./index.html">
+        <img src="./assets/ville_logo.svg" alt="" width="26" height="26" />
+        <span>Ville Brand Kit</span>
+      </a>
+      <div class="nav-right">
+        <a class="back-link" href="./index.html">Overview</a>
+        <a class="back-link" href="./ecosystem.html">Ecosystem</a>
+        <a class="back-link" href="./themes.html">Themes</a>
+        <a class="back-link" href="./brand.html" style="color:var(--text);font-weight:600;" aria-current="page">Brand</a>
+        <a class="back-link" href="./qooxdoo.html">Qooxdoo</a>
+        <button class="scheme-toggle" id="schemeToggle" type="button">
+          <span class="opt-dark">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            <span>Dark</span>
+            <span class="sr-only">Switch to dark theme</span>
+          </span>
+          <span class="opt-light">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <span>Light</span>
+            <span class="sr-only">Switch to light theme</span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="intro">
+      <h1>Ville Software &amp; Ville UI Brand Kit</h1>
+      <p>Living visual specimen for all 12 studio &amp; product brand marks, interactive SVG motion studies (Space Flight, 1→V Unfold, Leaf Fanning), Rainbow &amp; Multi-Theme editions, and real Ville UI layout scenarios.</p>
+      <nav class="jump-nav" aria-label="Brand kit sections">
+        <a class="jump-pill" href="#assets">Brand Assets (15)</a>
+        <a class="jump-pill" href="#raised-depth">Raised Depth &amp; 3D (04)</a>
+        <a class="jump-pill" href="#studio-motion">Studio Motion</a>
+        <a class="jump-pill" href="#villeui-motion">Ville UI Editions (06)</a>
+        <a class="jump-pill" href="#widget-loaders">Widget Loaders (06)</a>
+        <a class="jump-pill" href="#scenarios">Layout Scenarios</a>
+        <a class="jump-pill" href="#palette">Palette</a>
+      </nav>
+    </div>
+
+    <!-- SECTION 1: ALL 12 VAULT BRAND ASSETS -->
+    <section class="category" id="assets" aria-labelledby="cat-assets">
+      <div class="category-head">
+        <div class="category-head-left">
+          <span class="category-watermark" aria-hidden="true">Brand Marks</span>
+          <h2 id="cat-assets">Vault Asset Inventory (01_Business &amp; Web/assets)</h2>
+          <span class="category-count">15</span>
+        </div>
+        <div class="section-controls" role="group" aria-label="Asset backdrop mat">
+          <button class="ctrl-btn mat-btn" type="button" data-mat="auto" aria-pressed="true">Auto Mat</button>
+          <button class="ctrl-btn mat-btn" type="button" data-mat="light" aria-pressed="false">Light Mat</button>
+          <button class="ctrl-btn mat-btn" type="button" data-mat="dark" aria-pressed="false">Dark Mat</button>
+        </div>
+      </div>
+
+      <div class="asset-grid" id="assetGrid" data-mat="auto">
+        <!-- Row 1: Canonical Core Marks -->
+        <article class="asset-card">
+          <div class="asset-stage">
+            <img src="./assets/ville_logo.svg" alt="Ville Software official SVG logo" width="80" height="80" />
+          </div>
+          <div class="asset-body">
+            <div class="asset-top">
+              <h3>Ville Software (SVG)</h3>
+              <span class="pill">Studio</span>
+            </div>
+            <span class="asset-file">ville_logo.svg</span>
+            <div class="asset-meta"><span>365 B · Vector</span><span>Proprietary</span></div>
+          </div>
+        </article>
+
+        <article class="asset-card">
+          <div class="asset-stage">
+            <img src="./assets/ville_logo.png" alt="Ville Software official PNG logo" width="80" height="80" />
+          </div>
+          <div class="asset-body">
+            <div class="asset-top">
+              <h3>Ville Software (PNG)</h3>
+              <span class="pill">Studio</span>
+            </div>
+            <span class="asset-file">ville_logo.png</span>
+            <div class="asset-meta"><span>2.9 KB · Raster</span><span>Proprietary</span></div>
+          </div>
+        </article>
+
+        <article class="asset-card">
+          <div class="asset-stage">
+            <img src="./assets/villeui_logo.svg" alt="Ville UI official SVG logo" width="92" height="92" />
+          </div>
+          <div class="asset-body">
+            <div class="asset-top">
+              <h3>Ville UI (SVG)</h3>
+              <span class="pill pill-green">Product</span>
+            </div>
+            <span class="asset-file">villeui_logo.svg</span>
+            <div class="asset-meta"><span>17 KB · Vector</span><span>CC BY-SA 4.0</span></div>
+          </div>
+        </article>
+
+        <article class="asset-card">
+          <div class="asset-stage">
+            <img src="./assets/villeui_logo.png" alt="Ville UI official PNG logo" width="80" height="80" />
+          </div>
+          <div class="asset-body">
+            <div class="asset-top">
+              <h3>Ville UI (PNG)</h3>
+              <span class="pill pill-green">Product</span>
+            </div>
+            <span class="asset-file">villeui_logo.png</span>
+            <div class="asset-meta"><span>1.3 KB · Raster</span><span>CC BY-SA 4.0</span></div>
+          </div>
+        </article>
+
+        <!-- Row 2: 4 New Ville Software Studio Glow-Ups -->
+        <article class="asset-card">
+          <div class="asset-stage asset-stage-dark-disc">
+            <img class="orb-crop" src="./assets/ville_logo_bw_glass.png" alt="Ville Software black and white glass logo" width="104" height="104" loading="lazy" />
+          </div>
+          <div class="asset-body">
+            <div class="asset-top">
+              <h3>B&amp;W Glass</h3>
+              <span class="pill">Studio Glow-Up</span>
+            </div>
+            <span class="asset-file">ville_logo_bw_glass.png</span>
+            <div class="asset-meta"><span>512px · 202 KB</span><span>Smoked Glass</span></div>
+          </div>
+        </article>
+
+        <article class="asset-card">
+          <div class="asset-stage asset-stage-dark-disc">
+            <img class="orb-crop" src="./assets/ville_logo_green_tinge.png" alt="Ville Software logo with subtle Ville UI green rim tinge" width="104" height="104" loading="lazy" />
+          </div>
+          <div class="asset-body">
+            <div class="asset-top">
+              <h3>Green-Tinged Rim</h3>
+              <span class="pill pill-green">For villeui.com</span>
+            </div>
+            <span class="asset-file">ville_logo_green_tinge.png</span>
+            <div class="asset-meta"><span>512px · 202 KB</span><span>Emerald Bevel</span></div>
+          </div>
+        </article>
+
+        <article class="asset-card">
+          <div class="asset-stage asset-stage-dark-disc">
+            <img class="orb-crop" src="./assets/ville_logo_glass_orb.png" alt="Ville Software 3D glass orb logo" width="104" height="104" loading="lazy" />
+          </div>
+          <div class="asset-body">
+            <div class="asset-top">
+              <h3>3D Glass Orb</h3>
+              <span class="pill">Studio Glow-Up</span>
+            </div>
+            <span class="asset-file">ville_logo_glass_orb.png</span>
+            <div class="asset-meta"><span>512px · 236 KB</span><span>Crystal Sphere</span></div>
+          </div>
+        </article>
+
+        <article class="asset-card">
+          <div class="asset-stage asset-stage-dark-disc">
+            <img class="orb-crop" src="./assets/ville_logo_frosted_edges.png" alt="Ville Software black and white frosted edges logo" width="104" height="104" loading="lazy" />
+          </div>
+          <div class="asset-body">
+            <div class="asset-top">
+              <h3>Frosted Edges</h3>
+              <span class="pill">Studio Glow-Up</span>
+            </div>
+            <span class="asset-file">ville_logo_frosted_edges.png</span>
+            <div class="asset-meta"><span>512px · 155 KB</span><span>Matte Rim</span></div>
+          </div>
+        </article>
+
+        <article class="asset-card">
+          <div class="asset-stage asset-stage-dark-disc">
+            <img style="inline-size: 108px; block-size: 108px; border-radius: 12px; object-fit: cover;" src="./assets/ville_logo_3d_v.png" alt="Ville Software 3D extruded V logo" width="108" height="108" loading="lazy" />
+          </div>
+          <div class="asset-body">
+            <div class="asset-top">
+              <h3>3D Extruded V</h3>
+              <span class="pill">Studio 3D</span>
+            </div>
+            <span class="asset-file">ville_logo_3d_v.png</span>
+            <div class="asset-meta"><span>512px · 200 KB</span><span>3/4 Elevation</span></div>
+          </div>
+        </article>
+
+        <!-- Row 3: 4 Ville UI Glass Explorations -->
+        <article class="asset-card">
+          <div class="asset-stage">
+            <img src="./assets/villeui_logo_green_glass.png" alt="Ville UI green glass concept logo" width="98" height="98" loading="lazy" />
+          </div>
+          <div class="asset-body">
+            <div class="asset-top">
+              <h3>Green Glass</h3>
+              <span class="pill pill-green">Exploration</span>
+            </div>
+            <span class="asset-file">villeui_logo_green_glass.png</span>
+            <div class="asset-meta"><span>512px · 251 KB</span><span>5.5 MB master</span></div>
+          </div>
+        </article>
+
+        <article class="asset-card">
+          <div class="asset-stage">
+            <img src="./assets/villeui_logo_blue_glass.png" alt="Ville UI blue glass concept logo" width="98" height="98" loading="lazy" />
+          </div>
+          <div class="asset-body">
+            <div class="asset-top">
+              <h3>Blue Glass</h3>
+              <span class="pill">Exploration</span>
+            </div>
+            <span class="asset-file">villeui_logo_blue_glass.png</span>
+            <div class="asset-meta"><span>512px · 254 KB</span><span>5.8 MB master</span></div>
+          </div>
+        </article>
+
+        <article class="asset-card">
+          <div class="asset-stage">
+            <img src="./assets/villeui_logo_orange_glass.png" alt="Ville UI orange glass concept logo" width="98" height="98" loading="lazy" />
+          </div>
+          <div class="asset-body">
+            <div class="asset-top">
+              <h3>Orange Glass</h3>
+              <span class="pill">Exploration</span>
+            </div>
+            <span class="asset-file">villeui_logo_orange_glass.png</span>
+            <div class="asset-meta"><span>512px · 270 KB</span><span>6.0 MB master</span></div>
+          </div>
+        </article>
+
+        <article class="asset-card">
+          <div class="asset-stage">
+            <img src="./assets/villeui_logo_purple_glass.png" alt="Ville UI purple glass concept logo" width="98" height="98" loading="lazy" />
+          </div>
+          <div class="asset-body">
+            <div class="asset-top">
+              <h3>Purple Glass</h3>
+              <span class="pill">Exploration</span>
+            </div>
+            <span class="asset-file">villeui_logo_purple_glass.png</span>
+            <div class="asset-meta"><span>512px · 261 KB</span><span>5.9 MB master</span></div>
+          </div>
+        </article>
+
+        <!-- Fire Editions -->
+        <article class="asset-card">
+          <div class="asset-stage asset-stage-dark-disc">
+            <img style="inline-size: 108px; block-size: 108px; border-radius: 12px; object-fit: cover;" src="./assets/villeui_logo_fire_solar.png" alt="Ville UI Solar Flame fire-glass logo" width="108" height="108" loading="lazy" />
+          </div>
+          <div class="asset-body">
+            <div class="asset-top">
+              <h3>Solar Flame</h3>
+              <span class="pill">Fire Edition</span>
+            </div>
+            <span class="asset-file">villeui_logo_fire_solar.png</span>
+            <div class="asset-meta"><span>512px · 302 KB</span><span>Molten Glass</span></div>
+          </div>
+        </article>
+
+        <article class="asset-card">
+          <div class="asset-stage asset-stage-dark-disc">
+            <img style="inline-size: 108px; block-size: 108px; border-radius: 12px; object-fit: cover;" src="./assets/villeui_logo_fire_blue.png" alt="Ville UI Blue Torch fire-glass logo" width="108" height="108" loading="lazy" />
+          </div>
+          <div class="asset-body">
+            <div class="asset-top">
+              <h3>Blue Torch</h3>
+              <span class="pill">Fire Edition</span>
+            </div>
+            <span class="asset-file">villeui_logo_fire_blue.png</span>
+            <div class="asset-meta"><span>512px · 242 KB</span><span>Plasma Glass</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 2: RAISED / SOLID DEPTH & 3D LOGO STUDIES -->
+    <section class="category raised-scope" id="raised-depth" data-depth="raised" aria-labelledby="cat-raised">
+      <div class="category-head">
+        <div class="category-head-left">
+          <span class="category-watermark" aria-hidden="true">Raised Depth</span>
+          <h2 id="cat-raised">Raised / Solid-Depth &amp; 3D Logo Explorations</h2>
+          <span class="category-count">04</span>
+        </div>
+        <div class="section-controls" role="group" aria-label="Raised depth elevation level">
+          <button class="ctrl-btn depth-btn" type="button" data-depth="flat" aria-pressed="false">Flat (L0)</button>
+          <button class="ctrl-btn depth-btn" type="button" data-depth="raised" aria-pressed="true">Raised (L1)</button>
+          <button class="ctrl-btn depth-btn" type="button" data-depth="focal" aria-pressed="false">Deep Lift (L2)</button>
+        </div>
+      </div>
+
+      <div class="raised-grid">
+        <!-- 1. Ville UI — Raised Solid Depth -->
+        <article class="motion-card raised-card">
+          <div class="raised-stage" tabindex="0" aria-label="Ville UI Raised Solid Depth sprout — hover to lift leaves">
+            <svg class="raised-svg" id="raisedSproutSolid" viewBox="-40 -34 352 344" role="img" aria-label="Ville UI Raised Solid Depth Logo">
+              <g transform="translate(219.11694,-24.805731)">
+                <!-- Tier 1: Back Right Leaf + crisp solid hand-made cast shadow -->
+                <path class="depth-shadow shadow-tier-1" fill="#0d4a14" d="M -83.65,295.74 C -106,232 -98,148 -32.44,57.65 C 35.18,132.35 34.8,224 -83.65,295.74 Z" />
+                <path class="depth-layer depth-tier-1" fill="#25ef34" d="M -83.65,295.74 C -106,232 -98,148 -32.44,57.65 C 35.18,132.35 34.8,224 -83.65,295.74 Z" />
+
+                <!-- Tier 2: Outer Left Leaf + crisp solid hand-made shadow -->
+                <path class="depth-shadow shadow-tier-2" fill="#0a3b10" d="M -83.65,295.74 C -108,248 -135,169 -219.12,160.27 C -219.04,195.73 -204.58,229.04 -184.43,250.00 C -157.43,278.10 -119.33,288.54 -83.65,295.74 Z" />
+                <path class="depth-layer depth-tier-2" fill="#00cd2b" d="M -83.65,295.74 C -108,248 -135,169 -219.12,160.27 C -219.04,195.73 -204.58,229.04 -184.43,250.00 C -157.43,278.10 -119.33,288.54 -83.65,295.74 Z" />
+
+                <!-- Tier 3: Main Center-Left Leaf + crisp solid hand-made shadow -->
+                <path class="depth-shadow shadow-tier-3" fill="#072b0c" d="M -83.65,295.74 C -247.96,211.12 -190.99,101.61 -83.65,24.81 C -9.36,117.23 -34.99,161.15 -93.36,244.40 C -95.5,264 -91,282 -83.65,295.74 Z" />
+                <path class="depth-layer depth-tier-3" fill="#25962b" d="M -83.65,295.74 C -247.96,211.12 -190.99,101.61 -83.65,24.81 C -9.36,117.23 -34.99,161.15 -93.36,244.40 C -95.5,264 -91,282 -83.65,295.74 Z" />
+
+                <!-- Tier 4: Outer Right Front Leaf + crisp solid hand-made shadow -->
+                <path class="depth-shadow shadow-tier-4" fill="#06240a" d="M -83.65,295.74 C -40.24,287.33 -4.51,273.17 17.21,250.02 C 38.55,227.28 51.52,195.39 51.82,160.27 C -39.15,154.67 -70.19,181.53 -85.76,217.77 C -104.28,249.94 -83.39,295.17 -83.65,295.74 Z" />
+                <path class="depth-layer depth-tier-4" fill="#00cd2b" d="M -83.65,295.74 C -40.24,287.33 -4.51,273.17 17.21,250.02 C 38.55,227.28 51.52,195.39 51.82,160.27 C -39.15,154.67 -70.19,181.53 -85.76,217.77 C -104.28,249.94 -83.39,295.17 -83.65,295.74 Z" />
+              </g>
+            </svg>
+          </div>
+          <h3>Ville UI — Raised Solid Depth</h3>
+          <p>Zero blurry shadows: each of the 4 leaves sits on its own stepped tactile plane casting a crisp, solid hand-made shadow onto the layer behind it (akin to Clean's <strong>Raised</strong> aesthetic). Toggle <strong>Flat / Raised / Deep Lift</strong> above or hover.</p>
+          <div class="motion-actions">
+            <span class="pill pill-green">4 Stepped Solid Planes</span>
+            <span class="pill">Zero Blur</span>
+          </div>
+        </article>
+
+        <!-- 2. Ville UI — Raised Glass + Depth (Hypothesis Test) -->
+        <article class="motion-card raised-card">
+          <div class="raised-stage raised-stage-dark" tabindex="0" aria-label="Ville UI Raised Glass plus Depth test — hover to lift leaves">
+            <svg class="raised-svg raised-glass-svg" id="raisedSproutGlass" data-tint="green" viewBox="-40 -34 352 344" role="img" aria-label="Ville UI Raised Glass plus Depth Logo">
+              <defs>
+                <linearGradient id="rgl1" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" style="stop-color: var(--rg-1a); stop-opacity: 0.84;" />
+                  <stop offset="100%" style="stop-color: var(--rg-1b); stop-opacity: 0.66;" />
+                </linearGradient>
+                <linearGradient id="rgl2" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" style="stop-color: var(--rg-2a); stop-opacity: 0.80;" />
+                  <stop offset="100%" style="stop-color: var(--rg-2b); stop-opacity: 0.62;" />
+                </linearGradient>
+                <linearGradient id="rgl3" x1="15%" y1="0%" x2="85%" y2="100%">
+                  <stop offset="0%" style="stop-color: var(--rg-3a); stop-opacity: 0.86;" />
+                  <stop offset="100%" style="stop-color: var(--rg-3b); stop-opacity: 0.70;" />
+                </linearGradient>
+                <linearGradient id="rgl4" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" style="stop-color: var(--rg-4a); stop-opacity: 0.82;" />
+                  <stop offset="100%" style="stop-color: var(--rg-4b); stop-opacity: 0.66;" />
+                </linearGradient>
+              </defs>
+              <g transform="translate(219.11694,-24.805731)">
+                <path class="depth-shadow shadow-tier-1" style="fill: var(--rg-sh);" fill-opacity="0.78" d="M -83.65,295.74 C -106,232 -98,148 -32.44,57.65 C 35.18,132.35 34.8,224 -83.65,295.74 Z" />
+                <path class="depth-layer depth-tier-1" fill="url(#rgl1)" stroke="rgba(255,255,255,0.52)" stroke-width="3" stroke-linejoin="round" d="M -83.65,295.74 C -106,232 -98,148 -32.44,57.65 C 35.18,132.35 34.8,224 -83.65,295.74 Z" />
+
+                <path class="depth-shadow shadow-tier-2" style="fill: var(--rg-sh);" fill-opacity="0.80" d="M -83.65,295.74 C -108,248 -135,169 -219.12,160.27 C -219.04,195.73 -204.58,229.04 -184.43,250.00 C -157.43,278.10 -119.33,288.54 -83.65,295.74 Z" />
+                <path class="depth-layer depth-tier-2" fill="url(#rgl2)" stroke="rgba(255,255,255,0.52)" stroke-width="3" stroke-linejoin="round" d="M -83.65,295.74 C -108,248 -135,169 -219.12,160.27 C -219.04,195.73 -204.58,229.04 -184.43,250.00 C -157.43,278.10 -119.33,288.54 -83.65,295.74 Z" />
+
+                <path class="depth-shadow shadow-tier-3" style="fill: var(--rg-sh);" fill-opacity="0.82" d="M -83.65,295.74 C -247.96,211.12 -190.99,101.61 -83.65,24.81 C -9.36,117.23 -34.99,161.15 -93.36,244.40 C -95.5,264 -91,282 -83.65,295.74 Z" />
+                <path class="depth-layer depth-tier-3" fill="url(#rgl3)" stroke="rgba(255,255,255,0.52)" stroke-width="3" stroke-linejoin="round" d="M -83.65,295.74 C -247.96,211.12 -190.99,101.61 -83.65,24.81 C -9.36,117.23 -34.99,161.15 -93.36,244.40 C -95.5,264 -91,282 -83.65,295.74 Z" />
+
+                <path class="depth-shadow shadow-tier-4" style="fill: var(--rg-sh);" fill-opacity="0.86" d="M -83.65,295.74 C -40.24,287.33 -4.51,273.17 17.21,250.02 C 38.55,227.28 51.52,195.39 51.82,160.27 C -39.15,154.67 -70.19,181.53 -85.76,217.77 C -104.28,249.94 -83.39,295.17 -83.65,295.74 Z" />
+                <path class="depth-layer depth-tier-4" fill="url(#rgl4)" stroke="rgba(255,255,255,0.52)" stroke-width="3" stroke-linejoin="round" d="M -83.65,295.74 C -40.24,287.33 -4.51,273.17 17.21,250.02 C 38.55,227.28 51.52,195.39 51.82,160.27 C -39.15,154.67 -70.19,181.53 -85.76,217.77 C -104.28,249.94 -83.39,295.17 -83.65,295.74 Z" />
+              </g>
+            </svg>
+          </div>
+          <h3>Ville UI — Raised Glass + Depth (Test)</h3>
+          <p>Pairs translucent glass leaves with crisp tinted caustic shadow plates beneath each plane so you can compare Glass + Depth directly beside Solid Depth.</p>
+          <div class="motion-actions" role="group" aria-label="Raised glass colorway">
+            <button class="ctrl-btn rg-tint-btn" type="button" data-tint="green" aria-pressed="true">Green</button>
+            <button class="ctrl-btn rg-tint-btn" type="button" data-tint="blue" aria-pressed="false">Blue</button>
+            <button class="ctrl-btn rg-tint-btn" type="button" data-tint="orange" aria-pressed="false">Orange</button>
+            <button class="ctrl-btn rg-tint-btn" type="button" data-tint="purple" aria-pressed="false">Purple</button>
+          </div>
+        </article>
+
+        <!-- 3. Ville Software — Raised / Solid-Depth "V" -->
+        <article class="motion-card raised-card">
+          <div class="raised-stage" tabindex="0" aria-label="Ville Software Raised Solid Depth V — hover to lift">
+            <svg class="raised-svg studio-raised-svg" id="raisedStudioV" data-plate="mono" viewBox="-12 -10 104 104" role="img" aria-label="Ville Software Raised Solid Depth Logo">
+              <!-- Level 1: Hand-made solid disc shadow anchored below -->
+              <circle class="depth-shadow studio-disc-shadow" cx="40" cy="40" r="38.5" style="fill: var(--plate-shadow);" />
+              <!-- Level 1 Face: Black circular base -->
+              <g class="depth-layer studio-disc-face">
+                <circle cx="40" cy="40" r="38.5" fill="#090a0c" style="stroke: var(--disc-stroke);" stroke-width="1.3" />
+                <!-- Level 2: Hand-made solid V shadow cast onto the disc -->
+                <path class="depth-shadow studio-v-shadow" style="fill: var(--v-shadow);" d="M 21 23.5 H 31.8 L 40.5 47.8 L 49.6 29.5 H 44 V 23.5 H 57.5 L 43.5 58.5 H 37.5 L 26.8 29.5 H 21 Z" />
+                <!-- Level 2 Face: Crisp lifted white V -->
+                <path class="depth-layer studio-v-face" fill="#ffffff" d="M 21 23.5 H 31.8 L 40.5 47.8 L 49.6 29.5 H 44 V 23.5 H 57.5 L 43.5 58.5 H 37.5 L 26.8 29.5 H 21 Z" />
+              </g>
+            </svg>
+          </div>
+          <h3>Ville Software — Raised / Solid Depth “V”</h3>
+          <p>Directly mirrors the two-tier “hand-made shadow” depth feel: the circular badge lifts off a solid base plate while the white <code>V</code> lifts cleanly off its own crisp shadow inside the disc.</p>
+          <div class="motion-actions" role="group" aria-label="Raised V shadow plate style">
+            <button class="ctrl-btn plate-btn" type="button" data-plate="mono" aria-pressed="true">Monochrome Plate</button>
+            <button class="ctrl-btn plate-btn" type="button" data-plate="green" aria-pressed="false">Emerald Accent Plate</button>
+          </div>
+        </article>
+
+        <!-- 4. Ville Software — 3D Extruded "V" (Render + Pure-SVG 3D Switch) -->
+        <article class="motion-card raised-card">
+          <div class="raised-stage raised-stage-dark" tabindex="0" aria-label="Ville Software 3D V — toggle photorealistic render or pure vector 3D extrusion">
+            <img class="render-3d-img" id="view3DRender" src="./assets/ville_logo_3d_v.png" alt="Ville Software precision-milled 3D V logo render" width="176" height="176" />
+            <svg class="raised-svg hidden-view" id="view3DVector" viewBox="-10 -10 100 100" role="img" aria-label="Ville Software Pure-SVG 3D Extruded V Logo">
+              <defs>
+                <radialGradient id="puckFace" cx="38%" cy="32%" r="72%">
+                  <stop offset="0%" stop-color="#272a30" />
+                  <stop offset="100%" stop-color="#0a0b0e" />
+                </radialGradient>
+              </defs>
+              <!-- Puck 3D rim -->
+              <circle class="extrude-step ext-4" cx="40" cy="40" r="38" fill="#181a1f" stroke="#2d3138" stroke-width="1" />
+              <circle cx="40" cy="40" r="38" fill="url(#puckFace)" stroke="rgba(255,255,255,0.16)" stroke-width="1.2" />
+              <!-- Solid cast shadow on puck -->
+              <path class="extrude-step ext-cast" fill="#000000" fill-opacity="0.72" d="M 21 23.5 H 31.8 L 40.5 47.8 L 49.6 29.5 H 44 V 23.5 H 57.5 L 43.5 58.5 H 37.5 L 26.8 29.5 H 21 Z" />
+              <!-- Stepped 3D extrusion wall layers -->
+              <path class="extrude-step ext-5" fill="#52525b" d="M 21 23.5 H 31.8 L 40.5 47.8 L 49.6 29.5 H 44 V 23.5 H 57.5 L 43.5 58.5 H 37.5 L 26.8 29.5 H 21 Z" />
+              <path class="extrude-step ext-4" fill="#71717a" d="M 21 23.5 H 31.8 L 40.5 47.8 L 49.6 29.5 H 44 V 23.5 H 57.5 L 43.5 58.5 H 37.5 L 26.8 29.5 H 21 Z" />
+              <path class="extrude-step ext-3" fill="#a1a1aa" d="M 21 23.5 H 31.8 L 40.5 47.8 L 49.6 29.5 H 44 V 23.5 H 57.5 L 43.5 58.5 H 37.5 L 26.8 29.5 H 21 Z" />
+              <path class="extrude-step ext-2" fill="#d4d4d8" d="M 21 23.5 H 31.8 L 40.5 47.8 L 49.6 29.5 H 44 V 23.5 H 57.5 L 43.5 58.5 H 37.5 L 26.8 29.5 H 21 Z" />
+              <path class="extrude-step ext-1" fill="#e4e4e7" d="M 21 23.5 H 31.8 L 40.5 47.8 L 49.6 29.5 H 44 V 23.5 H 57.5 L 43.5 58.5 H 37.5 L 26.8 29.5 H 21 Z" />
+              <!-- Crisp top white architectural face -->
+              <path class="extrude-step ext-top" fill="#ffffff" d="M 21 23.5 H 31.8 L 40.5 47.8 L 49.6 29.5 H 44 V 23.5 H 57.5 L 43.5 58.5 H 37.5 L 26.8 29.5 H 21 Z" />
+            </svg>
+          </div>
+          <h3>Ville Software — 3D Extruded “V”</h3>
+          <p>Compare the precision-milled 3/4 studio 3D render (<code>ville_logo_3d_v.png</code>) side-by-side with a live ~1 KB pure-SVG stepped 3D extrusion that rises dynamically with the elevation toggle.</p>
+          <div class="motion-actions" role="group" aria-label="3D V display mode">
+            <button class="ctrl-btn mode3d-btn" type="button" data-mode="render" aria-pressed="true">3D Render (PNG)</button>
+            <button class="ctrl-btn mode3d-btn" type="button" data-mode="vector" aria-pressed="false">Pure-SVG 3D</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 3: VILLE SOFTWARE STUDIO LOGO ANIMATIONS -->
+    <section class="category" id="studio-motion" aria-labelledby="cat-studio-motion">
+      <div class="category-head">
+        <div class="category-head-left">
+          <span class="category-watermark" aria-hidden="true">Studio Motion</span>
+          <h2 id="cat-studio-motion">Ville Software Logo Motion Concepts</h2>
+          <span class="category-count">01 + 1 Archived</span>
+        </div>
+        <div class="section-controls">
+          <button class="ctrl-btn" id="replayStudioAnim" type="button">↻ Replay Space Flight</button>
+        </div>
+      </div>
+
+      <!-- Active Studio Animation: Flying Through Space -->
+      <article class="motion-card">
+        <div class="motion-stage motion-stage-space" tabindex="0" aria-label="Hover or focus to watch the Ville Software V fly through space">
+          <svg class="studio-anim-svg" id="studioSpace" viewBox="0 0 80 80" role="img" aria-label="Ville Software Flying Through Space Logo Animation">
+            <defs>
+              <clipPath id="spaceDiscClip">
+                <circle cx="40" cy="40" r="37.5" />
+              </clipPath>
+              <radialGradient id="spaceBg" cx="35%" cy="30%" r="75%">
+                <stop offset="0%" stop-color="#171d29" />
+                <stop offset="65%" stop-color="#07090e" />
+                <stop offset="100%" stop-color="#000000" />
+              </radialGradient>
+              <linearGradient id="ionTrail" x1="100%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.7" />
+                <stop offset="100%" stop-color="#69d66c" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+            <circle cx="40" cy="40" r="39" fill="url(#spaceBg)" stroke="rgba(255,255,255,0.22)" stroke-width="1.2" />
+            <g clip-path="url(#spaceDiscClip)">
+              <g class="space-stars-slow" stroke="#cbd5e1" stroke-linecap="round">
+                <line x1="18" y1="16" x2="15" y2="19" stroke-width="1" />
+                <line x1="58" y1="12" x2="54" y2="16" stroke-width="0.9" />
+                <line x1="68" y1="42" x2="64" y2="46" stroke-width="1" />
+                <line x1="22" y1="62" x2="18" y2="66" stroke-width="0.9" />
+                <line x1="48" y1="66" x2="45" y2="69" stroke-width="0.9" />
+                <circle cx="14" cy="40" r="0.8" fill="#e2e8f0" stroke="none" />
+                <circle cx="64" cy="24" r="0.9" fill="#e2e8f0" stroke="none" />
+              </g>
+              <g class="space-stars-fast" stroke="#ffffff" stroke-linecap="round">
+                <line x1="34" y1="6" x2="25" y2="15" stroke-width="1.2" opacity="0.85" />
+                <line x1="72" y1="22" x2="61" y2="33" stroke-width="1.4" opacity="0.9" />
+                <line x1="66" y1="54" x2="55" y2="65" stroke-width="1.1" opacity="0.8" />
+                <line x1="18" y1="44" x2="8" y2="54" stroke-width="1.2" opacity="0.75" />
+              </g>
+              <g class="space-trails" stroke="url(#ionTrail)" stroke-linecap="round">
+                <line x1="22" y1="25" x2="9" y2="38" stroke-width="2.2" />
+                <line x1="45" y1="25" x2="34" y2="36" stroke-width="1.6" />
+                <line x1="38" y1="58" x2="24" y2="72" stroke-width="2" />
+              </g>
+              <path class="space-v" fill="#ffffff" d="M 21 23.5 H 31.8 L 40.5 47.8 L 49.6 29.5 H 44 V 23.5 H 57.5 L 43.5 58.5 H 37.5 L 26.8 29.5 H 21 Z" />
+            </g>
+          </svg>
+        </div>
+        <h3>“Flying Through Space” Velocity Pass</h3>
+        <p>Uses the asymmetric top serifs of the canonical <code>V</code> as an aerodynamic wing silhouette banking through a clipped two-layer parallax starfield. Hover for cruise flight or click Replay for a warp entry.</p>
+        <div class="motion-actions">
+          <span class="pill">~1.4 KB inline SVG</span>
+          <span class="pill">Hover Cruise + Warp Replay</span>
+        </div>
+      </article>
+
+      <!-- Archived Asset: 1 -> V Unfold (Preserved if a 1 <-> V narrative emerges later) -->
+      <details class="archive-box">
+        <summary>
+          <span>Archived Motion Exploration — “1 → V” Unfold (Preserved Asset)</span>
+          <span class="pill">On Hold</span>
+        </summary>
+        <article class="motion-card">
+          <div class="motion-stage" tabindex="0" aria-label="Hover or focus to watch the numeral 1 unfold into the Ville Software V">
+            <svg class="studio-anim-svg one-to-v-hover" id="studioOneToV" viewBox="0 0 80 80" role="img" aria-label="Ville Software 1 to V Unfold Logo Animation">
+              <circle cx="40" cy="40" r="39" fill="#000000" stroke="rgba(255,255,255,0.14)" stroke-width="1" />
+              <path class="v-arm-right" fill="#ffffff" d="M 40.5 47.8 L 49.6 29.5 H 44 V 23.5 H 57.5 L 43.5 58.5 H 40.5 Z" />
+              <path class="v-arm-left" fill="#ffffff" d="M 21 23.5 H 31.8 L 40.5 47.8 L 40.5 58.5 H 37.5 L 26.8 29.5 H 21 Z" />
+            </svg>
+          </div>
+          <h3>“1 → V” Geometric Unfold</h3>
+          <p>Preserved as a ready SVG asset in case a future narrative connects the numeral <strong>1</strong> and <strong>V</strong>. Hover or click Replay to inspect.</p>
+          <div class="motion-actions">
+            <button class="ctrl-btn" id="replayOneToV" type="button">↻ Replay 1 → V</button>
+            <span class="pill">~540 B inline SVG</span>
+          </div>
+        </article>
+      </details>
+    </section>
+
+    <!-- SECTION 3: VILLE UI MOTION, LEAN CORE & CHROMATIC EDITIONS -->
+    <section class="category" id="villeui-motion" aria-labelledby="cat-villeui-motion">
+      <div class="category-head">
+        <div class="category-head-left">
+          <span class="category-watermark" aria-hidden="true">Sprout Editions</span>
+          <h2 id="cat-villeui-motion">Ville UI Fanning Motion, Lean Mark &amp; Chromatic Editions</h2>
+          <span class="category-count">06</span>
+        </div>
+        <div class="section-controls">
+          <button class="ctrl-btn" id="replayAllFan" type="button">↻ Replay All Leaf Fans</button>
+        </div>
+      </div>
+
+      <div class="motion-stack">
+        <!-- Row 1: Core & Lean Architecture Marks -->
+        <div class="motion-grid-3">
+          <article class="motion-card">
+            <div class="motion-stage" tabindex="0" aria-label="Hover or focus to fan out canonical Ville UI SVG logo">
+              <svg class="ville-fan-svg ville-fan-exact hover-fan" id="fanExactFlat" viewBox="-24 -18 320 310" role="img" aria-label="Ville UI Canonical Animated Logo">
+                <g transform="translate(219.11694,-24.805731)">
+                  <path class="leaf leaf-inner-right" fill="#25ef34" d="M -83.65,295.74 C -106,232 -98,148 -32.44,57.65 C 35.18,132.35 34.8,224 -83.65,295.74 Z" />
+                  <path class="leaf leaf-outer-left" fill="#00cd2b" d="M -83.65,295.74 C -108,248 -135,169 -219.12,160.27 C -219.04,195.73 -204.58,229.04 -184.43,250.00 C -157.43,278.10 -119.33,288.54 -83.65,295.74 Z" />
+                  <path class="leaf leaf-inner-left" fill="#25962b" d="M -83.65,295.74 C -247.96,211.12 -190.99,101.61 -83.65,24.81 C -9.36,117.23 -34.99,161.15 -93.36,244.40 C -95.5,264 -91,282 -83.65,295.74 Z" />
+                  <path class="leaf leaf-outer-right" fill="#00cd2b" d="M -83.65,295.74 C -40.24,287.33 -4.51,273.17 17.21,250.02 C 38.55,227.28 51.52,195.39 51.82,160.27 C -39.15,154.67 -70.19,181.53 -85.76,217.77 C -104.28,249.94 -83.39,295.17 -83.65,295.74 Z" />
+                </g>
+              </svg>
+            </div>
+            <h3>Canonical Full Sprout (Flat)</h3>
+            <p>Full-bodied closed leaf curves anchored at the stem — represents the complete <strong>Ville UI</strong> framework (<code>@villeui/core/full</code>, all 257 classes &amp; 8 themes).</p>
+            <div class="motion-actions">
+              <span class="pill pill-green">Flagship Mark</span>
+              <span class="pill">~1.1 KB SVG</span>
+            </div>
+          </article>
+
+          <article class="motion-card">
+            <div class="motion-stage motion-stage-dark" tabindex="0" aria-label="Hover or focus to fan out glassy Ville UI SVG logo">
+              <svg class="ville-fan-svg ville-fan-exact hover-fan glass-svg" id="fanExactGlass" data-tint="green" viewBox="-24 -18 320 310" role="img" aria-label="Ville UI Glassy Animated SVG Logo">
+                <defs>
+                  <linearGradient id="gl1" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color: var(--g1-a); stop-opacity: 0.85;" />
+                    <stop offset="100%" style="stop-color: var(--g1-b); stop-opacity: 0.68;" />
+                  </linearGradient>
+                  <linearGradient id="gl2" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color: var(--g2-a); stop-opacity: 0.80;" />
+                    <stop offset="100%" style="stop-color: var(--g2-b); stop-opacity: 0.65;" />
+                  </linearGradient>
+                  <linearGradient id="gl3" x1="15%" y1="0%" x2="85%" y2="100%">
+                    <stop offset="0%" style="stop-color: var(--g3-a); stop-opacity: 0.86;" />
+                    <stop offset="100%" style="stop-color: var(--g3-b); stop-opacity: 0.72;" />
+                  </linearGradient>
+                  <linearGradient id="gl4" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color: var(--g4-a); stop-opacity: 0.82;" />
+                    <stop offset="100%" style="stop-color: var(--g4-b); stop-opacity: 0.68;" />
+                  </linearGradient>
+                </defs>
+                <g transform="translate(219.11694,-24.805731)">
+                  <path class="leaf leaf-inner-right" fill="url(#gl1)" stroke="var(--g-stroke)" stroke-width="3.2" stroke-linejoin="round" d="M -83.65,295.74 C -106,232 -98,148 -32.44,57.65 C 35.18,132.35 34.8,224 -83.65,295.74 Z" />
+                  <path class="leaf leaf-outer-left" fill="url(#gl2)" stroke="var(--g-stroke)" stroke-width="3.2" stroke-linejoin="round" d="M -83.65,295.74 C -108,248 -135,169 -219.12,160.27 C -219.04,195.73 -204.58,229.04 -184.43,250.00 C -157.43,278.10 -119.33,288.54 -83.65,295.74 Z" />
+                  <path class="leaf leaf-inner-left" fill="url(#gl3)" stroke="var(--g-stroke)" stroke-width="3.2" stroke-linejoin="round" d="M -83.65,295.74 C -247.96,211.12 -190.99,101.61 -83.65,24.81 C -9.36,117.23 -34.99,161.15 -93.36,244.40 C -95.5,264 -91,282 -83.65,295.74 Z" />
+                  <path class="leaf leaf-outer-right" fill="url(#gl4)" stroke="var(--g-stroke)" stroke-width="3.2" stroke-linejoin="round" d="M -83.65,295.74 C -40.24,287.33 -4.51,273.17 17.21,250.02 C 38.55,227.28 51.52,195.39 51.82,160.27 C -39.15,154.67 -70.19,181.53 -85.76,217.77 C -104.28,249.94 -83.39,295.17 -83.65,295.74 Z" />
+                </g>
+              </svg>
+            </div>
+            <h3>Glassy SVG Fan (4 Colorways)</h3>
+            <p>Translucent glass gradients with all 4 leaves cleanly closed at the stem — switches live between Green, Blue, Orange, and Purple in ~1.6 KB.</p>
+            <div class="motion-actions" role="group" aria-label="Glassy SVG colorway">
+              <button class="ctrl-btn tint-btn" type="button" data-tint="green" aria-pressed="true">Green</button>
+              <button class="ctrl-btn tint-btn" type="button" data-tint="blue" aria-pressed="false">Blue</button>
+              <button class="ctrl-btn tint-btn" type="button" data-tint="orange" aria-pressed="false">Orange</button>
+              <button class="ctrl-btn tint-btn" type="button" data-tint="purple" aria-pressed="false">Purple</button>
+            </div>
+          </article>
+
+          <article class="motion-card">
+            <div class="motion-stage" tabindex="0" aria-label="Hover or focus to fan out slim lean-core Ville UI mark">
+              <svg class="ville-fan-svg ville-fan-geo hover-fan" id="fanGeometric" viewBox="-15 -15 130 130" role="img" aria-label="Ville UI Lean Core Geometric Logo">
+                <path class="leaf leaf-inner-right" fill="#18e018" d="M 50,100 C 46,64 56,30 69,13 C 88,36 86,74 50,100 Z" />
+                <path class="leaf leaf-outer-left" fill="#00c818" d="M 50,100 C 20,92 2,74 0,50 C 22,52 38,68 50,100 Z" />
+                <path class="leaf leaf-inner-left" fill="#1d8518" d="M 50,100 C 12,72 8,36 50,0 C 74,34 72,68 50,100 Z" />
+                <path class="leaf leaf-outer-right" fill="#04d124" d="M 50,100 C 42,66 64,46 100,50 C 98,78 78,94 50,100 Z" />
+              </svg>
+            </div>
+            <h3>Lean Core Mark (Minimal Geometric)</h3>
+            <p>Thinner, ultra-minimal silhouette proposed as the visual badge for Ville UI's <strong>lean side</strong>: <code>@villeui/core/kernel</code> (~15 KB), Gear 2 tree-shaken bundles, and headless <code>@villeui/core/ssr</code>.</p>
+            <div class="motion-actions">
+              <span class="pill pill-green">Kernel / Gear 2 Lean</span>
+              <span class="pill">~520 B SVG</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Row 2: Rainbow Pride, Multi-Theme & Living Fire Editions -->
+        <div class="motion-grid-3">
+          <!-- Pride Rainbow Edition -->
+          <article class="motion-card">
+            <div class="motion-stage motion-stage-dark" tabindex="0" aria-label="Hover or focus to fan out Pride rainbow Ville UI logo">
+              <svg class="ville-fan-svg ville-fan-exact hover-fan finish-toggle-svg" id="fanRainbow" data-finish="flat" viewBox="-24 -18 320 310" role="img" aria-label="Ville UI Pride Rainbow Edition Logo">
+                <defs>
+                  <linearGradient id="prideGrad" x1="-220" y1="260" x2="55" y2="35" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%"   stop-color="#ef4444" />
+                    <stop offset="20%"  stop-color="#f97316" />
+                    <stop offset="40%"  stop-color="#facc15" />
+                    <stop offset="60%"  stop-color="#22c55e" />
+                    <stop offset="80%"  stop-color="#2563eb" />
+                    <stop offset="100%" stop-color="#9333ea" />
+                  </linearGradient>
+                  <linearGradient id="prideGradBack" x1="-180" y1="280" x2="65" y2="45" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%"   stop-color="#dc2626" />
+                    <stop offset="25%"  stop-color="#ea580c" />
+                    <stop offset="50%"  stop-color="#eab308" />
+                    <stop offset="72%"  stop-color="#16a34a" />
+                    <stop offset="88%"  stop-color="#1d4ed8" />
+                    <stop offset="100%" stop-color="#7e22ce" />
+                  </linearGradient>
+                </defs>
+                <g transform="translate(219.11694,-24.805731)">
+                  <path class="leaf leaf-inner-right" fill="url(#prideGradBack)" d="M -83.65,295.74 C -106,232 -98,148 -32.44,57.65 C 35.18,132.35 34.8,224 -83.65,295.74 Z" />
+                  <path class="leaf leaf-outer-left" fill="url(#prideGrad)" d="M -83.65,295.74 C -108,248 -135,169 -219.12,160.27 C -219.04,195.73 -204.58,229.04 -184.43,250.00 C -157.43,278.10 -119.33,288.54 -83.65,295.74 Z" />
+                  <path class="leaf leaf-inner-left" fill="url(#prideGrad)" d="M -83.65,295.74 C -247.96,211.12 -190.99,101.61 -83.65,24.81 C -9.36,117.23 -34.99,161.15 -93.36,244.40 C -95.5,264 -91,282 -83.65,295.74 Z" />
+                  <path class="leaf leaf-outer-right" fill="url(#prideGradBack)" d="M -83.65,295.74 C -40.24,287.33 -4.51,273.17 17.21,250.02 C 38.55,227.28 51.52,195.39 51.82,160.27 C -39.15,154.67 -70.19,181.53 -85.76,217.77 C -104.28,249.94 -83.39,295.17 -83.65,295.74 Z" />
+                </g>
+              </svg>
+            </div>
+            <h3>Pride Rainbow Edition</h3>
+            <p>Continuous 6-band Pride spectrum spanning all 4 canonical leaves for Pride celebrations and inclusive community banners. Toggle Flat or Glassy finish below.</p>
+            <div class="motion-actions" role="group" aria-label="Pride Rainbow finish">
+              <button class="ctrl-btn finish-btn" type="button" data-target="fanRainbow" data-finish="flat" aria-pressed="true">Flat</button>
+              <button class="ctrl-btn finish-btn" type="button" data-target="fanRainbow" data-finish="glass" aria-pressed="false">Glassy</button>
+              <span class="pill">Pride Celebration</span>
+            </div>
+          </article>
+
+          <!-- Multi-Theme 4-Color Leaf Edition -->
+          <article class="motion-card">
+            <div class="motion-stage motion-stage-dark" tabindex="0" aria-label="Hover or focus to fan out Multi-Theme Ville UI logo">
+              <svg class="ville-fan-svg ville-fan-exact hover-fan finish-toggle-svg" id="fanMultiTheme" data-finish="flat" viewBox="-24 -18 320 310" role="img" aria-label="Ville UI Multi-Theme Edition Logo">
+                <defs>
+                  <linearGradient id="mtBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#38bdf8" />
+                    <stop offset="100%" stop-color="#0f62fe" />
+                  </linearGradient>
+                  <linearGradient id="mtPurple" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#a855f7" />
+                    <stop offset="100%" stop-color="#6d28d9" />
+                  </linearGradient>
+                  <linearGradient id="mtGreen" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#54d056" />
+                    <stop offset="100%" stop-color="#25962b" />
+                  </linearGradient>
+                  <linearGradient id="mtOrange" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#fbbf24" />
+                    <stop offset="100%" stop-color="#ea580c" />
+                  </linearGradient>
+                </defs>
+                <g transform="translate(219.11694,-24.805731)">
+                  <!-- Back Right: Fluent / Carbon Blue -->
+                  <path class="leaf leaf-inner-right" fill="url(#mtBlue)" d="M -83.65,295.74 C -106,232 -98,148 -32.44,57.65 C 35.18,132.35 34.8,224 -83.65,295.74 Z" />
+                  <!-- Outer Left: Graphite Violet -->
+                  <path class="leaf leaf-outer-left" fill="url(#mtPurple)" d="M -83.65,295.74 C -108,248 -135,169 -219.12,160.27 C -219.04,195.73 -204.58,229.04 -184.43,250.00 C -157.43,278.10 -119.33,288.54 -83.65,295.74 Z" />
+                  <!-- Main Center-Left: Ville Green -->
+                  <path class="leaf leaf-inner-left" fill="url(#mtGreen)" d="M -83.65,295.74 C -247.96,211.12 -190.99,101.61 -83.65,24.81 C -9.36,117.23 -34.99,161.15 -93.36,244.40 C -95.5,264 -91,282 -83.65,295.74 Z" />
+                  <!-- Outer Right: Warm Amber / Semantic Accent -->
+                  <path class="leaf leaf-outer-right" fill="url(#mtOrange)" d="M -83.65,295.74 C -40.24,287.33 -4.51,273.17 17.21,250.02 C 38.55,227.28 51.52,195.39 51.82,160.27 C -39.15,154.67 -70.19,181.53 -85.76,217.77 C -104.28,249.94 -83.39,295.17 -83.65,295.74 Z" />
+                </g>
+              </svg>
+            </div>
+            <h3>Multi-Theme Foundry Edition (4 Leaf Colors)</h3>
+            <p>Each leaf carries a distinct colorway (<strong>Green</strong> Ville · <strong>Blue</strong> Fluent/Carbon · <strong>Purple</strong> Graphite · <strong>Orange</strong> Warm Accent) to signal swappable themes on <code>villeui.com/themes</code> or theme switchers.</p>
+            <div class="motion-actions" role="group" aria-label="Multi-Theme finish">
+              <button class="ctrl-btn finish-btn" type="button" data-target="fanMultiTheme" data-finish="flat" aria-pressed="true">Flat</button>
+              <button class="ctrl-btn finish-btn" type="button" data-target="fanMultiTheme" data-finish="glass" aria-pressed="false">Glassy</button>
+              <span class="pill pill-green">For Themes Page</span>
+            </div>
+          </article>
+
+          <!-- Living Fire Flickering SVG Edition -->
+          <article class="motion-card">
+            <div class="motion-stage motion-stage-fire" tabindex="0" aria-label="Hover or focus to fan out animated flickering Fire Ville UI logo">
+              <svg class="ville-fan-svg ville-fan-exact fire-svg fire-flicker finish-toggle-svg" id="fanFire" data-flame="solar" data-finish="glass" viewBox="-24 -18 320 310" role="img" aria-label="Ville UI Animated Fire Edition Logo">
+                <defs>
+                  <linearGradient id="fireGradMain" x1="-84" y1="296" x2="-84" y2="25" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%"   style="stop-color: var(--f-core);" />
+                    <stop offset="48%"  style="stop-color: var(--f-mid);" />
+                    <stop offset="100%" style="stop-color: var(--f-tip);" />
+                  </linearGradient>
+                  <linearGradient id="fireGradSide" x1="-84" y1="296" x2="-84" y2="115" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%"   style="stop-color: var(--f-core);" />
+                    <stop offset="52%"  style="stop-color: var(--f-mid);" />
+                    <stop offset="100%" style="stop-color: var(--f-tip);" />
+                  </linearGradient>
+                </defs>
+                <g transform="translate(219.11694,-24.805731)">
+                  <path class="leaf leaf-inner-right" fill="url(#fireGradMain)" d="M -83.65,295.74 C -106,232 -98,148 -32.44,57.65 C 35.18,132.35 34.8,224 -83.65,295.74 Z" />
+                  <path class="leaf leaf-outer-left" fill="url(#fireGradSide)" d="M -83.65,295.74 C -108,248 -135,169 -219.12,160.27 C -219.04,195.73 -204.58,229.04 -184.43,250.00 C -157.43,278.10 -119.33,288.54 -83.65,295.74 Z" />
+                  <path class="leaf leaf-inner-left" fill="url(#fireGradMain)" d="M -83.65,295.74 C -247.96,211.12 -190.99,101.61 -83.65,24.81 C -9.36,117.23 -34.99,161.15 -93.36,244.40 C -95.5,264 -91,282 -83.65,295.74 Z" />
+                  <path class="leaf leaf-outer-right" fill="url(#fireGradSide)" d="M -83.65,295.74 C -40.24,287.33 -4.51,273.17 17.21,250.02 C 38.55,227.28 51.52,195.39 51.82,160.27 C -39.15,154.67 -70.19,181.53 -85.76,217.77 C -104.28,249.94 -83.39,295.17 -83.65,295.74 Z" />
+                </g>
+              </svg>
+            </div>
+            <h3>Living Fire Edition (Animated SVG)</h3>
+            <p>Incandescent core-to-tip gradients with subtle organic leaf flicker — switch between <strong>Solar</strong>, <strong>Blue Torch</strong>, and <strong>Wildfire Green</strong> flames (or Flat/Glassy).</p>
+            <div class="motion-actions" role="group" aria-label="Fire edition colorway and finish">
+              <button class="ctrl-btn flame-btn" type="button" data-flame="solar" aria-pressed="true">Solar</button>
+              <button class="ctrl-btn flame-btn" type="button" data-flame="blue" aria-pressed="false">Blue</button>
+              <button class="ctrl-btn flame-btn" type="button" data-flame="green" aria-pressed="false">Emerald</button>
+              <button class="ctrl-btn finish-btn" type="button" data-target="fanFire" data-finish="flat" aria-pressed="false">Flat</button>
+              <button class="ctrl-btn finish-btn" type="button" data-target="fanFire" data-finish="glass" aria-pressed="true">Glassy</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: VILLE UI WIDGET LOADERS -->
+    <section class="category loaders-scope" id="widget-loaders" data-size="48" data-paused="false" aria-labelledby="cat-loaders">
+      <div class="category-head">
+        <div class="category-head-left">
+          <span class="category-watermark" aria-hidden="true">Loaders</span>
+          <h2 id="cat-loaders">Ville UI Sprout Widget Loaders (Pure CSS)</h2>
+          <span class="category-count">06</span>
+        </div>
+        <div class="section-controls" role="group" aria-label="Loader size and playback controls">
+          <button class="ctrl-btn ldr-size-btn" type="button" data-size="16" aria-pressed="false">16px</button>
+          <button class="ctrl-btn ldr-size-btn" type="button" data-size="28" aria-pressed="false">28px</button>
+          <button class="ctrl-btn ldr-size-btn" type="button" data-size="48" aria-pressed="true">48px</button>
+          <button class="ctrl-btn ldr-size-btn" type="button" data-size="64" aria-pressed="false">64px</button>
+          <button class="ctrl-btn" id="toggleLoadersPlay" type="button" aria-pressed="false">⏸ Pause</button>
+        </div>
+      </div>
+
+      <div class="loader-grid">
+        <!-- Loader 1: Sequential Leaf Wave -->
+        <article class="motion-card">
+          <div class="loader-stage">
+            <svg class="loader-svg ldr-wave" viewBox="-24 -18 320 310" role="status" aria-label="Loading">
+              <g transform="translate(219.11694,-24.805731)">
+                <path class="leaf l-3" fill="#25ef34" d="M -83.65,295.74 C -106,232 -98,148 -32.44,57.65 C 35.18,132.35 34.8,224 -83.65,295.74 Z" />
+                <path class="leaf l-1" fill="#00cd2b" d="M -83.65,295.74 C -108,248 -135,169 -219.12,160.27 C -219.04,195.73 -204.58,229.04 -184.43,250.00 C -157.43,278.10 -119.33,288.54 -83.65,295.74 Z" />
+                <path class="leaf l-2" fill="#25962b" d="M -83.65,295.74 C -247.96,211.12 -190.99,101.61 -83.65,24.81 C -9.36,117.23 -34.99,161.15 -93.36,244.40 C -95.5,264 -91,282 -83.65,295.74 Z" />
+                <path class="leaf l-4" fill="#00cd2b" d="M -83.65,295.74 C -40.24,287.33 -4.51,273.17 17.21,250.02 C 38.55,227.28 51.52,195.39 51.82,160.27 C -39.15,154.67 -70.19,181.53 -85.76,217.77 C -104.28,249.94 -83.39,295.17 -83.65,295.74 Z" />
+              </g>
+            </svg>
+          </div>
+          <h3>1. Sequential Leaf Wave</h3>
+          <p>Calm left-to-right opacity and scale ripple across the 4 leaves — clear progress cue for async tables, search results, and cards.</p>
+          <div class="motion-actions"><span class="pill pill-green">Tables &amp; Cards</span></div>
+        </article>
+
+        <!-- Loader 2: Breathing Fan -->
+        <article class="motion-card">
+          <div class="loader-stage">
+            <svg class="loader-svg ldr-breathe" viewBox="-24 -18 320 310" role="status" aria-label="Loading">
+              <g transform="translate(219.11694,-24.805731)">
+                <path class="leaf l-3" fill="#25ef34" d="M -83.65,295.74 C -106,232 -98,148 -32.44,57.65 C 35.18,132.35 34.8,224 -83.65,295.74 Z" />
+                <path class="leaf l-1" fill="#00cd2b" d="M -83.65,295.74 C -108,248 -135,169 -219.12,160.27 C -219.04,195.73 -204.58,229.04 -184.43,250.00 C -157.43,278.10 -119.33,288.54 -83.65,295.74 Z" />
+                <path class="leaf l-2" fill="#25962b" d="M -83.65,295.74 C -247.96,211.12 -190.99,101.61 -83.65,24.81 C -9.36,117.23 -34.99,161.15 -93.36,244.40 C -95.5,264 -91,282 -83.65,295.74 Z" />
+                <path class="leaf l-4" fill="#00cd2b" d="M -83.65,295.74 C -40.24,287.33 -4.51,273.17 17.21,250.02 C 38.55,227.28 51.52,195.39 51.82,160.27 C -39.15,154.67 -70.19,181.53 -85.76,217.77 C -104.28,249.94 -83.39,295.17 -83.65,295.74 Z" />
+              </g>
+            </svg>
+          </div>
+          <h3>2. Breathing Fan</h3>
+          <p>Smooth continuous fold-and-bloom loop anchored at the stem — low-anxiety pacing ideal for AI chat streaming and full-panel overlays.</p>
+          <div class="motion-actions"><span class="pill pill-green">AI Chat &amp; Overlays</span></div>
+        </article>
+
+        <!-- Loader 3: Stem Bloom Cascade -->
+        <article class="motion-card">
+          <div class="loader-stage">
+            <svg class="loader-svg ldr-bloom" viewBox="-24 -18 320 310" role="status" aria-label="Loading">
+              <g transform="translate(219.11694,-24.805731)">
+                <path class="leaf l-3" fill="#25ef34" d="M -83.65,295.74 C -106,232 -98,148 -32.44,57.65 C 35.18,132.35 34.8,224 -83.65,295.74 Z" />
+                <path class="leaf l-1" fill="#00cd2b" d="M -83.65,295.74 C -108,248 -135,169 -219.12,160.27 C -219.04,195.73 -204.58,229.04 -184.43,250.00 C -157.43,278.10 -119.33,288.54 -83.65,295.74 Z" />
+                <path class="leaf l-2" fill="#25962b" d="M -83.65,295.74 C -247.96,211.12 -190.99,101.61 -83.65,24.81 C -9.36,117.23 -34.99,161.15 -93.36,244.40 C -95.5,264 -91,282 -83.65,295.74 Z" />
+                <path class="leaf l-4" fill="#00cd2b" d="M -83.65,295.74 C -40.24,287.33 -4.51,273.17 17.21,250.02 C 38.55,227.28 51.52,195.39 51.82,160.27 C -39.15,154.67 -70.19,181.53 -85.76,217.77 C -104.28,249.94 -83.39,295.17 -83.65,295.74 Z" />
+              </g>
+            </svg>
+          </div>
+          <h3>3. Stem Bloom Cascade</h3>
+          <p>Leaves grow out sequentially from the stem, pause as the full emblem, and repeat — great for app splash screens &amp; <code>PartLoader</code> chunks.</p>
+          <div class="motion-actions"><span class="pill">Splash &amp; PartLoader</span></div>
+        </article>
+
+        <!-- Loader 4: Vector Outline Trace -->
+        <article class="motion-card">
+          <div class="loader-stage">
+            <svg class="loader-svg ldr-trace" viewBox="-24 -18 320 310" role="status" aria-label="Loading">
+              <g transform="translate(219.11694,-24.805731)">
+                <path class="leaf l-3" d="M -83.65,295.74 C -106,232 -98,148 -32.44,57.65 C 35.18,132.35 34.8,224 -83.65,295.74 Z" />
+                <path class="leaf l-1" d="M -83.65,295.74 C -108,248 -135,169 -219.12,160.27 C -219.04,195.73 -204.58,229.04 -184.43,250.00 C -157.43,278.10 -119.33,288.54 -83.65,295.74 Z" />
+                <path class="leaf l-2" d="M -83.65,295.74 C -247.96,211.12 -190.99,101.61 -83.65,24.81 C -9.36,117.23 -34.99,161.15 -93.36,244.40 C -95.5,264 -91,282 -83.65,295.74 Z" />
+                <path class="leaf l-4" d="M -83.65,295.74 C -40.24,287.33 -4.51,273.17 17.21,250.02 C 38.55,227.28 51.52,195.39 51.82,160.27 C -39.15,154.67 -70.19,181.53 -85.76,217.77 C -104.28,249.94 -83.39,295.17 -83.65,295.74 Z" />
+              </g>
+            </svg>
+          </div>
+          <h3>4. Vector Outline Trace</h3>
+          <p>Monochrome <code>stroke-dashoffset</code> line drawing inheriting <code>currentColor</code> — blends effortlessly into <code>shadcn</code>, <code>carbon</code>, and <code>graphite</code> themes.</p>
+          <div class="motion-actions"><span class="pill">Theme-Agnostic Stroke</span></div>
+        </article>
+
+        <!-- Loader 5: Sprout Orbit Spinner -->
+        <article class="motion-card">
+          <div class="loader-stage">
+            <svg class="loader-svg" viewBox="0 0 120 120" role="status" aria-label="Loading">
+              <circle cx="60" cy="60" r="52" fill="none" stroke="color-mix(in oklab, var(--accent) 20%, transparent)" stroke-width="6" />
+              <g class="ldr-orbit-ring">
+                <circle class="ldr-orbit-arc" cx="60" cy="60" r="52" fill="none" stroke="var(--accent)" stroke-width="6" stroke-linecap="round" />
+              </g>
+              <g transform="translate(27, 25) scale(0.66)">
+                <path fill="#18e018" d="M 50,100 C 46,64 56,30 69,13 C 88,36 86,74 50,100 Z" />
+                <path fill="#00c818" d="M 50,100 C 20,92 2,74 0,50 C 22,52 38,68 50,100 Z" />
+                <path fill="#1d8518" d="M 50,100 C 12,72 8,36 50,0 C 74,34 72,68 50,100 Z" />
+                <path fill="#04d124" d="M 50,100 C 42,66 64,46 100,50 C 98,78 78,94 50,100 Z" />
+              </g>
+            </svg>
+          </div>
+          <h3>5. Lean Sprout Orbit Ring</h3>
+          <p>Classic high-clarity circular spinner orbiting the slim Lean Core sprout — stays unmistakably readable even shrunk down to <code>16px</code> inside buttons.</p>
+          <div class="motion-actions"><span class="pill pill-green">Best at 16px–24px</span></div>
+        </article>
+
+        <!-- Loader 6: Raised Depth Ripple -->
+        <article class="motion-card">
+          <div class="loader-stage">
+            <svg class="loader-svg ldr-raised" viewBox="-36 -30 344 336" role="status" aria-label="Loading">
+              <g transform="translate(219.11694,-24.805731)">
+                <path fill="#0d4a14" transform="translate(-5,6)" d="M -83.65,295.74 C -106,232 -98,148 -32.44,57.65 C 35.18,132.35 34.8,224 -83.65,295.74 Z" />
+                <path class="lift-leaf r-3" fill="#25ef34" d="M -83.65,295.74 C -106,232 -98,148 -32.44,57.65 C 35.18,132.35 34.8,224 -83.65,295.74 Z" />
+
+                <path fill="#0a3b10" transform="translate(-6,7)" d="M -83.65,295.74 C -108,248 -135,169 -219.12,160.27 C -219.04,195.73 -204.58,229.04 -184.43,250.00 C -157.43,278.10 -119.33,288.54 -83.65,295.74 Z" />
+                <path class="lift-leaf r-1" fill="#00cd2b" d="M -83.65,295.74 C -108,248 -135,169 -219.12,160.27 C -219.04,195.73 -204.58,229.04 -184.43,250.00 C -157.43,278.10 -119.33,288.54 -83.65,295.74 Z" />
+
+                <path fill="#072b0c" transform="translate(-7,8)" d="M -83.65,295.74 C -247.96,211.12 -190.99,101.61 -83.65,24.81 C -9.36,117.23 -34.99,161.15 -93.36,244.40 C -95.5,264 -91,282 -83.65,295.74 Z" />
+                <path class="lift-leaf r-2" fill="#25962b" d="M -83.65,295.74 C -247.96,211.12 -190.99,101.61 -83.65,24.81 C -9.36,117.23 -34.99,161.15 -93.36,244.40 C -95.5,264 -91,282 -83.65,295.74 Z" />
+
+                <path fill="#06240a" transform="translate(-8,9)" d="M -83.65,295.74 C -40.24,287.33 -4.51,273.17 17.21,250.02 C 38.55,227.28 51.52,195.39 51.82,160.27 C -39.15,154.67 -70.19,181.53 -85.76,217.77 C -104.28,249.94 -83.39,295.17 -83.65,295.74 Z" />
+                <path class="lift-leaf r-4" fill="#00cd2b" d="M -83.65,295.74 C -40.24,287.33 -4.51,273.17 17.21,250.02 C 38.55,227.28 51.52,195.39 51.82,160.27 C -39.15,154.67 -70.19,181.53 -85.76,217.77 C -104.28,249.94 -83.39,295.17 -83.65,295.74 Z" />
+              </g>
+            </svg>
+          </div>
+          <h3>6. Raised Depth Ripple</h3>
+          <p>Each leaf lifts cleanly off its crisp solid hand-made shadow in sequence — ties your <strong>Raised</strong> depth language straight into widget wait states.</p>
+          <div class="motion-actions"><span class="pill">Tactile Raised Feel</span></div>
+        </article>
+      </div>
+
+      <!-- Live Widget Context Demos -->
+      <div class="widget-loader-strip">
+        <div class="widget-demo-card">
+          <span class="widget-demo-label">ville.ui.form.Button (loading)</span>
+          <div class="demo-btn-loading">
+            <svg class="widget-demo-loader" width="16" height="16" viewBox="0 0 120 120" aria-hidden="true">
+              <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(9,33,10,0.22)" stroke-width="10" />
+              <g class="ldr-orbit-ring">
+                <circle class="ldr-orbit-arc" cx="60" cy="60" r="50" fill="none" stroke="#09210a" stroke-width="10" stroke-linecap="round" />
+              </g>
+              <g transform="translate(29, 27) scale(0.62)">
+                <path fill="#09210a" d="M 50,100 C 46,64 56,30 69,13 C 88,36 86,74 50,100 Z" />
+                <path fill="#09210a" d="M 50,100 C 20,92 2,74 0,50 C 22,52 38,68 50,100 Z" />
+                <path fill="#09210a" d="M 50,100 C 12,72 8,36 50,0 C 74,34 72,68 50,100 Z" />
+                <path fill="#09210a" d="M 50,100 C 42,66 64,46 100,50 C 98,78 78,94 50,100 Z" />
+              </g>
+            </svg>
+            <span>Saving changes…</span>
+          </div>
+        </div>
+
+        <div class="widget-demo-card">
+          <span class="widget-demo-label">DuckDB-WASM / Table Query</span>
+          <div class="demo-query-pill">
+            <svg class="widget-demo-loader ldr-wave" width="22" height="22" viewBox="-24 -18 320 310" aria-hidden="true">
+              <g transform="translate(219.11694,-24.805731)">
+                <path class="leaf l-3" fill="#25ef34" d="M -83.65,295.74 C -106,232 -98,148 -32.44,57.65 C 35.18,132.35 34.8,224 -83.65,295.74 Z" />
+                <path class="leaf l-1" fill="#00cd2b" d="M -83.65,295.74 C -108,248 -135,169 -219.12,160.27 C -219.04,195.73 -204.58,229.04 -184.43,250.00 C -157.43,278.10 -119.33,288.54 -83.65,295.74 Z" />
+                <path class="leaf l-2" fill="#25962b" d="M -83.65,295.74 C -247.96,211.12 -190.99,101.61 -83.65,24.81 C -9.36,117.23 -34.99,161.15 -93.36,244.40 C -95.5,264 -91,282 -83.65,295.74 Z" />
+                <path class="leaf l-4" fill="#00cd2b" d="M -83.65,295.74 C -40.24,287.33 -4.51,273.17 17.21,250.02 C 38.55,227.28 51.52,195.39 51.82,160.27 C -39.15,154.67 -70.19,181.53 -85.76,217.77 C -104.28,249.94 -83.39,295.17 -83.65,295.74 Z" />
+              </g>
+            </svg>
+            <span>Querying 100k Parquet rows…</span>
+          </div>
+        </div>
+
+        <div class="widget-demo-card">
+          <span class="widget-demo-label">ville.ui.overlay.Overlay / Panel</span>
+          <div class="demo-overlay-box">
+            <svg class="widget-demo-loader ldr-breathe" width="32" height="32" viewBox="-24 -18 320 310" aria-hidden="true">
+              <g transform="translate(219.11694,-24.805731)">
+                <path class="leaf l-3" fill="#25ef34" d="M -83.65,295.74 C -106,232 -98,148 -32.44,57.65 C 35.18,132.35 34.8,224 -83.65,295.74 Z" />
+                <path class="leaf l-1" fill="#00cd2b" d="M -83.65,295.74 C -108,248 -135,169 -219.12,160.27 C -219.04,195.73 -204.58,229.04 -184.43,250.00 C -157.43,278.10 -119.33,288.54 -83.65,295.74 Z" />
+                <path class="leaf l-2" fill="#25962b" d="M -83.65,295.74 C -247.96,211.12 -190.99,101.61 -83.65,24.81 C -9.36,117.23 -34.99,161.15 -93.36,244.40 C -95.5,264 -91,282 -83.65,295.74 Z" />
+                <path class="leaf l-4" fill="#00cd2b" d="M -83.65,295.74 C -40.24,287.33 -4.51,273.17 17.21,250.02 C 38.55,227.28 51.52,195.39 51.82,160.27 C -39.15,154.67 -70.19,181.53 -85.76,217.77 C -104.28,249.94 -83.39,295.17 -83.65,295.74 Z" />
+              </g>
+            </svg>
+            <span>Hydrating view…</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: REAL VILLE UI LAYOUT SCENARIOS -->
+    <section class="category" id="scenarios" aria-labelledby="cat-scenarios">
+      <div class="category-head">
+        <div class="category-head-left">
+          <span class="category-watermark" aria-hidden="true">UI Contexts</span>
+          <h2 id="cat-scenarios">Real Ville UI Layout Scenarios</h2>
+          <span class="category-count">05</span>
+        </div>
+      </div>
+
+      <div class="scenarios">
+        <!-- Scenario A: AppShell Headers -->
+        <article class="scenario-box">
+          <div class="scenario-head">
+            <h3>Scenario A — AppShell Top Navigation Bars</h3>
+            <span>ville.ui.layout.AppShell · Studio B&amp;W Glass vs. Product &amp; Multi-Theme Header</span>
+          </div>
+          <div class="mock-headers">
+            <div class="mock-bar">
+              <div class="mock-brand">
+                <img class="orb-crop-sm" src="./assets/ville_logo_bw_glass.png" alt="" width="24" height="24" />
+                <span>Ville Software</span>
+              </div>
+              <div class="mock-nav">
+                <span>Modernization</span>
+                <span>Open Source</span>
+                <span>AI Workflows</span>
+                <span class="mock-cta mock-cta-studio">Architecture Review</span>
+              </div>
+            </div>
+            <div class="mock-bar mock-bar-dark">
+              <div class="mock-brand">
+                <svg viewBox="-24 -18 320 310" aria-hidden="true">
+                  <g transform="translate(219.11694,-24.805731)">
+                    <path fill="url(#mtBlue)" d="M -83.65,295.74 C -106,232 -98,148 -32.44,57.65 C 35.18,132.35 34.8,224 -83.65,295.74 Z" />
+                    <path fill="url(#mtPurple)" d="M -83.65,295.74 C -108,248 -135,169 -219.12,160.27 C -219.04,195.73 -204.58,229.04 -184.43,250.00 C -157.43,278.10 -119.33,288.54 -83.65,295.74 Z" />
+                    <path fill="url(#mtGreen)" d="M -83.65,295.74 C -247.96,211.12 -190.99,101.61 -83.65,24.81 C -9.36,117.23 -34.99,161.15 -93.36,244.40 C -95.5,264 -91,282 -83.65,295.74 Z" />
+                    <path fill="url(#mtOrange)" d="M -83.65,295.74 C -40.24,287.33 -4.51,273.17 17.21,250.02 C 38.55,227.28 51.52,195.39 51.82,160.27 C -39.15,154.67 -70.19,181.53 -85.76,217.77 C -104.28,249.94 -83.39,295.17 -83.65,295.74 Z" />
+                  </g>
+                </svg>
+                <span>Ville UI · Themes</span>
+                <span class="pill pill-green">8 Swappable Systems</span>
+              </div>
+              <div class="mock-nav">
+                <span>Docs</span>
+                <span>API Viewer</span>
+                <span>Themes</span>
+                <span class="mock-cta">Quickstart</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Scenario B: Two-Site Hero Lockups -->
+        <article class="scenario-box">
+          <div class="scenario-head">
+            <h3>Scenario B — Two-Site Hero Lockups (Locked Stage 1 Positioning)</h3>
+            <span>villesoftware.com (3D Orb) vs. villeui.com (Canonical Animated Sprout)</span>
+          </div>
+          <div class="hero-pair">
+            <div class="hero-card">
+              <div class="hero-lockup">
+                <img class="orb-crop" style="inline-size: 38px !important; block-size: 38px !important;" src="./assets/ville_logo_glass_orb.png" alt="" width="38" height="38" />
+                <div>
+                  <strong>Ville Software</strong>
+                  <div class="hero-domain">villesoftware.com · Parent Studio</div>
+                </div>
+              </div>
+              <h4>Modernize complex web applications without throwaway rewrites.</h4>
+              <p>An independent design and engineering consultancy specializing in durable web architecture, Laravel/Inertia &amp; Python analytics apps, and verification-first AI coding workflows.</p>
+              <div class="spec-badges">
+                <span class="pill">Open Source Stewardship</span>
+                <span class="pill">Qooxdoo → Ville UI</span>
+                <span class="pill">Verification-First AI</span>
+              </div>
+            </div>
+
+            <div class="hero-card hero-card-product">
+              <div class="hero-lockup">
+                <svg class="ville-fan-exact hover-fan" width="38" height="38" viewBox="-24 -18 320 310" aria-hidden="true">
+                  <g transform="translate(219.11694,-24.805731)">
+                    <path class="leaf leaf-inner-right" fill="#25ef34" d="M -83.65,295.74 C -106,232 -98,148 -32.44,57.65 C 35.18,132.35 34.8,224 -83.65,295.74 Z" />
+                    <path class="leaf leaf-outer-left" fill="#00cd2b" d="M -83.65,295.74 C -108,248 -135,169 -219.12,160.27 C -219.04,195.73 -204.58,229.04 -184.43,250.00 C -157.43,278.10 -119.33,288.54 -83.65,295.74 Z" />
+                    <path class="leaf leaf-inner-left" fill="#25962b" d="M -83.65,295.74 C -247.96,211.12 -190.99,101.61 -83.65,24.81 C -9.36,117.23 -34.99,161.15 -93.36,244.40 C -95.5,264 -91,282 -83.65,295.74 Z" />
+                    <path class="leaf leaf-outer-right" fill="#00cd2b" d="M -83.65,295.74 C -40.24,287.33 -4.51,273.17 17.21,250.02 C 38.55,227.28 51.52,195.39 51.82,160.27 C -39.15,154.67 -70.19,181.53 -85.76,217.77 C -104.28,249.94 -83.39,295.17 -83.65,295.74 Z" />
+                  </g>
+                </svg>
+                <div>
+                  <strong>Ville UI</strong>
+                  <div class="hero-domain">villeui.com · @villeui/core</div>
+                </div>
+              </div>
+              <h4>Pure ES2025 OOP UI. Built on Semantic HTML5 and W3C Baseline 2025–2026.</h4>
+              <p>Zero compilers, zero JSX, zero build lock-in. Two-Gear delivery (zero-build ESM or ~33–40 KB gzip Vite bundle) with 8 hot-swappable CSS design systems.</p>
+              <div class="spec-badges">
+                <span class="pill pill-green">MIT Clean-Room</span>
+                <span class="pill">CSP Trusted Types</span>
+                <span class="pill">~33–40 KB Gzip</span>
+                <span class="pill">Zero Runtime Deps</span>
+                <span class="pill">AGENTS.md Ready</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Scenario C: PWA Ribbon, Lean Kernel Pairing & Size Ladder -->
+        <article class="scenario-box">
+          <div class="scenario-head">
+            <h3>Scenario C — PWA Workspace Ribbon, Lean Kernel Mark &amp; Optical Size Ladder</h3>
+            <span>ville.ui.splitpane.Pane · Full vs. Lean Mark &amp; 16px–64px Legibility</span>
+          </div>
+          <div class="pwa-shell">
+            <div class="pwa-ribbon" aria-label="Workspace icon rail">
+              <img src="./assets/villeui_logo.svg" alt="Ville UI" width="26" height="26" />
+              <span class="rail-sep" aria-hidden="true"></span>
+              <img class="orb-crop-sm" style="inline-size: 26px !important; block-size: 26px !important;" src="./assets/ville_logo_green_tinge.png" alt="Ville Software green tinge" width="26" height="26" />
+              <img src="./assets/villeui_logo_blue_glass.png" alt="Blue glass" width="26" height="26" />
+              <img src="./assets/villeui_logo_orange_glass.png" alt="Orange glass" width="26" height="26" />
+              <img src="./assets/villeui_logo_purple_glass.png" alt="Purple glass" width="26" height="26" />
+            </div>
+            <div class="pwa-sidebar">
+              <div class="pwa-item active">
+                <img src="./assets/villeui_logo.svg" alt="" width="16" height="16" />
+                <span>@villeui/core/full</span>
+              </div>
+              <div class="pwa-item">
+                <svg viewBox="-15 -15 130 130" aria-hidden="true">
+                  <path fill="#18e018" d="M 50,100 C 46,64 56,30 69,13 C 88,36 86,74 50,100 Z" />
+                  <path fill="#00c818" d="M 50,100 C 20,92 2,74 0,50 C 22,52 38,68 50,100 Z" />
+                  <path fill="#1d8518" d="M 50,100 C 12,72 8,36 50,0 C 74,34 72,68 50,100 Z" />
+                  <path fill="#04d124" d="M 50,100 C 42,66 64,46 100,50 C 98,78 78,94 50,100 Z" />
+                </svg>
+                <span>@villeui/core/kernel (Lean)</span>
+              </div>
+              <div class="pwa-item">
+                <img src="./assets/villeui_logo_blue_glass.png" alt="" width="16" height="16" />
+                <span>API Viewer</span>
+              </div>
+              <div class="pwa-item">
+                <img src="./assets/villeui_logo_orange_glass.png" alt="" width="16" height="16" />
+                <span>Laravel Starter</span>
+              </div>
+              <div class="pwa-item">
+                <img class="orb-crop-sm" style="inline-size: 16px !important; block-size: 16px !important;" src="./assets/ville_logo_frosted_edges.png" alt="" width="16" height="16" />
+                <span>Ville Software</span>
+              </div>
+            </div>
+            <div class="pwa-canvas">
+              <div style="font-size: 0.82rem; color: var(--muted);">
+                <strong style="color: var(--text);">Optical &amp; Semantic Pairing:</strong> Flat SVGs stay razor-sharp at <code>16px</code> (full sprout for complete suite, slim minimal mark for the <code>~15 KB</code> lean kernel); 3D glass &amp; orb renders shine at <code>40px–64px+</code> hero badges.
+              </div>
+              <div class="size-ladder">
+                <div class="size-step"><img src="./assets/villeui_logo.svg" alt="" width="16" height="16" /><span>16px</span></div>
+                <div class="size-step"><img src="./assets/villeui_logo.svg" alt="" width="24" height="24" /><span>24px</span></div>
+                <div class="size-step"><img src="./assets/villeui_logo.svg" alt="" width="36" height="36" /><span>36px</span></div>
+                <div class="size-step"><img class="orb-crop" style="inline-size: 46px !important; block-size: 46px !important;" src="./assets/ville_logo_green_tinge.png" alt="" width="46" height="46" /><span>46px green</span></div>
+                <div class="size-step"><img class="orb-crop" style="inline-size: 54px !important; block-size: 54px !important;" src="./assets/ville_logo_glass_orb.png" alt="" width="54" height="54" /><span>54px orb</span></div>
+                <div class="size-step"><img src="./assets/villeui_logo_green_glass.png" alt="" width="60" height="60" /><span>60px glass</span></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Scenario D: Open Graph 1200x630 Social Card (with Green-Tinged Studio Stewardship Mark!) -->
+        <article class="scenario-box">
+          <div class="scenario-head">
+            <h3>Scenario D — Open Graph Social Card Specimen (1200×630 Ratio)</h3>
+            <span>aspect-ratio: 1200 / 630 · Uses Green-Tinged Studio Mark on villeui.com</span>
+          </div>
+          <div class="og-card">
+            <svg class="og-contours" viewBox="0 0 1200 630" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <path fill="none" stroke="#69d66c" stroke-width="1.5" d="M -50 520 Q 240 410 520 470 T 1260 360" />
+              <path fill="none" stroke="#69d66c" stroke-width="1.2" d="M -50 560 Q 280 440 580 500 T 1260 410" />
+              <path fill="none" stroke="#69d66c" stroke-width="1" d="M -50 600 Q 320 480 640 535 T 1260 465" />
+            </svg>
+            <div class="og-top">
+              <div class="og-brand">
+                <svg class="ville-fan-exact hover-fan" width="38" height="38" viewBox="-24 -18 320 310" aria-hidden="true">
+                  <g transform="translate(219.11694,-24.805731)">
+                    <path class="leaf leaf-inner-right" fill="#25ef34" d="M -83.65,295.74 C -106,232 -98,148 -32.44,57.65 C 35.18,132.35 34.8,224 -83.65,295.74 Z" />
+                    <path class="leaf leaf-outer-left" fill="#00cd2b" d="M -83.65,295.74 C -108,248 -135,169 -219.12,160.27 C -219.04,195.73 -204.58,229.04 -184.43,250.00 C -157.43,278.10 -119.33,288.54 -83.65,295.74 Z" />
+                    <path class="leaf leaf-inner-left" fill="#25962b" d="M -83.65,295.74 C -247.96,211.12 -190.99,101.61 -83.65,24.81 C -9.36,117.23 -34.99,161.15 -93.36,244.40 C -95.5,264 -91,282 -83.65,295.74 Z" />
+                    <path class="leaf leaf-outer-right" fill="#00cd2b" d="M -83.65,295.74 C -40.24,287.33 -4.51,273.17 17.21,250.02 C 38.55,227.28 51.52,195.39 51.82,160.27 C -39.15,154.67 -70.19,181.53 -85.76,217.77 C -104.28,249.94 -83.39,295.17 -83.65,295.74 Z" />
+                  </g>
+                </svg>
+                <span>Ville UI</span>
+              </div>
+              <span class="og-ver">@villeui/core · v1.0.0 Guadalupe</span>
+            </div>
+            <div class="og-main">
+              <h4>Pure ES2025 OOP UI. Built on Semantic HTML5 &amp; W3C Baseline.</h4>
+              <p>Zero compilers · Two-Gear ESM (~33–40 KB gzip) · 8 hot-swappable CSS design systems · CSP Trusted Types.</p>
+            </div>
+            <div class="og-bottom">
+              <span>villeui.com · MIT Clean-Room</span>
+              <span class="og-steward">
+                <img class="orb-crop-sm" style="inline-size: 20px !important; block-size: 20px !important;" src="./assets/ville_logo_green_tinge.png" alt="" width="20" height="20" />
+                <span>Maintained by Ville Software</span>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Scenario E: Footer Attribution with Green-Tinged Studio Mark -->
+        <article class="scenario-box">
+          <div class="scenario-head">
+            <h3>Scenario E — Studio Stewardship Footer on villeui.com</h3>
+            <span>Green-Tinged Studio Mark · MIT Code vs. CC BY-SA 4.0 Sprout Attribution</span>
+          </div>
+          <div class="mock-footer">
+            <span class="steward-lockup">
+              <img class="orb-crop-sm" src="./assets/ville_logo_green_tinge.png" alt="" width="24" height="24" />
+              <span>Maintained by <strong>Ville Software</strong> · Enterprise Support &amp; Modernization</span>
+            </span>
+            <span>Code: <strong>MIT</strong> · Sprout mark: <strong>CC BY-SA 4.0</strong></span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 5: CANONICAL BRAND PALETTE -->
+    <section class="category" id="palette" aria-labelledby="cat-palette">
+      <div class="category-head">
+        <div class="category-head-left">
+          <span class="category-watermark" aria-hidden="true">Color Tokens</span>
+          <h2 id="cat-palette">Brand Green Scale &amp; Studio Neutrals (Click to Copy)</h2>
+          <span class="category-count">10</span>
+        </div>
+      </div>
+
+      <div class="palette-strip">
+        <button class="swatch-chip" type="button" data-hex="#effbef"><span class="swatch-bar" style="--sw: #effbef;"></span><span class="swatch-name">--villeui-color-0</span><span class="swatch-hex">#effbef</span></button>
+        <button class="swatch-chip" type="button" data-hex="#ddf4de"><span class="swatch-bar" style="--sw: #ddf4de;"></span><span class="swatch-name">--villeui-color-1</span><span class="swatch-hex">#ddf4de</span></button>
+        <button class="swatch-chip" type="button" data-hex="#b5eab7"><span class="swatch-bar" style="--sw: #b5eab7;"></span><span class="swatch-name">--villeui-color-2</span><span class="swatch-hex">#b5eab7</span></button>
+        <button class="swatch-chip" type="button" data-hex="#8bdf8e"><span class="swatch-bar" style="--sw: #8bdf8e;"></span><span class="swatch-name">--villeui-color-3</span><span class="swatch-hex">#8bdf8e</span></button>
+        <button class="swatch-chip" type="button" data-hex="#69d66c"><span class="swatch-bar" style="--sw: #69d66c;"></span><span class="swatch-name">--villeui-color-4</span><span class="swatch-hex">#69d66c</span></button>
+        <button class="swatch-chip" type="button" data-hex="#54d056"><span class="swatch-bar" style="--sw: #54d056;"></span><span class="swatch-name">--villeui-color-5</span><span class="swatch-hex">#54d056</span></button>
+        <button class="swatch-chip" type="button" data-hex="#48cd4a"><span class="swatch-bar" style="--sw: #48cd4a;"></span><span class="swatch-name">--villeui-color-6</span><span class="swatch-hex">#48cd4a</span></button>
+        <button class="swatch-chip" type="button" data-hex="#3ab53c"><span class="swatch-bar" style="--sw: #3ab53c;"></span><span class="swatch-name">--villeui-color-7</span><span class="swatch-hex">#3ab53c</span></button>
+        <button class="swatch-chip" type="button" data-hex="#30a133"><span class="swatch-bar" style="--sw: #30a133;"></span><span class="swatch-name">--villeui-color-8</span><span class="swatch-hex">#30a133</span></button>
+        <button class="swatch-chip" type="button" data-hex="#25962b"><span class="swatch-bar" style="--sw: #25962b;"></span><span class="swatch-name">--villeui-color-9</span><span class="swatch-hex">#25962b</span></button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Ville Software · Official Brand Kit &amp; Visual Specimen</span>
+    <span>Maintained by <a href="https://villesoftware.com" style="color:var(--accent);text-decoration:none;font-weight:600;">Ville Software</a> · Code MIT · Sprout CC BY-SA 4.0</span>
+  </footer>
+
+  <script>
+    (() => {
+      // 1. System-aware Light / Dark Toggle
+      const meta = document.querySelector('meta[name="color-scheme"]');
+      const schemeBtn = document.getElementById("schemeToggle");
+      const mql = window.matchMedia("(prefers-color-scheme: dark)");
+
+      function readStored() {
+        try {
+          const v = localStorage.getItem("color-scheme");
+          return v === "light" || v === "dark" ? v : null;
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function applyScheme(stored) {
+        meta.content = stored || "light dark";
+      }
+
+      schemeBtn.addEventListener("click", () => {
+        const system = mql.matches ? "dark" : "light";
+        const current = readStored() || system;
+        const target = current === "dark" ? "light" : "dark";
+        if (target === system) {
+          try { localStorage.removeItem("color-scheme"); } catch (_) {}
+          applyScheme(null);
+        } else {
+          try { localStorage.setItem("color-scheme", target); } catch (_) {}
+          applyScheme(target);
+        }
+      });
+
+      window.addEventListener("storage", (e) => {
+        if (e.key === "color-scheme") applyScheme(readStored());
+      });
+
+      // 2. Asset Backdrop Mat Switcher (Auto / Light / Dark)
+      const assetGrid = document.getElementById("assetGrid");
+      const matBtns = document.querySelectorAll(".mat-btn");
+      matBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          assetGrid.dataset.mat = btn.dataset.mat;
+          matBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        });
+      });
+
+      // 3. Raised Depth Section Controls (Flat / Raised / Deep Lift, Glass Tint, Studio Plate, 3D Mode)
+      const raisedScope = document.getElementById("raised-depth");
+      const depthBtns = document.querySelectorAll(".depth-btn");
+      depthBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          raisedScope.dataset.depth = btn.dataset.depth;
+          depthBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        });
+      });
+
+      const raisedGlassSvg = document.getElementById("raisedSproutGlass");
+      const rgTintBtns = document.querySelectorAll(".rg-tint-btn");
+      rgTintBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          raisedGlassSvg.dataset.tint = btn.dataset.tint;
+          rgTintBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        });
+      });
+
+      const raisedStudioSvg = document.getElementById("raisedStudioV");
+      const plateBtns = document.querySelectorAll(".plate-btn");
+      plateBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          raisedStudioSvg.dataset.plate = btn.dataset.plate;
+          plateBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        });
+      });
+
+      const view3DRender = document.getElementById("view3DRender");
+      const view3DVector = document.getElementById("view3DVector");
+      const mode3DBtns = document.querySelectorAll(".mode3d-btn");
+      mode3DBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const isRender = btn.dataset.mode === "render";
+          view3DRender.classList.toggle("hidden-view", !isRender);
+          view3DVector.classList.toggle("hidden-view", isRender);
+          mode3DBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        });
+      });
+
+      // 4. Replay Studio Logo Animations (Space Flight + Archived 1 -> V)
+      const replayStudioBtn = document.getElementById("replayStudioAnim");
+      const replayOneToVBtn = document.getElementById("replayOneToV");
+      const studioSpace = document.getElementById("studioSpace");
+      const studioOneToV = document.getElementById("studioOneToV");
+
+      replayStudioBtn.addEventListener("click", () => {
+        studioSpace.classList.remove("space-replay");
+        void studioSpace.getBoundingClientRect();
+        studioSpace.classList.add("space-replay");
+      });
+
+      replayOneToVBtn.addEventListener("click", () => {
+        studioOneToV.classList.remove("one-to-v-hover", "one-to-v-replay");
+        void studioOneToV.getBoundingClientRect();
+        studioOneToV.classList.add("one-to-v-replay");
+      });
+
+      studioSpace.addEventListener("animationend", (e) => {
+        if (e.animationName === "spaceWarpBurst") {
+          studioSpace.classList.remove("space-replay");
+        }
+      });
+
+      studioOneToV.addEventListener("animationend", (e) => {
+        if (e.animationName === "unfoldRightFromOne") {
+          studioOneToV.classList.remove("one-to-v-replay");
+          studioOneToV.classList.add("one-to-v-hover");
+        }
+      });
+
+      // 4. Replay Load Animation on all 5 Ville UI animated SVGs
+      const replayBtn = document.getElementById("replayAllFan");
+      const fanSvgs = [
+        document.getElementById("fanExactFlat"),
+        document.getElementById("fanExactGlass"),
+        document.getElementById("fanGeometric"),
+        document.getElementById("fanRainbow"),
+        document.getElementById("fanMultiTheme")
+      ];
+
+      replayBtn.addEventListener("click", () => {
+        fanSvgs.forEach((svg) => {
+          svg.classList.remove("hover-fan", "animate-on-load");
+          void svg.getBoundingClientRect();
+          svg.classList.add("animate-on-load");
+        });
+      });
+
+      fanSvgs.forEach((svg) => {
+        svg.addEventListener("animationend", () => {
+          svg.classList.remove("animate-on-load");
+          svg.classList.add("hover-fan");
+        });
+      });
+
+      // 5. Glassy SVG Colorway Switcher
+      const glassSvg = document.getElementById("fanExactGlass");
+      const tintBtns = document.querySelectorAll(".tint-btn");
+      tintBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          glassSvg.dataset.tint = btn.dataset.tint;
+          tintBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        });
+      });
+
+      // 6. Flat / Glassy Finish Switcher & Living Fire Flame Colorway Switcher
+      document.querySelectorAll(".finish-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetId = btn.dataset.target;
+          const finish = btn.dataset.finish;
+          const targetSvg = document.getElementById(targetId);
+          if (!targetSvg) return;
+          targetSvg.dataset.finish = finish;
+          document.querySelectorAll(`.finish-btn[data-target="${targetId}"]`).forEach((b) => {
+            b.setAttribute("aria-pressed", String(b === btn));
+          });
+        });
+      });
+
+      const fireSvg = document.getElementById("fanFire");
+      const flameBtns = document.querySelectorAll(".flame-btn");
+      flameBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          fireSvg.dataset.flame = btn.dataset.flame;
+          flameBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        });
+      });
+
+      // 7. Widget Loaders Size & Pause Controls
+      const loadersScope = document.getElementById("widget-loaders");
+      const ldrSizeBtns = document.querySelectorAll(".ldr-size-btn");
+      ldrSizeBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          loadersScope.dataset.size = btn.dataset.size;
+          ldrSizeBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        });
+      });
+
+      const toggleLoadersBtn = document.getElementById("toggleLoadersPlay");
+      toggleLoadersBtn.addEventListener("click", () => {
+        const paused = loadersScope.dataset.paused === "true";
+        loadersScope.dataset.paused = String(!paused);
+        toggleLoadersBtn.setAttribute("aria-pressed", String(!paused));
+        toggleLoadersBtn.textContent = !paused ? "▶ Play" : "⏸ Pause";
+      });
+
+      // 8. Click-to-Copy Brand Hex Tokens
+      document.querySelectorAll(".swatch-chip").forEach((chip) => {
+        chip.addEventListener("click", async () => {
+          const hex = chip.dataset.hex;
+          const label = chip.querySelector(".swatch-hex");
+          try {
+            await navigator.clipboard.writeText(hex);
+            label.textContent = "Copied!";
+            setTimeout(() => { label.textContent = hex; }, 1100);
+          } catch (_) {
+            label.textContent = hex;
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

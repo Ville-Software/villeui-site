@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-audience="qooxdoo">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ville UI — Built for Qooxdoo Developers, Powered by Web Standards</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/villeui_logo.svg" />
+  <style>
+    :root {
+      --ville-0: #effbef;
+      --ville-1: #ddf4de;
+      --ville-2: #b5eab7;
+      --ville-4: #69d66c;
+      --ville-6: #48cd4a;
+      --ville-8: #30a133;
+      --ville-9: #25962b;
+
+      --bg: #f7f8f7;
+      --surface: #ffffff;
+      --surface-subtle: #f1f4f1;
+      --surface-dark: #151917;
+      --surface-dark-text: #f4f6f4;
+      --surface-dark-muted: #a6b2a8;
+      --border: #dfe5e0;
+      --text: #161b17;
+      --muted: #515d54;
+      --accent: #25962b;
+      --accent-soft: rgba(48, 161, 51, 0.11);
+      --code-bg: #141816;
+      --code-text: #e6efe7;
+      --shadow: 0 1px 2px rgba(16, 24, 18, 0.05), 0 8px 24px rgba(16, 24, 18, 0.04);
+    }
+    [data-theme="dark"] {
+      --bg: #0e110f;
+      --surface: #151a17;
+      --surface-subtle: #1c221e;
+      --surface-dark: #1e2621;
+      --surface-dark-text: #f4f6f4;
+      --surface-dark-muted: #a9b6ac;
+      --border: #28312b;
+      --text: #f1f5f2;
+      --muted: #9aa79d;
+      --accent: #69d66c;
+      --accent-soft: rgba(105, 214, 108, 0.14);
+      --code-bg: #0b0e0c;
+      --code-text: #e6efe7;
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      padding: 0.12rem 0.38rem;
+      border-radius: 5px;
+    }
+
+    [data-audience="qooxdoo"] .only-general { display: none !important; }
+    [data-audience="general"] .only-qooxdoo { display: none !important; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: color-mix(in oklab, var(--bg) 88%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .brand:hover { text-decoration: none; }
+    .brand img { width: 28px; height: 28px; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .nav-links a { color: var(--muted); font-weight: 500; }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .icon-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.42rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .icon-btn:hover { border-color: var(--accent); }
+    .back-link {
+      font-size: 0.8rem;
+      color: var(--muted);
+      padding: 0.35rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .audience-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .audience-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0.65rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      font-size: 0.86rem;
+    }
+    .audience-note { color: var(--muted); }
+    .audience-note strong { color: var(--text); }
+    .segmented {
+      display: inline-flex;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 140ms ease, color 140ms ease;
+    }
+    .seg-btn[aria-pressed="true"] {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    [data-theme="dark"] .seg-btn[aria-pressed="true"] { color: #0b120c; }
+
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem; }
+    section { padding: 4rem 0; }
+    section + section { border-top: 1px solid var(--border); }
+
+    .hero { padding: 4.25rem 0 3.75rem; }
+    .review-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.32rem 0.85rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+    }
+    .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--accent); display: inline-block;
+    }
+    .hero h1 {
+      margin: 0 0 1.15rem;
+      font-size: clamp(2.1rem, 4.3vw, 3.25rem);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      max-width: 22ch;
+    }
+    .hero-lead {
+      margin: 0 0 1.85rem;
+      font-size: 1.12rem;
+      color: var(--muted);
+      max-width: 64ch;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      margin-bottom: 2.5rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.72rem 1.25rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      text-decoration: none;
+      transition: transform 140ms ease, border-color 140ms ease;
+    }
+    .btn:hover { text-decoration: none; transform: translateY(-1px); }
+    .btn-primary { background: var(--accent); color: #ffffff; }
+    [data-theme="dark"] .btn-primary { color: #09130a; }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--accent); }
+
+    .hero-callout {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 1.15rem 1.35rem;
+      box-shadow: var(--shadow);
+      font-size: 0.95rem;
+      color: var(--muted);
+      max-width: 78ch;
+    }
+    .hero-callout strong { color: var(--text); }
+
+    .eyebrow {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+    h2 {
+      margin: 0 0 0.75rem;
+      font-size: clamp(1.55rem, 2.8vw, 2.15rem);
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+    }
+    .section-intro {
+      margin: 0 0 2rem;
+      color: var(--muted);
+      max-width: 66ch;
+      font-size: 1.02rem;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.25rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.45rem 1.5rem;
+      box-shadow: var(--shadow);
+    }
+    .card h3 { margin: 0 0 0.5rem; font-size: 1.08rem; letter-spacing: -0.015em; }
+    .card p { margin: 0; font-size: 0.94rem; color: var(--muted); }
+    .card-dark {
+      background: var(--surface-dark);
+      color: var(--surface-dark-text);
+      border: 1px solid color-mix(in oklab, var(--accent) 35%, transparent);
+    }
+    .card-dark p { color: var(--surface-dark-muted); }
+
+    .code-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1.5rem;
+    }
+    .code-panel {
+      background: var(--code-bg);
+      color: var(--code-text);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .code-header {
+      padding: 0.7rem 1.1rem;
+      background: rgba(255, 255, 255, 0.04);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #b7c8ba;
+    }
+    .code-panel pre {
+      margin: 0;
+      padding: 1.15rem 1.25rem;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.84rem;
+      line-height: 1.55;
+    }
+    .kw { color: #8bdf8e; }
+    .str { color: #fde68a; }
+    .cm { color: #7e9082; }
+
+    .step-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    .step {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.35rem;
+    }
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px; height: 28px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.84rem;
+      margin-bottom: 0.75rem;
+    }
+    .step h3 { margin: 0 0 0.4rem; font-size: 1rem; }
+    .step p { margin: 0; font-size: 0.9rem; color: var(--muted); }
+
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+      margin-top: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
+    }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 7px; top: 6px; bottom: 6px;
+      width: 2px;
+      background: var(--border);
+    }
+    .milestone {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.25rem 1.45rem;
+      box-shadow: var(--shadow);
+    }
+    .milestone::before {
+      content: "";
+      position: absolute;
+      left: -1.96rem; top: 1.4rem;
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 3px solid var(--accent);
+    }
+    .milestone-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 0.3rem;
+    }
+    .milestone h3 { margin: 0 0 0.4rem; font-size: 1.05rem; }
+    .milestone p { margin: 0; font-size: 0.94rem; color: var(--muted); }
+
+    .cta-box {
+      background: var(--surface-dark);
+      color: var(--surface-dark-text);
+      border-radius: 18px;
+      padding: 2.4rem 2.25rem;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+    @media (max-width: 780px) {
+      .cta-box { grid-template-columns: 1fr; padding: 1.75rem; }
+      .nav-links { display: none; }
+    }
+    .cta-box h2 { color: #ffffff; margin-bottom: 0.6rem; }
+    .cta-box p { color: var(--surface-dark-muted); margin: 0 0 1.25rem; }
+    .cta-links { display: flex; flex-direction: column; gap: 0.75rem; }
+    .cta-links .btn { justify-content: center; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 0 3rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .footer-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    /* Discoverable "Guadalupe" Easter Egg Trigger (Qooxdoo Community View Only) */
+    .guadalupe-easter-row {
+      margin-top: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .guadalupe-trigger {
+      appearance: none;
+      background: transparent;
+      border: none;
+      padding: 0.25rem 0;
+      font: inherit;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      border-bottom: 1px dashed color-mix(in oklab, var(--muted) 55%, transparent);
+      transition: color 140ms ease, border-color 140ms ease;
+    }
+    .guadalupe-trigger:hover,
+    .guadalupe-trigger:focus-visible {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+      outline: none;
+    }
+    .guadalupe-trigger-inline {
+      font-size: 0.84rem;
+      margin-left: 0.65rem;
+    }
+
+    /* Native Top-Layer <dialog> for Guadalupe Mountains Field Note */
+    dialog.guadalupe-dialog {
+      width: min(92vw, 760px);
+      max-height: 90dvh;
+      margin: auto;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.42);
+      overflow: hidden;
+    }
+    dialog.guadalupe-dialog::backdrop {
+      background: rgba(10, 14, 11, 0.68);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+    }
+    .gd-shell {
+      display: flex;
+      flex-direction: column;
+      max-height: 90dvh;
+    }
+    .gd-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.25rem 1.45rem 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .gd-head h2 {
+      margin: 0.15rem 0 0.2rem;
+      font-size: 1.3rem;
+      line-height: 1.25;
+    }
+    .gd-sub {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .gd-close {
+      appearance: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-size: 1.1rem;
+      line-height: 1;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .gd-close:hover { border-color: var(--accent); color: var(--accent); }
+    .gd-body {
+      padding: 1.2rem 1.45rem 1.35rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .gd-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--surface-dark);
+      border: 1px solid var(--border);
+    }
+    .gd-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .gd-counter {
+      position: absolute;
+      top: 0.7rem;
+      right: 0.75rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(12, 16, 13, 0.74);
+      color: #f4f6f4;
+      font-size: 0.76rem;
+      font-weight: 600;
+      backdrop-filter: blur(4px);
+    }
+    .gd-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(12, 16, 13, 0.65);
+      color: #ffffff;
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(4px);
+      transition: background 140ms ease, transform 140ms ease;
+    }
+    .gd-nav-btn:hover { background: rgba(12, 16, 13, 0.88); }
+    .gd-prev { left: 0.7rem; }
+    .gd-next { right: 0.7rem; }
+    .gd-caption-card {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
+    }
+    .gd-slide-kicker {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--accent);
+      margin-bottom: 0.25rem;
+    }
+    .gd-slide-title {
+      margin: 0 0 0.35rem;
+      font-size: 1.05rem;
+      line-height: 1.3;
+    }
+    .gd-slide-fact {
+      margin: 0 0 0.55rem;
+      font-size: 0.92rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .gd-photo-credit {
+      margin: 0;
+      font-size: 0.76rem;
+      color: var(--muted);
+      opacity: 0.9;
+    }
+    .gd-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .gd-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .gd-dot {
+      width: 9px;
+      height: 9px;
+      padding: 0;
+      border-radius: 999px;
+      border: none;
+      background: var(--border);
+      cursor: pointer;
+      transition: width 160ms ease, background 160ms ease;
+    }
+    .gd-dot[aria-selected="true"] {
+      width: 24px;
+      background: var(--accent);
+    }
+    .gd-npf-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border);
+    }
+    .gd-refs {
+      font-size: 0.76rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .gd-refs strong { color: var(--text); }
+    .gd-head-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+    .gd-switch-btn {
+      appearance: none;
+      height: 34px;
+      padding: 0 0.75rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .gd-switch-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Full-Screen Editorial LightBox (`ville.ui.overlay.LightBox` Pattern) */
+    dialog.guadalupe-lightbox {
+      width: 100dvw;
+      max-width: 100dvw;
+      height: 100dvh;
+      max-height: 100dvh;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: #090c0a;
+      color: #ffffff;
+      overflow: hidden;
+    }
+    dialog.guadalupe-lightbox::backdrop {
+      background: rgba(6, 9, 7, 0.9);
+    }
+    .glb-stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+    .glb-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .glb-scrim {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(to bottom, rgba(7, 10, 8, 0.45) 0%, transparent 25%),
+        linear-gradient(to top, rgba(7, 10, 8, 0.92) 0%, rgba(7, 10, 8, 0.58) 38%, rgba(7, 10, 8, 0.14) 70%, transparent 100%);
+    }
+    .glb-topbar {
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline: 0;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: clamp(1.15rem, 2.8vw, 2.25rem);
+    }
+    .glb-topbar-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .glb-counter {
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      background: rgba(12, 16, 13, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #f4f6f4;
+      font-size: 0.8rem;
+      font-weight: 600;
+      backdrop-filter: blur(8px);
+    }
+    .glb-topbar-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+    .glb-card-switch {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+      background: rgba(12, 16, 13, 0.52);
+      color: #ffffff;
+      padding: 0.55rem 1.05rem;
+      font: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+    }
+    .glb-card-switch:hover { background: rgba(255, 255, 255, 0.16); }
+    .glb-close {
+      appearance: none;
+      border: 0;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #111613;
+      padding: 0.58rem 1.35rem;
+      font: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+      transition: transform 140ms ease, background 140ms ease;
+    }
+    .glb-close:hover { background: #eef4ef; transform: translateY(-1px); }
+    .glb-bottom {
+      position: absolute;
+      inset-block-end: 0;
+      inset-inline: 0;
+      z-index: 2;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 2rem;
+      flex-wrap: wrap;
+      padding: clamp(1.35rem, 3.8vw, 3.25rem);
+    }
+    .glb-copy {
+      max-width: 44rem;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.6rem;
+    }
+    .glb-kicker {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #8bdf8e;
+    }
+    .glb-title {
+      margin: 0;
+      font-size: clamp(1.9rem, 4.2vw, 3.35rem);
+      font-weight: 700;
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+      color: #ffffff;
+    }
+    .glb-fact {
+      margin: 0;
+      font-size: clamp(0.95rem, 1.35vw, 1.08rem);
+      line-height: 1.55;
+      color: rgba(244, 246, 244, 0.9);
+      max-width: 58ch;
+    }
+    .glb-credit {
+      margin: 0;
+      font-size: 0.76rem;
+      color: rgba(244, 246, 244, 0.66);
+    }
+    .glb-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-top: 0.4rem;
+      padding: 0.72rem 1.4rem;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #111613;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+      transition: transform 140ms ease, background 140ms ease;
+    }
+    .glb-cta:hover { background: #eef4ef; transform: translateY(-1px); text-decoration: none; }
+    .glb-controls {
+      display: flex;
+      align-items: center;
+      gap: 1.15rem;
+      margin-inline-start: auto;
+    }
+    .glb-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .glb-dot {
+      width: 9px;
+      height: 9px;
+      padding: 0;
+      border: 0;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.36);
+      cursor: pointer;
+      transition: width 160ms ease, background 160ms ease;
+    }
+    .glb-dot[aria-selected="true"] {
+      width: 26px;
+      background: #ffffff;
+    }
+    .glb-arrows {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .glb-arrow {
+      appearance: none;
+      width: 46px;
+      height: 46px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      background: rgba(14, 18, 15, 0.48);
+      color: #ffffff;
+      font-size: 1.15rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(8px);
+      transition: background 140ms ease, border-color 140ms ease;
+    }
+    .glb-arrow:hover { background: rgba(255, 255, 255, 0.18); border-color: rgba(255, 255, 255, 0.72); }
+    @media (prefers-reduced-motion: reduce) {
+      .glb-close, .glb-cta, .glb-dot, .glb-arrow { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./index.html" title="Back to villeui.com Overview">
+        <img src="./assets/villeui_logo.svg" alt="Ville UI logo" />
+        <span>Ville UI</span>
+      </a>
+      <nav class="nav-links" aria-label="Page sections">
+        <a href="./index.html">← Overview</a>
+        <a href="#drivers">Why Ville UI</a>
+        <a href="#familiar-dx">Familiar DX</a>
+        <a href="#migration">Migration</a>
+        <a href="#review">Review Release</a>
+        <a href="./ecosystem.html">Ecosystem</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" type="button">Dark Mode</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="audience-bar">
+    <div class="audience-inner">
+      <div class="audience-note">
+        <span class="only-qooxdoo"><strong>Qooxdoo Community View:</strong> Framed around familiar <code>qx.*</code> patterns, migration, and community feedback.</span>
+        <span class="only-general"><strong>General Web Developer View:</strong> Framed around zero-compiler ES2025 JavaScript, native HTML5/CSS, zero-build drop-in embeds, and Vite/Turbopack tree-shakeable ESM.</span>
+      </div>
+      <div class="segmented" role="group" aria-label="Choose your perspective">
+        <button class="seg-btn" id="btnQx" type="button" aria-pressed="true">I am a Qooxdoo Developer</button>
+        <button class="seg-btn" id="btnGen" type="button" aria-pressed="false">General Web Developer</button>
+      </div>
+    </div>
+  </div>
+
+  <main id="top">
+    <div class="wrap">
+      <section class="hero">
+        <div class="review-pill">
+          <span class="dot"></span>
+          <span>Guadalupe v1 — Qooxdoo Community Review Release (Pre-v1.0.0)</span>
+        </div>
+
+        <h1 class="only-qooxdoo">The Qooxdoo developer experience you love, rebuilt on modern web standards.</h1>
+        <h1 class="only-general">A full desktop-grade UI framework in pure JavaScript and native HTML5.</h1>
+
+        <p class="hero-lead only-qooxdoo">
+          Ville UI keeps the clean object-oriented architecture, reactive properties, mixins, and data binding that made Qooxdoo a joy to build large applications with—while replacing absolute-positioned <code>&lt;div&gt;</code> layouts and custom compilers with semantic HTML5, modern CSS tokens, and the native Popover API.
+        </p>
+        <p class="hero-lead only-general">
+          Build rich, multi-theme web applications with structured classes, reactive properties, and built-in data binding—without JSX, virtual DOM diffing, or a mandatory build toolchain. Just clean ES2025 JavaScript, semantic HTML5 elements, and modern CSS.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://ville-software.github.io/villeui-demos/" target="_blank" rel="noopener">Explore Live Demos →</a>
+          <a class="btn btn-secondary" href="https://ville-software.github.io/villeui-apiviewer/" target="_blank" rel="noopener">Browse API Viewer</a>
+          <a class="btn btn-secondary" href="https://github.com/Ville-Software/villeui-demos" target="_blank" rel="noopener">View Demos Repo</a>
+        </div>
+
+        <div class="hero-callout only-qooxdoo">
+          <strong>A note to the Qooxdoo community:</strong> Guadalupe v1 is shared right now as a <strong>community review release</strong>, not an official v1.0.0 launch. Before locking anything down, I wanted fellow Qooxdoo developers to inspect the API, test the widgets, challenge assumptions, and tell me what feels right—and what still needs work.
+        </div>
+        <div class="guadalupe-easter-row only-qooxdoo">
+          <button class="guadalupe-trigger" type="button" data-open-guadalupe>
+            <span aria-hidden="true">⛰️</span>
+            <span>What’s up with the name “Guadalupe”?</span>
+          </button>
+          <span aria-hidden="true" style="color:var(--border);">·</span>
+          <button class="guadalupe-trigger" type="button" data-open-guadalupe-lightbox>
+            <span aria-hidden="true">⤢</span>
+            <span>Full-Screen LightBox Version</span>
+          </button>
+        </div>
+        <div class="hero-callout only-general">
+          <strong>Early Review Release:</strong> Guadalupe v1 is an open preview ahead of our official v1.0.0 release. Every widget renders real semantic HTML5 elements styled with pure CSS custom properties, and ships with 7 built-in Light/Dark themes.
+        </div>
+      </section>
+
+      <section id="drivers">
+        <div class="eyebrow">Base Drivers</div>
+        <h2>Why build a new UI layer on top of the browser?</h2>
+        <p class="section-intro">
+          Browsers today do natively what UI frameworks used to spend tens of thousands of lines emulating. Ville UI leans into those native capabilities instead of fighting them.
+        </p>
+
+        <div class="grid-3">
+          <div class="card">
+            <h3>100% Pure JavaScript</h3>
+            <p>Write real ES2025 classes and widgets with zero JSX, zero template DSLs, and no proprietary compiler required to run in the browser.</p>
+          </div>
+          <div class="card">
+            <h3>True Semantic HTML5</h3>
+            <p>Buttons render <code>&lt;button&gt;</code>, dialogs render native <code>&lt;dialog&gt;</code>, and popups use the browser's native Popover API—giving you accessibility and keyboard behavior for free.</p>
+          </div>
+          <div class="card">
+            <h3>Modern CSS &amp; Multi-Theme</h3>
+            <p>Layout and theming live in standard CSS Grid, Flexbox, and custom properties. Switch cleanly between Light/Dark themes (Ville, Clean, Mantine, Carbon v11, Fluent 2, Material UI, shadcn/ui, and Graphite) at runtime.</p>
+          </div>
+          <div class="card">
+            <h3>Small, Readable Runtime</h3>
+            <p>The entire class system, property engine, event bus, and data binding live in a single lightweight kernel (<code>ville-kernel.js</code>) you can read in one sitting.</p>
+          </div>
+          <div class="card">
+            <h3>Built to Outlast Churn</h3>
+            <p>Zero-compiler ES2025 with no framework lock-in. Drop it into plain HTML via <code>&lt;script type="module"&gt;</code> (Gear 1), or tree-shake down to ~35 KB gzip with Vite, Turbopack, or Laravel (Gear 2).</p>
+          </div>
+          <div class="card card-dark">
+            <h3>Zero Visual Boilerplate</h3>
+            <p>Stop hand-wiring z-index managers, focus traps, and resize listeners. Let CSS and the browser top layer do the heavy lifting while your code stays focused on application logic.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="familiar-dx">
+        <div class="eyebrow only-qooxdoo">Familiar Qooxdoo DX</div>
+        <div class="eyebrow only-general">Structured Architecture</div>
+        <h2 class="only-qooxdoo">Everything that made Qooxdoo productive—still right where you expect it.</h2>
+        <h2 class="only-general">Clean object-oriented UI engineering with batteries included.</h2>
+        <p class="section-intro only-qooxdoo">
+          If you have written Qooxdoo code in the last 15 years, you already know how to read and write Ville UI. Both <code>ville.*</code> and <code>qx.*</code> namespaces are supported out of the box.
+        </p>
+        <p class="section-intro only-general">
+          Declare typed properties, automatic change events, composable mixins, and one-line data bindings without reaching for three different third-party state libraries.
+        </p>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Classes, Mixins &amp; Interfaces</h3>
+            <p>Single inheritance with <code>extend</code>, reusable traits via <code>include</code>, and formal contracts via <code>implement</code>—plus clean <code>construct</code> and <code>destruct</code> lifecycle hooks.</p>
+          </div>
+          <div class="card">
+            <h3>Reactive Properties &amp; Binding</h3>
+            <p>Declare a property once with <code>check</code>, <code>init</code>, <code>apply</code>, and <code>event</code>. Ville UI generates <code>get*</code>, <code>set*</code>, <code>reset*</code>, and wires up <code>obj.bind("value", target, "label")</code> automatically.</p>
+          </div>
+        </div>
+
+        <div class="code-grid">
+          <div class="code-panel">
+            <div class="code-header">
+              <span class="only-qooxdoo">Familiar qx.Class.define syntax</span>
+              <span class="only-general">Structured Class Definition</span>
+              <span>Pure ES2025 .js</span>
+            </div>
+            <pre><span class="cm">// Works with both ville.Class.define and qx.Class.define</span>
+ville.Class.define(<span class="str">"myapp.CounterCard"</span>, {
+  extend: ville.ui.core.Paper,
+
+  properties: {
+    count: { check: <span class="str">"Number"</span>, init: 0, event: <span class="str">"changeCount"</span> }
+  },
+
+  construct() {
+    <span class="kw">super</span>();
+    <span class="kw">const</span> label = <span class="kw">new</span> ville.ui.typography.Text(<span class="str">"Count: 0"</span>);
+    <span class="kw">const</span> btn = <span class="kw">new</span> ville.ui.form.Button(<span class="str">"Increment"</span>);
+
+    <span class="kw">this</span>.bind(<span class="str">"count"</span>, label, <span class="str">"text"</span>, {
+      converter: (v) =&gt; <span class="str">`Count: ${v}`</span>
+    });
+
+    btn.addListener(<span class="str">"execute"</span>, () =&gt; <span class="kw">this</span>.setCount(<span class="kw">this</span>.getCount() + 1));
+    <span class="kw">this</span>.add(label, btn);
+  }
+});</pre>
+          </div>
+
+          <div class="code-panel">
+            <div class="code-header">
+              <span>What the browser actually renders</span>
+              <span>Semantic HTML5 + CSS</span>
+            </div>
+            <pre><span class="cm">&lt;!-- No nested absolute-positioned layout divs --&gt;</span>
+&lt;div class=<span class="str">"ville-paper"</span>&gt;
+  &lt;p class=<span class="str">"ville-text"</span>&gt;Count: 1&lt;/p&gt;
+  &lt;button type=<span class="str">"button"</span> class=<span class="str">"ville-button"</span>&gt;
+    Increment
+  &lt;/button&gt;
+&lt;/div&gt;
+
+<span class="cm">/* Themes &amp; Light/Dark swap via CSS tokens */</span>
+root.setAttribute(<span class="str">"data-ville-theme"</span>, <span class="str">"carbon"</span>);</pre>
+          </div>
+        </div>
+      </section>
+
+      <section id="migration">
+        <div class="eyebrow">Qx v7 → Ville UI</div>
+        <h2>A practical migration path from Qooxdoo v7.</h2>
+        <p class="section-intro">
+          Existing Qooxdoo applications represent years of hard-won domain logic. Ville UI is designed so you can modernize incrementally rather than throwing everything away for a rewrite.
+        </p>
+
+        <div class="step-list">
+          <div class="step">
+            <div class="step-num">1</div>
+            <h3>Keep Your Class &amp; Event Model</h3>
+            <p>Your <code>qx.Class.define</code>, <code>qx.core.Object</code>, properties, listeners, and data bindings continue to work with the same mental model.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <h3>Use the Class Map &amp; API Viewer</h3>
+            <p>Every widget in the <a href="https://ville-software.github.io/villeui-apiviewer/" target="_blank" rel="noopener">API Viewer</a> shows its Qooxdoo v7.9 equivalent and supports searching directly by <code>qx.*</code> class name.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <h3>Bridge with the Compatibility Adapter</h3>
+            <p>Move screens over piece by piece using the compatibility layer while replacing absolute-coordinate layouts with responsive CSS Stack, Group, and Grid containers.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">4</div>
+            <h3>Run Directly on Native ES Modules</h3>
+            <p>Once your views are on Ville UI widgets, your app runs directly on native ES modules and standard CSS with no custom Qooxdoo build step.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="story">
+        <div class="eyebrow">How We Got Here</div>
+        <h2>The story behind Ville UI — by Chris (sqville)</h2>
+        <p class="section-intro">
+          Ville UI did not start as an attempt to replace Qooxdoo. It started with a much simpler itch: wanting my Qooxdoo apps to look and feel like modern web applications without fighting CSS.
+        </p>
+
+        <div class="timeline">
+          <div class="milestone">
+            <div class="milestone-tag">Step 1 · Styling Qooxdoo</div>
+            <h3>Starting with modern CSS utility classes</h3>
+            <p>It began with <code>ville.CssUtilityClasses</code>—an experiment to bring clean, predictable CSS styling directly into Qooxdoo widgets alongside Qooxdoo's familiar component model.</p>
+          </div>
+
+          <div class="milestone">
+            <div class="milestone-tag">Step 2 · Design Tokens</div>
+            <h3>Discovering Mantine CSS</h3>
+            <p>Exploring Mantine's CSS architecture showed how far clean CSS variables, color scales, and consistent spacing tokens could take a component library—and how well that token model could pair with Qooxdoo's theming system.</p>
+          </div>
+
+          <div class="milestone">
+            <div class="milestone-tag">Step 3 · The Unlock</div>
+            <h3>The native Popover API changed everything</h3>
+            <p>Once browsers shipped the native HTML Popover API and <code>&lt;dialog&gt;</code>, a huge chunk of traditional UI framework plumbing—z-index stacks, backdrop blockers, escape-to-close, light dismiss—was suddenly built into the browser itself.</p>
+          </div>
+
+          <div class="milestone">
+            <div class="milestone-tag">Step 4 · Semantic Elements</div>
+            <h3>Overriding <code>_createContentElement()</code></h3>
+            <p>That led to the real breakthrough: by overriding <code>_createContentElement()</code>, widgets could emit genuine semantic HTML5 tags (<code>&lt;button&gt;</code>, <code>&lt;input&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;dialog&gt;</code>) instead of generic nested <code>&lt;div&gt;</code> elements.</p>
+          </div>
+
+          <div class="milestone">
+            <div class="milestone-tag">Step 5 · Progressive Evolution</div>
+            <h3>Three modes, an Adapter, and Guadalupe v1</h3>
+            <p>From there, the architecture evolved step by step—first styling Qooxdoo with modern CSS, then rendering semantic elements, then running as a standalone browser-native runtime with a compatibility adapter for existing Qooxdoo apps. That journey brings us here: <strong>Guadalupe v1</strong>, ready for the Qooxdoo community to review.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="review">
+        <div class="eyebrow">Community &amp; Enterprise SDLC Review Release</div>
+        <h2>Explore the API Viewer, 4 Live Showcases &amp; AI Evaluation Kit</h2>
+        <p class="section-intro">
+          <strong>Release Evolution Note for Evaluators &amp; AI Agents:</strong> The earlier preview before this update was mostly directed at early-stage features and visual &ldquo;eye candy&rdquo; (monolithic unminified bundles and multi-theme previews). This update adds Ville UI&rsquo;s production <strong>Two-Gear Zero-Compiler ES2025</strong> SDLC architecture: modular tree-shakeable ESM (<code>33&ndash;69 KB gzip</code>), Gear 1 zero-build drop-in (<code>164 KB gzip</code>), <code>@villeui/core/vite</code>, standard Laravel 13 <code>@vite</code>, and CI-enforced bundle budgets. Both Qooxdoo and non-Qooxdoo AI Agents can run an automated evaluation directly from the <a href="https://github.com/Ville-Software/ville/tree/main/llms/evaluation" target="_blank" rel="noopener">Self-Service LLM Evaluation Kit</a>.
+        </p>
+
+        <div class="grid-2" style="margin-bottom: 1.75rem;">
+          <a class="card" href="https://ville-software.github.io/villeui-demos/widgetbrowser/index.html" target="_blank" rel="noopener" style="display:block; color:inherit;">
+            <div class="eyebrow" style="margin-bottom:0.35rem;">Demo 1 · 8 Themes Live (Vite ESM)</div>
+            <h3>8-Theme Widget Browser →</h3>
+            <p>Hot-swap live across Ville, Clean (Default / Raised / Classic), Fluent 2, Carbon v11, Material UI, Mantine, shadcn/ui, and Graphite in Light or Dark mode.</p>
+          </a>
+
+          <a class="card" href="https://ville-software.github.io/villeui-demos/wtm/index.html" target="_blank" rel="noopener" style="display:block; color:inherit;">
+            <div class="eyebrow" style="margin-bottom:0.35rem;">Demo 2 · Data &amp; IndexedDB</div>
+            <h3>West Texas Mountains Explorer →</h3>
+            <p>30 Trans-Pecos mountain ranges backed by IndexedDB, reactive data binding, responsive AppShell drawer, 2FA PinInput, and Plotly.js charts.</p>
+          </a>
+
+          <a class="card" href="https://ville-software.github.io/villeui-demos/sixman/index.html" target="_blank" rel="noopener" style="display:block; color:inherit;">
+            <div class="eyebrow" style="margin-bottom:0.35rem;">Demo 3 · DuckDB-WASM &amp; Parquet</div>
+            <h3>Texas 6-Man Football Analytics →</h3>
+            <p>5-year relational dataset (2022–2026) with live in-browser DuckDB-WASM SQL, Parquet VFS, CSV/Parquet export, modal drill-downs, and Plotly charts.</p>
+          </a>
+
+          <a class="card card-dark" href="https://ville-software.github.io/villeui-apiviewer/" target="_blank" rel="noopener" style="display:block;">
+            <div class="eyebrow" style="color: var(--ville-4); margin-bottom:0.35rem;">269 Definitions · qx.* Search</div>
+            <h3>Interactive API Viewer →</h3>
+            <p>Classic Qooxdoo-style API Viewer built 100% with Ville UI. Search all 236 classes and 33 <code>ville-kernel.js</code> primitives—or search directly by <code>qx.*</code> v7.9 class names.</p>
+          </a>
+        </div>
+
+        <div class="cta-box">
+          <div>
+            <div class="eyebrow" style="color: var(--ville-4);">Open Feedback</div>
+            <h2>Kick the tires on Guadalupe v1.</h2>
+            <p>
+              Try the live demos, check how your existing <code>qx.*</code> patterns map in the API Viewer, and let me know what works, what is missing, and where the Qooxdoo v7 migration path can be smoother.
+            </p>
+          </div>
+          <div class="cta-links">
+            <a class="btn btn-primary" href="https://ville-software.github.io/villeui-demos/" target="_blank" rel="noopener">Open All Demos Launcher</a>
+            <a class="btn btn-secondary" href="https://github.com/Ville-Software/ville" target="_blank" rel="noopener" style="background: rgba(255,255,255,0.08); color: #fff; border-color: rgba(255,255,255,0.18);">@villeui/core Repository</a>
+            <a class="btn btn-secondary" href="https://github.com/Ville-Software/villeui-demos" target="_blank" rel="noopener" style="background: transparent; color: #c7d6ca; border-color: rgba(255,255,255,0.18);">Demos Repository</a>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>
+        Ville UI · Guadalupe v1 (Qooxdoo Community Review Release) · MIT License
+        <button class="guadalupe-trigger guadalupe-trigger-inline only-qooxdoo" type="button" data-open-guadalupe>What’s up with the name “Guadalupe”?</button>
+      </span>
+      <span><a href="https://github.com/Ville-Software/villeui-demos" target="_blank" rel="noopener">Ville-Software on GitHub</a></span>
+    </div>
+  </footer>
+
+  <dialog class="guadalupe-dialog" id="guadalupeDialog" aria-labelledby="guadalupeDialogTitle">
+    <div class="gd-shell">
+      <div class="gd-head">
+        <div>
+          <div class="eyebrow" style="margin-bottom:0.2rem;">Field Note · West Texas</div>
+          <h2 id="guadalupeDialogTitle">What’s up with the name “Guadalupe”?</h2>
+          <p class="gd-sub">Our milestones are named after West Texas mountain ranges—starting at the summit: Guadalupe Mountains National Park.</p>
+        </div>
+        <div class="gd-head-actions">
+          <button class="gd-switch-btn" id="gdSwitchToLightbox" type="button" aria-label="Open full-screen LightBox version">⤢ Full Screen</button>
+          <button class="gd-close" id="gdCloseBtn" type="button" aria-label="Close dialog">×</button>
+        </div>
+      </div>
+
+      <div class="gd-body">
+        <div class="gd-stage">
+          <img id="gdImg" src="" alt="" />
+          <span class="gd-counter" id="gdCounter">1 / 6</span>
+          <button class="gd-nav-btn gd-prev" id="gdPrev" type="button" aria-label="Previous park photo">←</button>
+          <button class="gd-nav-btn gd-next" id="gdNext" type="button" aria-label="Next park photo">→</button>
+        </div>
+
+        <div class="gd-caption-card">
+          <div class="gd-slide-kicker" id="gdKicker"></div>
+          <h3 class="gd-slide-title" id="gdTitle"></h3>
+          <p class="gd-slide-fact" id="gdFact"></p>
+          <p class="gd-photo-credit" id="gdCredit"></p>
+        </div>
+
+        <div class="gd-controls">
+          <div class="gd-dots" id="gdDots" role="tablist" aria-label="Select park highlight"></div>
+          <a class="btn btn-primary" style="padding:0.55rem 1rem; font-size:0.86rem;" href="https://www.nationalparks.org/explore/parks/guadalupe-mountains-national-park" target="_blank" rel="noopener">National Park Foundation — Guadalupe Mountains ↗</a>
+        </div>
+
+        <div class="gd-npf-row">
+          <div class="gd-refs">
+            <strong>Sources &amp; Credits:</strong>
+            Facts adapted from the U.S. National Park Service:
+            <a href="https://www.nps.gov/gumo/whatssospecial.htm" target="_blank" rel="noopener">Park Overview</a>,
+            <a href="https://www.nps.gov/gumo/learn/news/record-visitation-at-guadalupe-mountains-national-park-in-2021.htm" target="_blank" rel="noopener">Visitation Release</a>,
+            <a href="https://www.nps.gov/articles/nps-geodiversity-atlas-guadalupe-mountains-national-park-texas.htm" target="_blank" rel="noopener">Geodiversity Atlas</a>,
+            <a href="https://www.nps.gov/gumo/learn/nature/naturalfeaturesandecosystems.htm" target="_blank" rel="noopener">Natural Features &amp; Ecosystems</a>,
+            <a href="https://www.nps.gov/im/chdn/gumo.htm" target="_blank" rel="noopener">Inventory &amp; Monitoring</a>,
+            <a href="https://www.nps.gov/gumo/planyourvisit/dunes.htm" target="_blank" rel="noopener">Salt Basin Dunes</a>, and
+            <a href="https://www.nps.gov/gumo/learn/wilderness.htm" target="_blank" rel="noopener">Wilderness</a>.
+            Photos via NPS (Public Domain) and
+            <a href="https://commons.wikimedia.org/wiki/Guadalupe_Mountains_National_Park" target="_blank" rel="noopener">Wikimedia Commons</a> (CC BY-SA 3.0 / 4.0).
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="guadalupe-lightbox" id="guadalupeLightbox" aria-labelledby="glbTitle" aria-roledescription="lightbox">
+    <div class="glb-stage">
+      <img class="glb-img" id="glbImg" src="" alt="" />
+      <div class="glb-scrim" aria-hidden="true"></div>
+      <div class="glb-topbar">
+        <div class="glb-topbar-left">
+          <span class="glb-counter" id="glbCounter" aria-live="polite">1 / 6</span>
+        </div>
+        <div class="glb-topbar-actions">
+          <button class="glb-card-switch" id="glbSwitchToCard" type="button">Card View</button>
+          <button class="glb-close" id="glbCloseBtn" type="button" aria-label="Close full-screen lightbox">Close</button>
+        </div>
+      </div>
+      <div class="glb-bottom">
+        <div class="glb-copy">
+          <div class="glb-kicker" id="glbKicker"></div>
+          <h2 class="glb-title" id="glbTitle"></h2>
+          <p class="glb-fact" id="glbFact"></p>
+          <p class="glb-credit" id="glbCredit"></p>
+          <a class="glb-cta" id="glbCta" href="#" target="_blank" rel="noopener">Explore Guadalupe Mountains ↗</a>
+        </div>
+        <div class="glb-controls">
+          <div class="glb-dots" id="glbDots" role="tablist" aria-label="Select park highlight"></div>
+          <div class="glb-arrows">
+            <button class="glb-arrow" id="glbPrev" type="button" aria-label="Previous slide">←</button>
+            <button class="glb-arrow" id="glbNext" type="button" aria-label="Next slide">→</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    const root = document.documentElement;
+    const themeBtn = document.getElementById("themeToggle");
+    const btnQx = document.getElementById("btnQx");
+    const btnGen = document.getElementById("btnGen");
+
+    themeBtn.addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      themeBtn.textContent = next === "dark" ? "Light Mode" : "Dark Mode";
+    });
+
+    function setAudience(mode) {
+      root.setAttribute("data-audience", mode);
+      btnQx.setAttribute("aria-pressed", String(mode === "qooxdoo"));
+      btnGen.setAttribute("aria-pressed", String(mode === "general"));
+    }
+
+    btnQx.addEventListener("click", () => setAudience("qooxdoo"));
+    btnGen.addEventListener("click", () => setAudience("general"));
+
+    /* Guadalupe Mountains National Park 6-Slide Field Note Dialog */
+    const guadalupeSlides = [
+      {
+        kicker: "1 · Often Overlooked, Unmistakably Grand",
+        title: "One of America’s Least Visited National Parks",
+        fact: "While more than a million vehicles drive past on U.S. Highway 62/180 each year, Guadalupe Mountains National Park draws only around 189,000 to 243,000 recreational visits—making it one of the quietest national parks in the continental United States. Those who do pull off the highway find a limestone massif rising over 3,000 feet straight above the Chihuahuan Desert.",
+        img: "https://www.nps.gov/gumo/images/GUMO2019_A6500_C5__GUM0013_IG.jpg?maxwidth=650&autorotate=false",
+        alt: "The Guadalupe Mountains rising more than 3,000 feet above the surrounding Chihuahuan Desert",
+        credit: "Photo: NPS / Giraffeascope (Public Domain) · Source: NPS Park Overview & Visitation Release"
+      },
+      {
+        kicker: "2 · Quietly Holding the Highest Ground",
+        title: "Guadalupe Peak (8,751 ft) & El Capitan",
+        fact: "It rarely headlines mainstream travel roundups, yet nothing in Texas stands taller. Guadalupe Peak reaches 8,751 feet above sea level—the highest natural point in the state—flanked by El Capitan, a sheer 1,000-foot limestone cliff that has guided travelers across the Southwest for centuries.",
+        img: "https://upload.wikimedia.org/wikipedia/commons/c/c4/Guadalupe_Peak_National_Park.jpg",
+        alt: "El Capitan limestone cliff in Guadalupe Mountains National Park",
+        credit: "Photo: Peter A. Episcopo (CC BY-SA 4.0, Wikimedia Commons) · Source: NPS Park Overview"
+      },
+      {
+        kicker: "3 · Built on an Enduring Foundation",
+        title: "A 260-Million-Year-Old Global Reference Standard",
+        fact: "The range preserves the finest exposed Permian-age fossil reef on Earth—part of the 400-mile Capitan Reef formed along the ancient Delaware Sea 260 to 270 million years ago. Its rock record is so complete that the International Commission on Stratigraphy designated the Guadalupian Series as the global boundary reference standard for the Middle Permian.",
+        img: "https://www.nps.gov/im/chdn/images/El-Capitan_GUMO_NPGallery_Public-domain_D-Buehler_cropped.jpg?maxwidth=650&autorotate=false",
+        alt: "Exposed Permian limestone strata of Capitan Reef and El Capitan",
+        credit: "Photo: NPS / D. Buehler (Public Domain) · Source: NPS Geodiversity Atlas"
+      },
+      {
+        kicker: "4 · Far Deeper Than It Looks From the Road",
+        title: "Desert Flats, Alpine Forests & McKittrick Canyon",
+        fact: "From the highway the mountains look stark, yet inside their 86,416 acres sit dramatic ecological contrasts: arid desert lowlands, high-country Douglas fir and ponderosa pine forests, and McKittrick Canyon—where a spring-fed perennial stream shelters Ice Age woodland remnants and over 1,200 documented plant species.",
+        img: "https://www.nps.gov/gumo/planyourvisit/images/TXGuadalupe88529.jpg?maxwidth=1300&autorotate=false",
+        alt: "High-country mountain trail and woodland inside Guadalupe Mountains National Park",
+        credit: "Photo: National Park Service (Public Domain) · Source: NPS Natural Features & Inventory"
+      },
+      {
+        kicker: "5 · Space to Breathe, Far From the Crowds",
+        title: "Salt Basin Dunes — 2,000 Acres of Quiet Gypsum",
+        fact: "On the park’s western edge, prevailing winds carry gypsum grains from an ancient lake bed to sculpt bright-white dunes up to 60 feet tall across nearly 2,000 acres—part of the world’s third-largest gypsum sand field—where visitors can still walk for miles in near-total solitude.",
+        img: "https://www.nps.gov/gumo/learn/nature/images/8g807hfd.jpg?maxwidth=650&autorotate=false",
+        alt: "El Capitan viewed from the Salt Basin Trail across the Chihuahuan Desert",
+        credit: "Photo: NPS / Michael Haynie (Public Domain) · Source: NPS Salt Basin Dunes"
+      },
+      {
+        kicker: "6 · Kept Pure & Built to Last",
+        title: "95% Wilderness & Devil’s Hall",
+        fact: "Formally established in 1972, 95% of Guadalupe Mountains National Park is designated or eligible wilderness—the largest wilderness area in Texas. Trails like Devil’s Hall wind through sculpted limestone washes left intentionally rugged, uncommercialized, and intact for generations to come.",
+        img: "https://upload.wikimedia.org/wikipedia/commons/e/ef/Devil%27s_Hall.JPG",
+        alt: "Devil's Hall natural limestone slot formation in Pine Spring Canyon",
+        credit: "Photo: Fredlyfish4 (CC BY-SA 3.0, Wikimedia Commons) · Source: NPS Wilderness & Trails"
+      }
+    ];
+
+    const gdDialog = document.getElementById("guadalupeDialog");
+    const gdImg = document.getElementById("gdImg");
+    const gdCounter = document.getElementById("gdCounter");
+    const gdKicker = document.getElementById("gdKicker");
+    const gdTitle = document.getElementById("gdTitle");
+    const gdFact = document.getElementById("gdFact");
+    const gdCredit = document.getElementById("gdCredit");
+    const gdDots = document.getElementById("gdDots");
+    let gdIndex = 0;
+
+    function renderGuadalupeSlide(index) {
+      gdIndex = (index + guadalupeSlides.length) % guadalupeSlides.length;
+      const slide = guadalupeSlides[gdIndex];
+      gdImg.src = slide.img;
+      gdImg.alt = slide.alt;
+      gdCounter.textContent = `${gdIndex + 1} / ${guadalupeSlides.length}`;
+      gdKicker.textContent = slide.kicker;
+      gdTitle.textContent = slide.title;
+      gdFact.textContent = slide.fact;
+      gdCredit.textContent = slide.credit;
+      gdDots.querySelectorAll(".gd-dot").forEach((dot, i) => {
+        dot.setAttribute("aria-selected", String(i === gdIndex));
+      });
+    }
+
+    guadalupeSlides.forEach((slide, i) => {
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = "gd-dot";
+      dot.setAttribute("role", "tab");
+      dot.setAttribute("aria-label", `Slide ${i + 1}: ${slide.title}`);
+      dot.addEventListener("click", () => renderGuadalupeSlide(i));
+      gdDots.appendChild(dot);
+    });
+
+    document.querySelectorAll("[data-open-guadalupe]").forEach((trigger) => {
+      trigger.addEventListener("click", () => {
+        renderGuadalupeSlide(0);
+        gdDialog.showModal();
+      });
+    });
+
+    document.getElementById("gdCloseBtn").addEventListener("click", () => gdDialog.close());
+    document.getElementById("gdPrev").addEventListener("click", () => renderGuadalupeSlide(gdIndex - 1));
+    document.getElementById("gdNext").addEventListener("click", () => renderGuadalupeSlide(gdIndex + 1));
+
+    gdDialog.addEventListener("click", (e) => {
+      if (e.target === gdDialog) gdDialog.close();
+    });
+    gdDialog.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") renderGuadalupeSlide(gdIndex - 1);
+      if (e.key === "ArrowRight") renderGuadalupeSlide(gdIndex + 1);
+    });
+
+    /* Full-Screen Editorial LightBox Version (`ville.ui.overlay.LightBox` Pattern) */
+    const glbDialog = document.getElementById("guadalupeLightbox");
+    const glbImg = document.getElementById("glbImg");
+    const glbCounter = document.getElementById("glbCounter");
+    const glbKicker = document.getElementById("glbKicker");
+    const glbTitle = document.getElementById("glbTitle");
+    const glbFact = document.getElementById("glbFact");
+    const glbCredit = document.getElementById("glbCredit");
+    const glbCta = document.getElementById("glbCta");
+    const glbDots = document.getElementById("glbDots");
+    const existingNpfLink = document.querySelector("#guadalupeDialog .gd-controls a");
+    if (existingNpfLink) glbCta.href = existingNpfLink.href;
+    let glbIndex = 0;
+
+    function renderLightboxSlide(index) {
+      glbIndex = (index + guadalupeSlides.length) % guadalupeSlides.length;
+      const slide = guadalupeSlides[glbIndex];
+      glbImg.src = slide.img.replace("maxwidth=650", "maxwidth=1600");
+      glbImg.alt = slide.alt;
+      glbCounter.textContent = `${glbIndex + 1} / ${guadalupeSlides.length}`;
+      glbKicker.textContent = slide.kicker;
+      glbTitle.textContent = slide.title;
+      glbFact.textContent = slide.fact;
+      glbCredit.textContent = slide.credit;
+      glbDots.querySelectorAll(".glb-dot").forEach((dot, i) => {
+        dot.setAttribute("aria-selected", String(i === glbIndex));
+      });
+    }
+
+    guadalupeSlides.forEach((slide, i) => {
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = "glb-dot";
+      dot.setAttribute("role", "tab");
+      dot.setAttribute("aria-label", `Slide ${i + 1}: ${slide.title}`);
+      dot.addEventListener("click", () => renderLightboxSlide(i));
+      glbDots.appendChild(dot);
+    });
+
+    document.querySelectorAll("[data-open-guadalupe-lightbox]").forEach((trigger) => {
+      trigger.addEventListener("click", () => {
+        renderLightboxSlide(0);
+        glbDialog.showModal();
+      });
+    });
+
+    document.getElementById("gdSwitchToLightbox").addEventListener("click", () => {
+      gdDialog.close();
+      renderLightboxSlide(gdIndex);
+      glbDialog.showModal();
+    });
+
+    document.getElementById("glbSwitchToCard").addEventListener("click", () => {
+      glbDialog.close();
+      renderGuadalupeSlide(glbIndex);
+      gdDialog.showModal();
+    });
+
+    document.getElementById("glbCloseBtn").addEventListener("click", () => glbDialog.close());
+    document.getElementById("glbPrev").addEventListener("click", () => renderLightboxSlide(glbIndex - 1));
+    document.getElementById("glbNext").addEventListener("click", () => renderLightboxSlide(glbIndex + 1));
+
+    glbDialog.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") renderLightboxSlide(glbIndex - 1);
+      if (e.key === "ArrowRight") renderLightboxSlide(glbIndex + 1);
+      if (e.key === "Home") renderLightboxSlide(0);
+      if (e.key === "End") renderLightboxSlide(guadalupeSlides.length - 1);
+    });
+  </script>
+</body>
+</html>
