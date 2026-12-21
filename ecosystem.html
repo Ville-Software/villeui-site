@@ -10,7 +10,7 @@
       document.querySelector('meta[name="color-scheme"]').content = saved || "light dark";
     } catch (_) {}
   </script>
-  <title>Ville UI Ecosystem — Tools, Services &amp; Integrations</title>
+  <title>Ville UI Ecosystem — v1.0 Status Board, Tools &amp; Integrations</title>
   <link rel="icon" type="image/svg+xml" href="./assets/villeui_logo.svg" />
   <style>
     :root {
@@ -22,9 +22,11 @@
       --surface-dark: #111315;
       --surface-hover-light: #f3f4f6;
       --surface-hover-dark: #181b1f;
+      --chip-bg-light: #f4f4f5;
+      --chip-bg-dark: rgba(255, 255, 255, 0.05);
       --border-light: rgba(15, 23, 42, 0.08);
-      --border-dark: rgba(255, 255, 255, 0.08);
-      --border-hover-light: rgba(15, 23, 42, 0.16);
+      --border-dark: rgba(255, 255, 255, 0.085);
+      --border-hover-light: rgba(15, 23, 42, 0.18);
       --border-hover-dark: rgba(255, 255, 255, 0.18);
 
       --text-light: #18181b;
@@ -39,10 +41,48 @@
       --accent-soft-light: rgba(37, 150, 43, 0.10);
       --accent-soft-dark: rgba(105, 214, 108, 0.14);
 
+      /* Status tokens (WCAG AA contrast in light & dark) */
+      --st-ready-fg-light: #166534;
+      --st-ready-fg-dark: #69d66c;
+      --st-ready-dot-light: #25962b;
+      --st-ready-dot-dark: #69d66c;
+      --st-ready-bg-light: rgba(37, 150, 43, 0.10);
+      --st-ready-bg-dark: rgba(105, 214, 108, 0.13);
+      --st-ready-bd-light: rgba(37, 150, 43, 0.26);
+      --st-ready-bd-dark: rgba(105, 214, 108, 0.28);
+
+      --st-progress-fg-light: #92400e;
+      --st-progress-fg-dark: #fbbf24;
+      --st-progress-dot-light: #d97706;
+      --st-progress-dot-dark: #fbbf24;
+      --st-progress-bg-light: rgba(217, 119, 6, 0.10);
+      --st-progress-bg-dark: rgba(251, 191, 36, 0.13);
+      --st-progress-bd-light: rgba(217, 119, 6, 0.26);
+      --st-progress-bd-dark: rgba(251, 191, 36, 0.28);
+
+      --st-preview-fg-light: #1d4ed8;
+      --st-preview-fg-dark: #60a5fa;
+      --st-preview-dot-light: #2563eb;
+      --st-preview-dot-dark: #60a5fa;
+      --st-preview-bg-light: rgba(37, 99, 235, 0.10);
+      --st-preview-bg-dark: rgba(96, 165, 250, 0.14);
+      --st-preview-bd-light: rgba(37, 99, 235, 0.25);
+      --st-preview-bd-dark: rgba(96, 165, 250, 0.28);
+
+      --st-planned-fg-light: #6d28d9;
+      --st-planned-fg-dark: #c084fc;
+      --st-planned-dot-light: #7c3aed;
+      --st-planned-dot-dark: #c084fc;
+      --st-planned-bg-light: rgba(124, 58, 237, 0.09);
+      --st-planned-bg-dark: rgba(192, 132, 252, 0.14);
+      --st-planned-bd-light: rgba(124, 58, 237, 0.24);
+      --st-planned-bd-dark: rgba(192, 132, 252, 0.28);
+
       /* Fallback defaults (light) */
       --bg: var(--bg-light);
       --surface: var(--surface-light);
       --surface-hover: var(--surface-hover-light);
+      --chip-bg: var(--chip-bg-light);
       --border: var(--border-light);
       --border-hover: var(--border-hover-light);
       --text: var(--text-light);
@@ -51,10 +91,31 @@
       --accent: var(--accent-light);
       --accent-soft: var(--accent-soft-light);
 
+      --st-ready-fg: var(--st-ready-fg-light);
+      --st-ready-dot: var(--st-ready-dot-light);
+      --st-ready-bg: var(--st-ready-bg-light);
+      --st-ready-bd: var(--st-ready-bd-light);
+
+      --st-progress-fg: var(--st-progress-fg-light);
+      --st-progress-dot: var(--st-progress-dot-light);
+      --st-progress-bg: var(--st-progress-bg-light);
+      --st-progress-bd: var(--st-progress-bd-light);
+
+      --st-preview-fg: var(--st-preview-fg-light);
+      --st-preview-dot: var(--st-preview-dot-light);
+      --st-preview-bg: var(--st-preview-bg-light);
+      --st-preview-bd: var(--st-preview-bd-light);
+
+      --st-planned-fg: var(--st-planned-fg-light);
+      --st-planned-dot: var(--st-planned-dot-light);
+      --st-planned-bg: var(--st-planned-bg-light);
+      --st-planned-bd: var(--st-planned-bd-light);
+
       @media (prefers-color-scheme: dark) {
         --bg: var(--bg-dark);
         --surface: var(--surface-dark);
         --surface-hover: var(--surface-hover-dark);
+        --chip-bg: var(--chip-bg-dark);
         --border: var(--border-dark);
         --border-hover: var(--border-hover-dark);
         --text: var(--text-dark);
@@ -62,12 +123,33 @@
         --faint: var(--faint-dark);
         --accent: var(--accent-dark);
         --accent-soft: var(--accent-soft-dark);
+
+        --st-ready-fg: var(--st-ready-fg-dark);
+        --st-ready-dot: var(--st-ready-dot-dark);
+        --st-ready-bg: var(--st-ready-bg-dark);
+        --st-ready-bd: var(--st-ready-bd-dark);
+
+        --st-progress-fg: var(--st-progress-fg-dark);
+        --st-progress-dot: var(--st-progress-dot-dark);
+        --st-progress-bg: var(--st-progress-bg-dark);
+        --st-progress-bd: var(--st-progress-bd-dark);
+
+        --st-preview-fg: var(--st-preview-fg-dark);
+        --st-preview-dot: var(--st-preview-dot-dark);
+        --st-preview-bg: var(--st-preview-bg-dark);
+        --st-preview-bd: var(--st-preview-bd-dark);
+
+        --st-planned-fg: var(--st-planned-fg-dark);
+        --st-planned-dot: var(--st-planned-dot-dark);
+        --st-planned-bg: var(--st-planned-bg-dark);
+        --st-planned-bd: var(--st-planned-bd-dark);
       }
 
       @supports (color: light-dark(white, black)) {
         --bg: light-dark(var(--bg-light), var(--bg-dark));
         --surface: light-dark(var(--surface-light), var(--surface-dark));
         --surface-hover: light-dark(var(--surface-hover-light), var(--surface-hover-dark));
+        --chip-bg: light-dark(var(--chip-bg-light), var(--chip-bg-dark));
         --border: light-dark(var(--border-light), var(--border-dark));
         --border-hover: light-dark(var(--border-hover-light), var(--border-hover-dark));
         --text: light-dark(var(--text-light), var(--text-dark));
@@ -75,6 +157,26 @@
         --faint: light-dark(var(--faint-light), var(--faint-dark));
         --accent: light-dark(var(--accent-light), var(--accent-dark));
         --accent-soft: light-dark(var(--accent-soft-light), var(--accent-soft-dark));
+
+        --st-ready-fg: light-dark(var(--st-ready-fg-light), var(--st-ready-fg-dark));
+        --st-ready-dot: light-dark(var(--st-ready-dot-light), var(--st-ready-dot-dark));
+        --st-ready-bg: light-dark(var(--st-ready-bg-light), var(--st-ready-bg-dark));
+        --st-ready-bd: light-dark(var(--st-ready-bd-light), var(--st-ready-bd-dark));
+
+        --st-progress-fg: light-dark(var(--st-progress-fg-light), var(--st-progress-fg-dark));
+        --st-progress-dot: light-dark(var(--st-progress-dot-light), var(--st-progress-dot-dark));
+        --st-progress-bg: light-dark(var(--st-progress-bg-light), var(--st-progress-bg-dark));
+        --st-progress-bd: light-dark(var(--st-progress-bd-light), var(--st-progress-bd-dark));
+
+        --st-preview-fg: light-dark(var(--st-preview-fg-light), var(--st-preview-fg-dark));
+        --st-preview-dot: light-dark(var(--st-preview-dot-light), var(--st-preview-dot-dark));
+        --st-preview-bg: light-dark(var(--st-preview-bg-light), var(--st-preview-bg-dark));
+        --st-preview-bd: light-dark(var(--st-preview-bd-light), var(--st-preview-bd-dark));
+
+        --st-planned-fg: light-dark(var(--st-planned-fg-light), var(--st-planned-fg-dark));
+        --st-planned-dot: light-dark(var(--st-planned-dot-light), var(--st-planned-dot-dark));
+        --st-planned-bg: light-dark(var(--st-planned-bg-light), var(--st-planned-bg-dark));
+        --st-planned-bd: light-dark(var(--st-planned-bd-light), var(--st-planned-bd-dark));
       }
 
       &:has(> head > meta[name="color-scheme"][content="dark"]) {
@@ -122,12 +224,12 @@
       z-index: 20;
       backdrop-filter: blur(12px);
       background: color-mix(in oklab, var(--bg) 82%, transparent);
-      border-bottom: 1px solid var(--border);
+      border-block-end: 1px solid var(--border);
     }
 
     .topbar-inner {
-      max-width: 1080px;
-      margin: 0 auto;
+      max-width: 1120px;
+      margin-inline: auto;
       padding: 0.85rem 1.5rem;
       display: flex;
       align-items: center;
@@ -155,6 +257,7 @@
       display: flex;
       align-items: center;
       gap: 0.75rem;
+      flex-wrap: wrap;
     }
 
     .back-link {
@@ -178,7 +281,7 @@
       justify-content: center;
       gap: 0.4rem;
       height: 2.15rem;
-      padding: 0 0.72rem;
+      padding-inline: 0.72rem;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface);
@@ -198,7 +301,8 @@
 
     .scheme-toggle:focus-visible,
     .back-link:focus-visible,
-    .jump-pill:focus-visible {
+    .jump-pill:focus-visible,
+    .status-filter:focus-visible {
       outline: 2px solid var(--accent);
       outline-offset: 2px;
     }
@@ -228,16 +332,32 @@
 
     /* Main Container */
     main {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 3.5rem 1.5rem 5rem;
+      max-width: 1120px;
+      margin-inline: auto;
+      padding: 3.25rem 1.5rem 5rem;
     }
 
-    /* Compact, antfu.me-inspired Typographic Intro */
+    /* Compact, antfu.me-inspired Typographic Intro + v1.0 Status Summary */
     .intro {
       text-align: center;
-      max-width: 680px;
-      margin: 0 auto 3.25rem;
+      max-width: 740px;
+      margin: 0 auto 3rem;
+    }
+
+    .release-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-block-end: 0.85rem;
+      padding: 0.26rem 0.72rem;
+      border-radius: 999px;
+      border: 1px solid var(--st-ready-bd);
+      background: var(--st-ready-bg);
+      color: var(--st-ready-fg);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
     }
 
     .intro h1 {
@@ -249,29 +369,98 @@
     }
 
     .intro p {
-      margin: 0.85rem 0 0;
+      margin: 0.8rem 0 0;
       font-size: 1rem;
       color: var(--muted);
     }
 
-    .jump-nav {
-      margin-top: 1.5rem;
+    /* Interactive v1.0 Status Filter Strip */
+    .status-board-bar {
+      margin-block-start: 1.45rem;
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .status-filter {
+      display: inline-flex;
+      align-items: center;
       gap: 0.45rem;
+      padding: 0.36rem 0.78rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font: inherit;
+      font-size: 0.78rem;
+      font-weight: 550;
+      cursor: pointer;
+      transition: color 140ms ease, border-color 140ms ease, background-color 140ms ease, transform 140ms ease;
+    }
+
+    .status-filter:hover {
+      color: var(--text);
+      border-color: var(--border-hover);
+      background: var(--surface-hover);
+    }
+
+    .status-filter .filter-count {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.72rem;
+      font-variant-numeric: tabular-nums;
+      opacity: 0.85;
+    }
+
+    .status-filter[aria-pressed="true"] {
+      color: var(--text);
+      border-color: var(--border-hover);
+      background: var(--surface-hover);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+    }
+
+    .status-filter[data-filter="ready"][aria-pressed="true"] {
+      color: var(--st-ready-fg);
+      border-color: var(--st-ready-bd);
+      background: var(--st-ready-bg);
+    }
+
+    .status-filter[data-filter="in-progress"][aria-pressed="true"] {
+      color: var(--st-progress-fg);
+      border-color: var(--st-progress-bd);
+      background: var(--st-progress-bg);
+    }
+
+    .status-filter[data-filter="preview"][aria-pressed="true"] {
+      color: var(--st-preview-fg);
+      border-color: var(--st-preview-bd);
+      background: var(--st-preview-bg);
+    }
+
+    .status-filter[data-filter="planned"][aria-pressed="true"] {
+      color: var(--st-planned-fg);
+      border-color: var(--st-planned-bd);
+      background: var(--st-planned-bg);
+    }
+
+    .jump-nav {
+      margin-block-start: 1.1rem;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.42rem;
     }
 
     .jump-pill {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       color: var(--muted);
       text-decoration: none;
-      padding: 0.3rem 0.72rem;
+      padding: 0.28rem 0.68rem;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface);
-      transition: color 140ms ease, border-color 140ms ease, background-color 140ms ease;
+      transition: color 140ms ease, border-color 140ms ease, background-color 140ms ease, opacity 140ms ease;
     }
 
     .jump-pill:hover {
@@ -280,20 +469,28 @@
       background: var(--accent-soft);
     }
 
+    .jump-pill.is-dimmed {
+      opacity: 0.42;
+    }
+
     /* Category Sections (clean editorial headers, no background watermark) */
     .category {
       position: relative;
-      margin-top: 2.75rem;
+      margin-block-start: 2.65rem;
       scroll-margin-top: 5rem;
+    }
+
+    .category[hidden] {
+      display: none;
     }
 
     .category-head {
       display: flex;
       align-items: baseline;
       gap: 0.65rem;
-      margin-bottom: 1.1rem;
-      padding-bottom: 0.55rem;
-      border-bottom: 1px solid var(--border);
+      margin-block-end: 1.05rem;
+      padding-block-end: 0.55rem;
+      border-block-end: 1px solid var(--border);
     }
 
     .category-head h2 {
@@ -316,39 +513,43 @@
     .board-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.9rem 1.25rem;
+      gap: 0.95rem 1.2rem;
     }
 
-    @media (max-width: 640px) {
+    @media (max-width: 720px) {
       .board-grid {
         grid-template-columns: minmax(0, 1fr);
       }
     }
 
-    /* Minimal, Flat-DOM Card (icon + title + full description) */
+    /* Structured Flat-DOM Status Board Card */
     .tool-card {
       display: grid;
       grid-template-columns: 2.5rem minmax(0, 1fr);
-      grid-template-rows: auto 1fr;
+      grid-template-rows: auto 1fr auto;
       column-gap: 0.9rem;
-      row-gap: 0.22rem;
+      row-gap: 0.35rem;
       align-items: start;
-      padding: 0.95rem 1.05rem;
-      border-radius: 12px;
-      border: 1px solid transparent;
-      background: transparent;
-      transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+      padding: 1.05rem 1.15rem;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+    }
+
+    .tool-card[hidden] {
+      display: none;
     }
 
     .tool-card:hover {
-      background: var(--surface);
-      border-color: var(--border);
+      border-color: var(--border-hover);
       transform: translateY(-1px);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
     }
 
     .tool-icon {
       grid-column: 1;
-      grid-row: 1 / span 2;
+      grid-row: 1 / span 3;
       width: 2.5rem;
       height: 2.5rem;
       padding: 0.45rem;
@@ -356,7 +557,7 @@
       color: var(--ic);
       background: color-mix(in oklab, var(--ic) 12%, transparent);
       align-self: start;
-      margin-top: 0.1rem;
+      margin-block-start: 0.06rem;
       transition: background-color 160ms ease, transform 160ms ease;
     }
 
@@ -365,15 +566,108 @@
       transform: scale(1.04);
     }
 
-    .tool-card h3 {
+    .tool-head {
       grid-column: 2;
       grid-row: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.45rem 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .tool-title-wrap {
+      display: inline-flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      min-width: 0;
+    }
+
+    .tool-head h3 {
       margin: 0;
       font-size: 0.98rem;
       font-weight: 600;
       letter-spacing: -0.01em;
       line-height: 1.3;
       color: var(--text);
+    }
+
+    .ver-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.7rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+      padding: 0.18rem 0.42rem;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--chip-bg);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    /* Status Pills */
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.36rem;
+      padding: 0.2rem 0.56rem;
+      border-radius: 999px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.69rem;
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .status-ready {
+      color: var(--st-ready-fg);
+      background: var(--st-ready-bg);
+      border-color: var(--st-ready-bd);
+    }
+    .status-ready .status-dot,
+    .dot-ready {
+      background: var(--st-ready-dot);
+    }
+
+    .status-progress {
+      color: var(--st-progress-fg);
+      background: var(--st-progress-bg);
+      border-color: var(--st-progress-bd);
+    }
+    .status-progress .status-dot,
+    .dot-progress {
+      background: var(--st-progress-dot);
+    }
+
+    .status-preview {
+      color: var(--st-preview-fg);
+      background: var(--st-preview-bg);
+      border-color: var(--st-preview-bd);
+    }
+    .status-preview .status-dot,
+    .dot-preview {
+      background: var(--st-preview-dot);
+    }
+
+    .status-planned {
+      color: var(--st-planned-fg);
+      background: var(--st-planned-bg);
+      border-color: var(--st-planned-bd);
+    }
+    .status-planned .status-dot,
+    .dot-planned {
+      background: var(--st-planned-dot);
     }
 
     .tool-card p {
@@ -391,11 +685,47 @@
       color: var(--text);
     }
 
+    /* Major/Minor Third-Party Compatibility Targets */
+    .tool-deps {
+      grid-column: 2;
+      grid-row: 3;
+      margin-block-start: 0.45rem;
+      padding-block-start: 0.55rem;
+      border-block-start: 1px dashed var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.34rem;
+    }
+
+    .dep-label {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.67rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      opacity: 0.78;
+      margin-inline-end: 0.15rem;
+    }
+
+    .dep-chip {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.71rem;
+      line-height: 1.25;
+      color: var(--muted);
+      background: var(--chip-bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.14rem 0.44rem;
+      white-space: nowrap;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .tool-card,
       .tool-icon,
       .scheme-toggle,
-      .jump-pill {
+      .jump-pill,
+      .status-filter {
         transition: none;
       }
       .tool-card:hover,
@@ -405,10 +735,10 @@
     }
 
     footer {
-      max-width: 1080px;
-      margin: 0 auto;
+      max-width: 1120px;
+      margin-inline: auto;
       padding: 1.75rem 1.5rem 3rem;
-      border-top: 1px solid var(--border);
+      border-block-start: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -460,8 +790,40 @@
 
   <main>
     <div class="intro">
+      <div class="release-eyebrow">
+        <span class="status-dot dot-ready" aria-hidden="true"></span>
+        <span>@villeui/core v1.0.0 Guadalupe · Status Board</span>
+      </div>
       <h1>Ville UI Ecosystem</h1>
-      <p>Tools, build integrations, rendering targets, and governance services built around Zero-Compiler ES2025 &amp; Baseline Web Standards.</p>
+      <p>Tools, build integrations, rendering targets, and governance services built around Zero-Compiler ES2025 &amp; Baseline Web Standards — with release status and major/minor compatibility targets.</p>
+
+      <div class="status-board-bar" role="group" aria-label="Filter ecosystem items by v1.0 status">
+        <button class="status-filter" type="button" data-filter="all" aria-pressed="true">
+          <span>All</span>
+          <span class="filter-count" id="count-all">17</span>
+        </button>
+        <button class="status-filter" type="button" data-filter="ready" aria-pressed="false">
+          <span class="status-dot dot-ready" aria-hidden="true"></span>
+          <span>v1.0 Ready</span>
+          <span class="filter-count" id="count-ready">9</span>
+        </button>
+        <button class="status-filter" type="button" data-filter="in-progress" aria-pressed="false">
+          <span class="status-dot dot-progress" aria-hidden="true"></span>
+          <span>In Progress</span>
+          <span class="filter-count" id="count-in-progress">6</span>
+        </button>
+        <button class="status-filter" type="button" data-filter="preview" aria-pressed="false">
+          <span class="status-dot dot-preview" aria-hidden="true"></span>
+          <span>Preview</span>
+          <span class="filter-count" id="count-preview">1</span>
+        </button>
+        <button class="status-filter" type="button" data-filter="planned" aria-pressed="false">
+          <span class="status-dot dot-planned" aria-hidden="true"></span>
+          <span>Planned (v2.0)</span>
+          <span class="filter-count" id="count-planned">1</span>
+        </button>
+      </div>
+
       <nav class="jump-nav" aria-label="Ecosystem categories">
         <a class="jump-pill" href="#rendering">Rendering</a>
         <a class="jump-pill" href="#delivery">Delivery</a>
@@ -479,19 +841,43 @@
     <section class="category" id="rendering" aria-labelledby="cat-rendering">
       <div class="category-head">
         <h2 id="cat-rendering">Rendering</h2>
-        <span class="category-count">02</span>
+        <span class="category-count" data-total="2">02</span>
       </div>
       <div class="board-grid">
-        <article class="tool-card" style="--ic: light-dark(#0284c7, #38bdf8);">
+        <article class="tool-card" data-status="ready" style="--ic: light-dark(#0284c7, #38bdf8);">
           <svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><path d="M6 6.5h.01M6 17.5h.01"/></svg>
-          <h3>SSR</h3>
-          <p>Sub-millisecond headless Node.js server rendering via <code>@villeui/core/ssr</code> with zero Playwright or browser overhead.</p>
+          <div class="tool-head">
+            <div class="tool-title-wrap">
+              <h3>SSR</h3>
+              <span class="ver-tag">v1.0.0</span>
+            </div>
+            <span class="status-pill status-ready"><span class="status-dot" aria-hidden="true"></span>v1.0 Ready</span>
+          </div>
+          <p>Sub-millisecond headless Node.js server rendering via <code>@villeui/core/ssr</code> with zero browser overhead.</p>
+          <div class="tool-deps" aria-label="Compatibility targets">
+            <span class="dep-label">Stack</span>
+            <span class="dep-chip">Node.js 22+</span>
+            <span class="dep-chip">ESM / CJS</span>
+            <span class="dep-chip">HTML5</span>
+          </div>
         </article>
 
-        <article class="tool-card" style="--ic: light-dark(#059669, #34d399);">
+        <article class="tool-card" data-status="in-progress" style="--ic: light-dark(#059669, #34d399);">
           <svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="m10 13-2 2 2 2m4-4 2 2-2 2"/></svg>
-          <h3>SSG</h3>
-          <p>Pre-renders pure semantic HTML5 pages and bundled CSS directly from Ville UI views for zero-runtime edge hosting.</p>
+          <div class="tool-head">
+            <div class="tool-title-wrap">
+              <h3>SSG</h3>
+              <span class="ver-tag">v1.0.0</span>
+            </div>
+            <span class="status-pill status-progress"><span class="status-dot" aria-hidden="true"></span>In Progress</span>
+          </div>
+          <p>Pre-renders pure semantic HTML5 pages and bundled CSS directly from Ville UI views for zero-runtime edge hosting; selective hydration and site cutover in progress.</p>
+          <div class="tool-deps" aria-label="Compatibility targets">
+            <span class="dep-label">Stack</span>
+            <span class="dep-chip">Node.js 22+</span>
+            <span class="dep-chip">LightningCSS 1.30+</span>
+            <span class="dep-chip">HTML5</span>
+          </div>
         </article>
       </div>
     </section>
@@ -500,19 +886,46 @@
     <section class="category" id="delivery" aria-labelledby="cat-delivery">
       <div class="category-head">
         <h2 id="cat-delivery">Delivery</h2>
-        <span class="category-count">02</span>
+        <span class="category-count" data-total="2">02</span>
       </div>
       <div class="board-grid">
-        <article class="tool-card" style="--ic: light-dark(#7c3aed, #a78bfa);">
+        <article class="tool-card" data-status="in-progress" style="--ic: light-dark(#7c3aed, #a78bfa);">
           <svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>
-          <h3>Build Tools (Vite &amp; Turbopack)</h3>
-          <p>Tree-shakeable Gear 2 ESM, the <code>@villeui/core/vite</code> ambient QxDX plugin, and minified Gear 1 zero-build bundles.</p>
+          <div class="tool-head">
+            <div class="tool-title-wrap">
+              <h3>Build Tools (Vite &amp; Turbopack)</h3>
+              <span class="ver-tag">v1.0.0</span>
+            </div>
+            <span class="status-pill status-progress"><span class="status-dot" aria-hidden="true"></span>In Progress</span>
+          </div>
+          <p>Tree-shakeable Gear 2 ESM, the <code>@villeui/core/vite</code> ambient QxDX plugin, and minified Gear 1 zero-build bundles; Turbopack adapter and <code>source/build/deploy</code> CLI review in progress.</p>
+          <div class="tool-deps" aria-label="Compatibility targets">
+            <span class="dep-label">Stack</span>
+            <span class="dep-chip">Vite 6</span>
+            <span class="dep-chip">Turbopack</span>
+            <span class="dep-chip">esbuild 0.25</span>
+            <span class="dep-chip">LightningCSS 1.30+</span>
+            <span class="dep-chip">Node.js 22+</span>
+          </div>
         </article>
 
-        <article class="tool-card" style="--ic: light-dark(#0d9488, #2dd4bf);">
+        <article class="tool-card" data-status="in-progress" style="--ic: light-dark(#0d9488, #2dd4bf);">
           <svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2.5"/><path d="M9 18h6"/><path d="M9.5 9.5a3.5 3.5 0 0 1 5 0"/><path d="M12 12h.01"/></svg>
-          <h3>PWA</h3>
-          <p>Installable, offline-capable web apps using responsive <code>AppShell</code> chrome, <code>100dvh</code> layouts, and native browser APIs.</p>
+          <div class="tool-head">
+            <div class="tool-title-wrap">
+              <h3>PWA</h3>
+              <span class="ver-tag">v1.0.0</span>
+            </div>
+            <span class="status-pill status-progress"><span class="status-dot" aria-hidden="true"></span>In Progress</span>
+          </div>
+          <p>Installable, offline-capable web apps using responsive <code>AppShell</code> chrome, <code>100dvh</code> layouts, and native browser APIs; starter manifest &amp; service-worker template in progress.</p>
+          <div class="tool-deps" aria-label="Compatibility targets">
+            <span class="dep-label">Stack</span>
+            <span class="dep-chip">Web App Manifest</span>
+            <span class="dep-chip">Service Worker</span>
+            <span class="dep-chip">BroadcastChannel</span>
+            <span class="dep-chip">Baseline 2025</span>
+          </div>
         </article>
       </div>
     </section>
@@ -521,19 +934,49 @@
     <section class="category" id="platforms" aria-labelledby="cat-platforms">
       <div class="category-head">
         <h2 id="cat-platforms">Platforms</h2>
-        <span class="category-count">02</span>
+        <span class="category-count" data-total="2">02</span>
       </div>
       <div class="board-grid">
-        <article class="tool-card" style="--ic: light-dark(#dc2626, #f87171);">
+        <article class="tool-card" data-status="in-progress" style="--ic: light-dark(#dc2626, #f87171);">
           <svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 4.5v11L12 22l-9-4.5v-11L12 2Z"/><path d="M12 22V11"/><path d="m21 6.5-9 4.5-9-4.5"/></svg>
-          <h3>Laravel Starter Kit</h3>
-          <p>Turnkey Laravel 13, Inertia v3, and Fortify auth scaffolding with standard <code>@vite</code> builds and lazy <code>PartLoader</code> chunks.</p>
+          <div class="tool-head">
+            <div class="tool-title-wrap">
+              <h3>Laravel Starter Kit</h3>
+              <span class="ver-tag">v1.0.0</span>
+            </div>
+            <span class="status-pill status-progress"><span class="status-dot" aria-hidden="true"></span>In Progress</span>
+          </div>
+          <p>Turnkey Laravel 13, Inertia v3, and Fortify auth scaffolding with standard <code>@vite</code> builds and lazy <code>PartLoader</code> chunks; local <code>v1.0.0</code> tagged and tested, Packagist publish pending.</p>
+          <div class="tool-deps" aria-label="Compatibility targets">
+            <span class="dep-label">Stack</span>
+            <span class="dep-chip">Laravel 13</span>
+            <span class="dep-chip">Inertia 3.x</span>
+            <span class="dep-chip">Fortify 1.x</span>
+            <span class="dep-chip">Wayfinder 0.1</span>
+            <span class="dep-chip">Chisel 0.1</span>
+            <span class="dep-chip">PHP 8.3+</span>
+            <span class="dep-chip">Vite 6</span>
+            <span class="dep-chip">Pest 5.x</span>
+          </div>
         </article>
 
-        <article class="tool-card" style="--ic: light-dark(#2563eb, #60a5fa);">
+        <article class="tool-card" data-status="preview" style="--ic: light-dark(#2563eb, #60a5fa);">
           <svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/><path d="M3 8v8M21 8v8"/></svg>
-          <h3>NativeScript</h3>
-          <p>Run the exact same pure-JS widgets, data models, and bindings on NativeScript V8 to drive native iOS and Android views.</p>
+          <div class="tool-head">
+            <div class="tool-title-wrap">
+              <h3>NativeScript</h3>
+              <span class="ver-tag">v1.0.0</span>
+            </div>
+            <span class="status-pill status-preview"><span class="status-dot" aria-hidden="true"></span>Preview</span>
+          </div>
+          <p>Run the exact same pure-JS widgets, data models, and bindings on NativeScript V8 to drive native iOS and Android views; 15 core mappings live on iPhone, expanding in <code>v2.0</code>.</p>
+          <div class="tool-deps" aria-label="Compatibility targets">
+            <span class="dep-label">Stack</span>
+            <span class="dep-chip">@nativescript/core 8.9</span>
+            <span class="dep-chip">@nativescript/webpack 5.x</span>
+            <span class="dep-chip">ns preview</span>
+            <span class="dep-chip">iOS / Android</span>
+          </div>
         </article>
       </div>
     </section>
@@ -542,19 +985,45 @@
     <section class="category" id="bridges" aria-labelledby="cat-bridges">
       <div class="category-head">
         <h2 id="cat-bridges">Bridges</h2>
-        <span class="category-count">02</span>
+        <span class="category-count" data-total="2">02</span>
       </div>
       <div class="board-grid">
-        <article class="tool-card" style="--ic: light-dark(#25962b, #69d66c);">
+        <article class="tool-card" data-status="ready" style="--ic: light-dark(#25962b, #69d66c);">
           <svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg>
-          <h3>Qooxdoo</h3>
-          <p>Zero-skip migration scanner, 198-symbol class map, <code>qx.*</code> aliases, and an optional <code>node:test</code> unit-test bridge.</p>
+          <div class="tool-head">
+            <div class="tool-title-wrap">
+              <h3>Qooxdoo</h3>
+              <span class="ver-tag">v1.3.0</span>
+            </div>
+            <span class="status-pill status-ready"><span class="status-dot" aria-hidden="true"></span>v1.0 Ready</span>
+          </div>
+          <p>Zero-skip migration scanner (<code>ville-migrate.js</code>), 198-symbol class map, <code>qx.*</code> kernel aliases, and an optional <code>node:test</code> unit-test bridge.</p>
+          <div class="tool-deps" aria-label="Compatibility targets">
+            <span class="dep-label">Stack</span>
+            <span class="dep-chip">Qooxdoo 7.9</span>
+            <span class="dep-chip">Qx7 Map v1.2</span>
+            <span class="dep-chip">Node.js 22+ (node:test)</span>
+          </div>
         </article>
 
-        <article class="tool-card" style="--ic: light-dark(#0891b2, #22d3ee);">
+        <article class="tool-card" data-status="in-progress" style="--ic: light-dark(#0891b2, #22d3ee);">
           <svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
-          <h3>Backend Shapes</h3>
-          <p>Clean REST, Inertia, and JSON contract adapters tailored for PHP, Java, Rust, Go, and Python 3 backend stacks.</p>
+          <div class="tool-head">
+            <div class="tool-title-wrap">
+              <h3>Backend Shapes</h3>
+              <span class="ver-tag">v1.0.0</span>
+            </div>
+            <span class="status-pill status-progress"><span class="status-dot" aria-hidden="true"></span>In Progress</span>
+          </div>
+          <p>Clean REST, Inertia, and JSON contract adapters (<code>STRAT-CORE-15</code>) — server error normalizers, JSON Schema validation, and streaming decoders tailored for PHP, Java, Rust, Go, and Python 3.</p>
+          <div class="tool-deps" aria-label="Compatibility targets">
+            <span class="dep-label">Stack</span>
+            <span class="dep-chip">RFC 9457</span>
+            <span class="dep-chip">OpenAPI 3.1</span>
+            <span class="dep-chip">Laravel / Spring</span>
+            <span class="dep-chip">FastAPI / DRF</span>
+            <span class="dep-chip">Rust / Go</span>
+          </div>
         </article>
       </div>
     </section>
@@ -563,19 +1032,46 @@
     <section class="category" id="styling-icons" aria-labelledby="cat-styling-icons">
       <div class="category-head">
         <h2 id="cat-styling-icons">Styling &amp; Icons</h2>
-        <span class="category-count">02</span>
+        <span class="category-count" data-total="2">02</span>
       </div>
       <div class="board-grid">
-        <article class="tool-card" style="--ic: light-dark(#e11d48, #fb7185);">
+        <article class="tool-card" data-status="ready" style="--ic: light-dark(#e11d48, #fb7185);">
           <svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".7" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".7" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".7" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".7" fill="currentColor"/><path d="M12 2a10 10 0 0 0 0 20 1.67 1.67 0 0 0 1.67-1.67c0-.43-.17-.83-.44-1.13a1.65 1.65 0 0 1 1.24-2.75H16a6 6 0 0 0 6-6c0-4.96-4.48-8.45-10-8.45Z"/></svg>
-          <h3>CSS Framework Integrator</h3>
-          <p>First-party MIT themes (Ville &amp; Clean) plus optional compatibility presets (Fluent, Carbon, MUI, Mantine, shadcn, Graphite) via 3-layer CSS.</p>
+          <div class="tool-head">
+            <div class="tool-title-wrap">
+              <h3>CSS Framework Integrator</h3>
+              <span class="ver-tag">v1.0.0</span>
+            </div>
+            <span class="status-pill status-ready"><span class="status-dot" aria-hidden="true"></span>v1.0 Ready</span>
+          </div>
+          <p>First-party MIT themes (Ville &amp; Clean) plus optional compatibility presets (Fluent, Carbon, MUI, Mantine, shadcn, Graphite) orchestrated via 3-layer CSS.</p>
+          <div class="tool-deps" aria-label="Compatibility targets">
+            <span class="dep-label">Stack</span>
+            <span class="dep-chip">Fluent 2</span>
+            <span class="dep-chip">Carbon v11</span>
+            <span class="dep-chip">MUI v9</span>
+            <span class="dep-chip">Mantine v9</span>
+            <span class="dep-chip">shadcn/ui (Tailwind v4)</span>
+            <span class="dep-chip">LightningCSS 1.30+</span>
+          </div>
         </article>
 
-        <article class="tool-card" style="--ic: light-dark(#d97706, #fbbf24);">
+        <article class="tool-card" data-status="ready" style="--ic: light-dark(#d97706, #fbbf24);">
           <svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <h3>Iconify</h3>
-          <p>Crisp inline SVG icon generation and Iconify-compatible asset pipelines with zero icon-font flicker or payload bloat.</p>
+          <div class="tool-head">
+            <div class="tool-title-wrap">
+              <h3>Iconify</h3>
+              <span class="ver-tag">v1.0.0</span>
+            </div>
+            <span class="status-pill status-ready"><span class="status-dot" aria-hidden="true"></span>v1.0 Ready</span>
+          </div>
+          <p>Crisp inline SVG icon generation (<code>@villeui/core/icons</code>) and Iconify-compatible pure-CSS mask pipelines with zero icon-font flicker or payload bloat.</p>
+          <div class="tool-deps" aria-label="Compatibility targets">
+            <span class="dep-label">Stack</span>
+            <span class="dep-chip">Iconify (@iconify/json 2.x)</span>
+            <span class="dep-chip">Tabler / Lucide / Fluent / Carbon</span>
+            <span class="dep-chip">CSS Mask SVG</span>
+          </div>
         </article>
       </div>
     </section>
@@ -584,19 +1080,43 @@
     <section class="category" id="data" aria-labelledby="cat-data">
       <div class="category-head">
         <h2 id="cat-data">Data</h2>
-        <span class="category-count">02</span>
+        <span class="category-count" data-total="2">02</span>
       </div>
       <div class="board-grid">
-        <article class="tool-card" style="--ic: light-dark(#4f46e5, #818cf8);">
+        <article class="tool-card" data-status="ready" style="--ic: light-dark(#4f46e5, #818cf8);">
           <svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 16v-4"/><path d="M12 16V8"/><path d="M17 16v-6"/><circle cx="7" cy="9" r="1.2" fill="currentColor"/><circle cx="12" cy="5.5" r="1.2" fill="currentColor"/><circle cx="17" cy="7.5" r="1.2" fill="currentColor"/></svg>
-          <h3>Plotly.js</h3>
+          <div class="tool-head">
+            <div class="tool-title-wrap">
+              <h3>Plotly.js</h3>
+              <span class="ver-tag">v1.0.0</span>
+            </div>
+            <span class="status-pill status-ready"><span class="status-dot" aria-hidden="true"></span>v1.0 Ready</span>
+          </div>
           <p>Tier 1 partial-bundle optimizer that ships only the trace types your app renders, synced automatically to light/dark themes.</p>
+          <div class="tool-deps" aria-label="Compatibility targets">
+            <span class="dep-label">Stack</span>
+            <span class="dep-chip">Plotly.js 2.35</span>
+            <span class="dep-chip">8 Partial Bundles</span>
+          </div>
         </article>
 
-        <article class="tool-card" style="--ic: light-dark(#ea580c, #fb923c);">
+        <article class="tool-card" data-status="ready" style="--ic: light-dark(#ea580c, #fb923c);">
           <svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
-          <h3>DuckDB-WASM &amp; Big Data</h3>
+          <div class="tool-head">
+            <div class="tool-title-wrap">
+              <h3>DuckDB-WASM &amp; Big Data</h3>
+              <span class="ver-tag">v1.0.0</span>
+            </div>
+            <span class="status-pill status-ready"><span class="status-dot" aria-hidden="true"></span>v1.0 Ready</span>
+          </div>
           <p>Off-thread Web Worker SQL, Apache Parquet VFS, and windowed 100k+ row semantic tables that keep UI interactions fluid.</p>
+          <div class="tool-deps" aria-label="Compatibility targets">
+            <span class="dep-label">Stack</span>
+            <span class="dep-chip">DuckDB-WASM 1.29</span>
+            <span class="dep-chip">Apache Parquet</span>
+            <span class="dep-chip">Web Workers</span>
+            <span class="dep-chip">WebAssembly</span>
+          </div>
         </article>
       </div>
     </section>
@@ -605,19 +1125,45 @@
     <section class="category" id="ai" aria-labelledby="cat-ai">
       <div class="category-head">
         <h2 id="cat-ai">AI</h2>
-        <span class="category-count">02</span>
+        <span class="category-count" data-total="2">02</span>
       </div>
       <div class="board-grid">
-        <article class="tool-card" style="--ic: light-dark(#9333ea, #c084fc);">
+        <article class="tool-card" data-status="in-progress" style="--ic: light-dark(#9333ea, #c084fc);">
           <svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a4 4 0 0 0-4 4v1a3 3 0 0 0-3 3 3 3 0 0 0 2 2.83V16a4 4 0 0 0 4 4h2a4 4 0 0 0 4-4v-2.17A3 3 0 0 0 19 11a3 3 0 0 0-3-3V7a4 4 0 0 0-4-4Z"/><path d="M12 3v17"/></svg>
-          <h3>AI Design Intelligence (Skills)</h3>
-          <p>Portable <code>AGENTS.md</code> and agent skills for parity audits, GTM widget scoring, and self-service LLM evaluation kits.</p>
+          <div class="tool-head">
+            <div class="tool-title-wrap">
+              <h3>AI Design Intelligence (Skills)</h3>
+              <span class="ver-tag">v1.0.0</span>
+            </div>
+            <span class="status-pill status-progress"><span class="status-dot" aria-hidden="true"></span>In Progress</span>
+          </div>
+          <p>Portable <code>AGENTS.md</code>, agent skills for parity audits &amp; GTM widget scoring, and self-service LLM evaluation kits; dedicated <code>villeui-mcp</code> server in progress for full v1.0.</p>
+          <div class="tool-deps" aria-label="Compatibility targets">
+            <span class="dep-label">Stack</span>
+            <span class="dep-chip">AGENTS.md</span>
+            <span class="dep-chip">Agent Skills</span>
+            <span class="dep-chip">MCP (v1.0 target)</span>
+            <span class="dep-chip">llms.txt</span>
+          </div>
         </article>
 
-        <article class="tool-card" style="--ic: light-dark(#c026d3, #e879f9);">
+        <article class="tool-card" data-status="planned" style="--ic: light-dark(#c026d3, #e879f9);">
           <svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/><path d="M8 9h8M8 13h5"/></svg>
-          <h3>AI Chat</h3>
-          <p>Composable streaming assistant docks, prompt inputs, and structured tool-output panels built on native HTML5 controls.</p>
+          <div class="tool-head">
+            <div class="tool-title-wrap">
+              <h3>AI Chat</h3>
+              <span class="ver-tag">v2.0</span>
+            </div>
+            <span class="status-pill status-planned"><span class="status-dot" aria-hidden="true"></span>Planned (v2.0)</span>
+          </div>
+          <p>Composable streaming assistant docks, prompt inputs, and structured tool-output panels (<code>@villeui/agent-ui</code>) built on native HTML5 controls for Release 3.</p>
+          <div class="tool-deps" aria-label="Compatibility targets">
+            <span class="dep-label">Stack</span>
+            <span class="dep-chip">HTML5 / Popover API</span>
+            <span class="dep-chip">WebMCP (draft)</span>
+            <span class="dep-chip">Vercel AI SDK / MCP</span>
+            <span class="dep-chip">Prompt API / WebLLM</span>
+          </div>
         </article>
       </div>
     </section>
@@ -626,19 +1172,44 @@
     <section class="category" id="audits" aria-labelledby="cat-audits">
       <div class="category-head">
         <h2 id="cat-audits">Audits</h2>
-        <span class="category-count">02</span>
+        <span class="category-count" data-total="2">02</span>
       </div>
       <div class="board-grid">
-        <article class="tool-card" style="--ic: light-dark(#65a30d, #a3e635);">
+        <article class="tool-card" data-status="ready" style="--ic: light-dark(#65a30d, #a3e635);">
           <svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
-          <h3>Modern Web Guidance</h3>
-          <p>Compile-time Baseline 2025–2026 standards hook that flags legacy DOM, CSS, and accessibility patterns before commit.</p>
+          <div class="tool-head">
+            <div class="tool-title-wrap">
+              <h3>Modern Web Guidance</h3>
+              <span class="ver-tag">v1.0.0</span>
+            </div>
+            <span class="status-pill status-ready"><span class="status-dot" aria-hidden="true"></span>v1.0 Ready</span>
+          </div>
+          <p>Compile-time Baseline 2025–2026 standards hook and offline WebDX dataset checker (<code>audit:baseline</code>) that flags legacy DOM, CSS, and accessibility patterns before commit.</p>
+          <div class="tool-deps" aria-label="Compatibility targets">
+            <span class="dep-label">Stack</span>
+            <span class="dep-chip">Modern Web Guidance 1.0</span>
+            <span class="dep-chip">W3C web-features 3.x</span>
+            <span class="dep-chip">Baseline &le; 2025</span>
+            <span class="dep-chip">Trusted Types (2026)</span>
+          </div>
         </article>
 
-        <article class="tool-card" style="--ic: light-dark(#ca8a04, #facc15);">
+        <article class="tool-card" data-status="ready" style="--ic: light-dark(#ca8a04, #facc15);">
           <svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
-          <h3>Audit</h3>
-          <p>Automated 4-pillar MIT licensing, zero-legacy-leak checks (<code>audit:risk</code>), and strict CI gzipped bundle budgets.</p>
+          <div class="tool-head">
+            <div class="tool-title-wrap">
+              <h3>Audit</h3>
+              <span class="ver-tag">v1.0.0</span>
+            </div>
+            <span class="status-pill status-ready"><span class="status-dot" aria-hidden="true"></span>v1.0 Ready</span>
+          </div>
+          <p>Automated 4-pillar MIT licensing, zero-legacy-leak &amp; Trusted Types checks (<code>audit:risk</code>), kernel contract verification, and strict CI gzipped bundle budgets.</p>
+          <div class="tool-deps" aria-label="Compatibility targets">
+            <span class="dep-label">Stack</span>
+            <span class="dep-chip">SPDX MIT / Apache-2.0</span>
+            <span class="dep-chip">esbuild 0.25</span>
+            <span class="dep-chip">Node.js 22+</span>
+          </div>
         </article>
       </div>
     </section>
@@ -647,25 +1218,38 @@
     <section class="category" id="ownership" aria-labelledby="cat-ownership">
       <div class="category-head">
         <h2 id="cat-ownership">Ownership</h2>
-        <span class="category-count">01</span>
+        <span class="category-count" data-total="1">01</span>
       </div>
       <div class="board-grid">
-        <article class="tool-card" style="--ic: light-dark(#e1523d, #fb7a66);">
+        <article class="tool-card" data-status="ready" style="--ic: light-dark(#e1523d, #fb7a66);">
           <svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>
-          <h3>Use Your Own Namespace</h3>
+          <div class="tool-head">
+            <div class="tool-title-wrap">
+              <h3>Use Your Own Namespace</h3>
+              <span class="ver-tag">v1.0.0</span>
+            </div>
+            <span class="status-pill status-ready"><span class="status-dot" aria-hidden="true"></span>v1.0 Ready</span>
+          </div>
           <p>Sovereign <code>&lt;ns&gt;.ui.*</code> runtime aliasing (<code>ville-own.js</code>) paired with a verifiable <code>ville-origins.lock.json</code> lockfile.</p>
+          <div class="tool-deps" aria-label="Compatibility targets">
+            <span class="dep-label">Stack</span>
+            <span class="dep-chip">Node.js 22+</span>
+            <span class="dep-chip">JSON Lockfile v1</span>
+            <span class="dep-chip">Zero Runtime Deps</span>
+          </div>
         </article>
       </div>
     </section>
   </main>
 
   <footer>
-    <span>Ville UI v1.0.0 (Guadalupe) · Ecosystem (Tools &amp; Services)</span>
+    <span>Ville UI v1.0.0 (Guadalupe) · Ecosystem Status Board · Grounded in official roadmap &amp; strategy trackers</span>
     <span>Maintained by <a href="https://villesoftware.com" style="color:var(--accent);text-decoration:none;font-weight:600;">Ville Software</a></span>
   </footer>
 
   <script>
     (() => {
+      // 1. Light/Dark Color Scheme Toggle
       const meta = document.querySelector('meta[name="color-scheme"]');
       const btn = document.getElementById("schemeToggle");
       const mql = window.matchMedia("(prefers-color-scheme: dark)");
@@ -688,7 +1272,6 @@
         const current = readStored() || system;
         const target = current === "dark" ? "light" : "dark";
 
-        // If target matches system preference, clear override so page resumes following OS
         if (target === system) {
           try { localStorage.removeItem("color-scheme"); } catch (_) {}
           applyScheme(null);
@@ -703,6 +1286,75 @@
           applyScheme(readStored());
         }
       });
+
+      // 2. Status Board Filter Controls (DOM-safe progressive enhancement)
+      const filterButtons = Array.from(document.querySelectorAll(".status-filter"));
+      const sections = Array.from(document.querySelectorAll("section.category"));
+      const cards = Array.from(document.querySelectorAll(".tool-card"));
+      const jumpLinks = Array.from(document.querySelectorAll(".jump-pill"));
+
+      // Derive exact live counts from card DOM so badges never drift out of sync
+      const counts = { all: cards.length, ready: 0, "in-progress": 0, preview: 0, planned: 0 };
+      for (const card of cards) {
+        const st = card.dataset.status;
+        if (st && Object.prototype.hasOwnProperty.call(counts, st)) {
+          counts[st] += 1;
+        }
+      }
+      for (const [key, val] of Object.entries(counts)) {
+        const el = document.getElementById("count-" + key);
+        if (el) el.textContent = String(val);
+      }
+
+      let activeFilter = "all";
+
+      function applyFilter(next) {
+        activeFilter = next;
+        for (const fb of filterButtons) {
+          fb.setAttribute("aria-pressed", fb.dataset.filter === activeFilter ? "true" : "false");
+        }
+
+        const visibleSections = new Set();
+        for (const sec of sections) {
+          const secCards = Array.from(sec.querySelectorAll(".tool-card"));
+          let visibleCount = 0;
+          for (const card of secCards) {
+            const match = activeFilter === "all" || card.dataset.status === activeFilter;
+            card.hidden = !match;
+            if (match) visibleCount += 1;
+          }
+          sec.hidden = visibleCount === 0;
+          if (visibleCount > 0) visibleSections.add("#" + sec.id);
+
+          const countEl = sec.querySelector(".category-count");
+          if (countEl) {
+            const total = secCards.length;
+            const pad = (n) => String(n).padStart(2, "0");
+            countEl.textContent = activeFilter === "all" ? pad(total) : pad(visibleCount) + " / " + pad(total);
+          }
+        }
+
+        for (const link of jumpLinks) {
+          const targetId = link.getAttribute("href");
+          const isVisible = visibleSections.has(targetId);
+          link.classList.toggle("is-dimmed", !isVisible);
+        }
+      }
+
+      for (const fb of filterButtons) {
+        fb.addEventListener("click", () => {
+          const requested = fb.dataset.filter || "all";
+          applyFilter(requested === activeFilter && requested !== "all" ? "all" : requested);
+        });
+      }
+
+      for (const link of jumpLinks) {
+        link.addEventListener("click", () => {
+          if (link.classList.contains("is-dimmed")) {
+            applyFilter("all");
+          }
+        });
+      }
     })();
   </script>
 </body>
