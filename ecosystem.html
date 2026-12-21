@@ -805,12 +805,12 @@
         <button class="status-filter" type="button" data-filter="ready" aria-pressed="false">
           <span class="status-dot dot-ready" aria-hidden="true"></span>
           <span>v1.0 Ready</span>
-          <span class="filter-count" id="count-ready">10</span>
+          <span class="filter-count" id="count-ready">13</span>
         </button>
         <button class="status-filter" type="button" data-filter="in-progress" aria-pressed="false">
           <span class="status-dot dot-progress" aria-hidden="true"></span>
           <span>In Progress</span>
-          <span class="filter-count" id="count-in-progress">5</span>
+          <span class="filter-count" id="count-in-progress">2</span>
         </button>
         <button class="status-filter" type="button" data-filter="preview" aria-pressed="false">
           <span class="status-dot dot-preview" aria-hidden="true"></span>
@@ -862,16 +862,16 @@
           </div>
         </article>
 
-        <article class="tool-card" data-status="in-progress" style="--ic: light-dark(#059669, #34d399);">
+        <article class="tool-card" data-status="ready" style="--ic: light-dark(#059669, #34d399);">
           <svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="m10 13-2 2 2 2m4-4 2 2-2 2"/></svg>
           <div class="tool-head">
             <div class="tool-title-wrap">
               <h3>SSG</h3>
               <span class="ver-tag">v1.0.0</span>
             </div>
-            <span class="status-pill status-progress"><span class="status-dot" aria-hidden="true"></span>In Progress</span>
+            <span class="status-pill status-ready"><span class="status-dot" aria-hidden="true"></span>v1.0 Ready</span>
           </div>
-          <p>Pre-renders pure semantic HTML5 pages and bundled CSS directly from Ville UI views for zero-runtime edge hosting; selective hydration and site cutover in progress.</p>
+          <p>Pre-renders pure semantic HTML5 pages and bundled CSS via <code>@villeui/core/ssg</code> (<code>buildStaticSite</code>) with zero-duplication selective island hydration (<code>Hydrator</code>).</p>
           <div class="tool-deps" aria-label="Compatibility targets">
             <span class="dep-label">Stack</span>
             <span class="dep-chip">Node.js 22+</span>
@@ -909,16 +909,16 @@
           </div>
         </article>
 
-        <article class="tool-card" data-status="in-progress" style="--ic: light-dark(#0d9488, #2dd4bf);">
+        <article class="tool-card" data-status="ready" style="--ic: light-dark(#0d9488, #2dd4bf);">
           <svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2.5"/><path d="M9 18h6"/><path d="M9.5 9.5a3.5 3.5 0 0 1 5 0"/><path d="M12 12h.01"/></svg>
           <div class="tool-head">
             <div class="tool-title-wrap">
               <h3>PWA</h3>
               <span class="ver-tag">v1.0.0</span>
             </div>
-            <span class="status-pill status-progress"><span class="status-dot" aria-hidden="true"></span>In Progress</span>
+            <span class="status-pill status-ready"><span class="status-dot" aria-hidden="true"></span>v1.0 Ready</span>
           </div>
-          <p>Installable, offline-capable web apps using responsive <code>AppShell</code> chrome, <code>100dvh</code> layouts, and native browser APIs; starter manifest &amp; service-worker template in progress.</p>
+          <p>Installable, offline-capable web apps via <code>ville.core.Pwa</code> (Trusted Types SW registration, install prompts, cross-tab sync) and <code>@villeui/core/pwa</code> manifest + hashed Service Worker emitter.</p>
           <div class="tool-deps" aria-label="Compatibility targets">
             <span class="dep-label">Stack</span>
             <span class="dep-chip">Web App Manifest</span>
@@ -946,7 +946,7 @@
             </div>
             <span class="status-pill status-progress"><span class="status-dot" aria-hidden="true"></span>In Progress</span>
           </div>
-          <p>Turnkey Laravel 13, Inertia v3, and Fortify auth scaffolding with standard <code>@vite</code> builds and lazy <code>PartLoader</code> chunks; local <code>v1.0.0</code> tagged and tested, Packagist publish pending.</p>
+          <p>Turnkey Laravel 13, Inertia v3, and Fortify auth scaffolding with standard <code>@vite</code> builds, lazy <code>PartLoader</code> chunks, and Laravel 422 form errors; npm/Packagist release pending.</p>
           <div class="tool-deps" aria-label="Compatibility targets">
             <span class="dep-label">Stack</span>
             <span class="dep-chip">Laravel 13</span>
@@ -1006,16 +1006,16 @@
           </div>
         </article>
 
-        <article class="tool-card" data-status="in-progress" style="--ic: light-dark(#0891b2, #22d3ee);">
+        <article class="tool-card" data-status="ready" style="--ic: light-dark(#0891b2, #22d3ee);">
           <svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
           <div class="tool-head">
             <div class="tool-title-wrap">
               <h3>Backend Shapes</h3>
               <span class="ver-tag">v1.0.0</span>
             </div>
-            <span class="status-pill status-progress"><span class="status-dot" aria-hidden="true"></span>In Progress</span>
+            <span class="status-pill status-ready"><span class="status-dot" aria-hidden="true"></span>v1.0 Ready</span>
           </div>
-          <p>Clean REST, Inertia, and JSON contract adapters (<code>STRAT-CORE-15</code>) — server error normalizers, JSON Schema validation, and streaming decoders tailored for PHP, Java, Rust, Go, and Python 3.</p>
+          <p>REST, Inertia, and JSON contract adapters (<code>DataAdapter</code>, <code>Form#applyServerErrors</code>/<code>toPatch</code>, <code>Validator.fromJsonSchema</code>, CSRF/ETag/Idempotency, SSE &amp; NDJSON) for PHP, Java, Rust, Go, and Python 3.</p>
           <div class="tool-deps" aria-label="Compatibility targets">
             <span class="dep-label">Stack</span>
             <span class="dep-chip">RFC 9457</span>
