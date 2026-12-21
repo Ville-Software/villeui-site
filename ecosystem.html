@@ -770,7 +770,6 @@
         <a class="back-link" href="./index.html">Overview</a>
         <a class="back-link" href="./ecosystem.html" style="color:var(--text);font-weight:600;" aria-current="page">Ecosystem</a>
         <a class="back-link" href="./themes.html">Themes</a>
-        <a class="back-link" href="./brand.html">Brand</a>
         <a class="back-link" href="./qooxdoo.html">Qooxdoo</a>
         <button class="scheme-toggle" id="schemeToggle" type="button">
           <span class="opt-dark">
@@ -805,12 +804,12 @@
         <button class="status-filter" type="button" data-filter="ready" aria-pressed="false">
           <span class="status-dot dot-ready" aria-hidden="true"></span>
           <span>v1.0 Ready</span>
-          <span class="filter-count" id="count-ready">13</span>
+          <span class="filter-count" id="count-ready">14</span>
         </button>
         <button class="status-filter" type="button" data-filter="in-progress" aria-pressed="false">
           <span class="status-dot dot-progress" aria-hidden="true"></span>
           <span>In Progress</span>
-          <span class="filter-count" id="count-in-progress">2</span>
+          <span class="filter-count" id="count-in-progress">1</span>
         </button>
         <button class="status-filter" type="button" data-filter="preview" aria-pressed="false">
           <span class="status-dot dot-preview" aria-hidden="true"></span>
@@ -1128,21 +1127,21 @@
         <span class="category-count" data-total="2">02</span>
       </div>
       <div class="board-grid">
-        <article class="tool-card" data-status="in-progress" style="--ic: light-dark(#9333ea, #c084fc);">
+        <article class="tool-card" data-status="ready" style="--ic: light-dark(#9333ea, #c084fc);">
           <svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a4 4 0 0 0-4 4v1a3 3 0 0 0-3 3 3 3 0 0 0 2 2.83V16a4 4 0 0 0 4 4h2a4 4 0 0 0 4-4v-2.17A3 3 0 0 0 19 11a3 3 0 0 0-3-3V7a4 4 0 0 0-4-4Z"/><path d="M12 3v17"/></svg>
           <div class="tool-head">
             <div class="tool-title-wrap">
               <h3>AI Design Intelligence (Skills)</h3>
               <span class="ver-tag">v1.0.0</span>
             </div>
-            <span class="status-pill status-progress"><span class="status-dot" aria-hidden="true"></span>In Progress</span>
+            <span class="status-pill status-ready"><span class="status-dot" aria-hidden="true"></span>v1.0 Ready</span>
           </div>
-          <p>Portable <code>AGENTS.md</code>, agent skills for parity audits &amp; GTM widget scoring, and self-service LLM evaluation kits; dedicated <code>villeui-mcp</code> server in progress for full v1.0.</p>
+          <p>Zero-dependency <code>villeui-mcp</code> stdio server (7 tools &amp; 4 resources), portable <code>AGENTS.md</code>, 4 agent skills (including <code>adapt-villeui-backend</code>), and <code>@villeui/core/testing</code> contract harnesses.</p>
           <div class="tool-deps" aria-label="Compatibility targets">
             <span class="dep-label">Stack</span>
+            <span class="dep-chip">MCP 2024-11-05</span>
             <span class="dep-chip">AGENTS.md</span>
             <span class="dep-chip">Agent Skills</span>
-            <span class="dep-chip">MCP (v1.0 target)</span>
             <span class="dep-chip">llms.txt</span>
           </div>
         </article>
