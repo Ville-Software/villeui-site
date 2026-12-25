@@ -928,6 +928,7 @@
       color: var(--text);
       white-space: nowrap;
       flex: none;
+      cursor: default;
       transition: border-color 160ms ease, color 160ms ease;
     }
 
@@ -1003,15 +1004,7 @@
         0 14px 32px -10px rgba(37, 150, 43, 0.28);
       display: grid;
       place-items: center;
-      transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
-    }
-
-    .mm-hub:hover {
-      transform: scale(1.04);
-      border-color: var(--emerald);
-      box-shadow:
-        0 0 0 14px color-mix(in oklab, var(--emerald) 10%, transparent),
-        0 18px 36px -10px rgba(37, 150, 43, 0.34);
+      cursor: default;
     }
 
     .mm-hub img {
@@ -3044,10 +3037,10 @@
           <!-- Left Column: 4 Ecosystem Groupings -->
           <div class="mm-col mm-col-left">
             <div class="mm-group" data-mm-group="rendering">
-              <a class="mm-group-node" href="./ecosystem.html#rendering" data-mm-anchor="rendering">
+              <div class="mm-group-node" data-mm-anchor="rendering">
                 <span>Rendering</span>
                 <span class="mm-group-dot" aria-hidden="true"></span>
-              </a>
+              </div>
               <div class="mm-items">
                 <div class="mm-item" tabindex="0" data-desc="Headless Node.js server rendering via @villeui/core/ssr with zero browser overhead." style="--ic: light-dark(#0284c7, #38bdf8);">
                   <svg class="mm-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><path d="M6 6.5h.01M6 17.5h.01"/></svg>
@@ -3061,10 +3054,10 @@
             </div>
 
             <div class="mm-group" data-mm-group="delivery">
-              <a class="mm-group-node" href="./ecosystem.html#delivery" data-mm-anchor="delivery">
+              <div class="mm-group-node" data-mm-anchor="delivery">
                 <span>Delivery</span>
                 <span class="mm-group-dot" aria-hidden="true"></span>
-              </a>
+              </div>
               <div class="mm-items">
                 <div class="mm-item" tabindex="0" data-desc="Works with zero build setup or tree-shakes cleanly with Vite and Turbopack." style="--ic: light-dark(#7c3aed, #a78bfa);">
                   <svg class="mm-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>
@@ -3078,10 +3071,10 @@
             </div>
 
             <div class="mm-group" data-mm-group="styling-icons">
-              <a class="mm-group-node" href="./ecosystem.html#styling-icons" data-mm-anchor="styling-icons">
+              <div class="mm-group-node" data-mm-anchor="styling-icons">
                 <span>Styling &amp; Icons</span>
                 <span class="mm-group-dot" aria-hidden="true"></span>
-              </a>
+              </div>
               <div class="mm-items">
                 <div class="mm-item" tabindex="0" data-desc="Pair first-party Ville themes or optional enterprise &amp; open-source compatibility styles without rewriting widgets." style="--ic: light-dark(#e11d48, #fb7185);">
                   <svg class="mm-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".7" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".7" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".7" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".7" fill="currentColor"/><path d="M12 2a10 10 0 0 0 0 20 1.67 1.67 0 0 0 1.67-1.67c0-.43-.17-.83-.44-1.13a1.65 1.65 0 0 1 1.24-2.75H16a6 6 0 0 0 6-6c0-4.96-4.48-8.45-10-8.45Z"/></svg>
@@ -3095,10 +3088,10 @@
             </div>
 
             <div class="mm-group" data-mm-group="data">
-              <a class="mm-group-node" href="./ecosystem.html#data" data-mm-anchor="data">
+              <div class="mm-group-node" data-mm-anchor="data">
                 <span>Data</span>
                 <span class="mm-group-dot" aria-hidden="true"></span>
-              </a>
+              </div>
               <div class="mm-items">
                 <div class="mm-item" tabindex="0" data-desc="Lean partial-bundle charting that ships only the chart types you use, synced to light and dark themes." style="--ic: light-dark(#4f46e5, #818cf8);">
                   <svg class="mm-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 16v-4"/><path d="M12 16V8"/><path d="M17 16v-6"/><circle cx="7" cy="9" r="1.2" fill="currentColor"/><circle cx="12" cy="5.5" r="1.2" fill="currentColor"/><circle cx="17" cy="7.5" r="1.2" fill="currentColor"/></svg>
@@ -3115,19 +3108,19 @@
           <!-- Center Ville UI Hub -->
           <div class="mm-center">
             <span class="mm-hub-label">Ville UI</span>
-            <a class="mm-hub" id="mmHub" href="./ecosystem.html" aria-label="Explore full Ville UI Ecosystem">
+            <div class="mm-hub" id="mmHub">
               <img src="./assets/villeui_logo.svg" alt="Ville UI" width="46" height="46" />
-            </a>
+            </div>
             <h2 class="mm-hub-label">Ecosystem</h2>
           </div>
 
           <!-- Right Column: 5 Ecosystem Groupings -->
           <div class="mm-col mm-col-right">
             <div class="mm-group" data-mm-group="platforms">
-              <a class="mm-group-node" href="./ecosystem.html#platforms" data-mm-anchor="platforms">
+              <div class="mm-group-node" data-mm-anchor="platforms">
                 <span class="mm-group-dot" aria-hidden="true"></span>
                 <span>Platforms</span>
-              </a>
+              </div>
               <div class="mm-items">
                 <div class="mm-item" tabindex="0" data-desc="Turnkey Laravel, Inertia, and authentication scaffolding wired directly to standard Vite builds." style="--ic: light-dark(#dc2626, #f87171);">
                   <svg class="mm-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 4.5v11L12 22l-9-4.5v-11L12 2Z"/><path d="M12 22V11"/><path d="m21 6.5-9 4.5-9-4.5"/></svg>
@@ -3141,10 +3134,10 @@
             </div>
 
             <div class="mm-group" data-mm-group="bridges">
-              <a class="mm-group-node" href="./ecosystem.html#bridges" data-mm-anchor="bridges">
+              <div class="mm-group-node" data-mm-anchor="bridges">
                 <span class="mm-group-dot" aria-hidden="true"></span>
                 <span>Bridges</span>
-              </a>
+              </div>
               <div class="mm-items">
                 <div class="mm-item" tabindex="0" data-desc="Incremental migration scanner, class mappings, and familiar OOP ergonomics for Qooxdoo teams." style="--ic: light-dark(#25962b, #69d66c);">
                   <svg class="mm-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg>
@@ -3158,10 +3151,10 @@
             </div>
 
             <div class="mm-group" data-mm-group="ai">
-              <a class="mm-group-node" href="./ecosystem.html#ai" data-mm-anchor="ai">
+              <div class="mm-group-node" data-mm-anchor="ai">
                 <span class="mm-group-dot" aria-hidden="true"></span>
                 <span>AI</span>
-              </a>
+              </div>
               <div class="mm-items">
                 <div class="mm-item" tabindex="0" data-desc="Portable agent contracts and evaluation kits that help AI coding assistants stay accurate." style="--ic: light-dark(#9333ea, #c084fc);">
                   <svg class="mm-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a4 4 0 0 0-4 4v1a3 3 0 0 0-3 3 3 3 0 0 0 2 2.83V16a4 4 0 0 0 4 4h2a4 4 0 0 0 4-4v-2.17A3 3 0 0 0 19 11a3 3 0 0 0-3-3V7a4 4 0 0 0-4-4Z"/><path d="M12 3v17"/></svg>
@@ -3175,10 +3168,10 @@
             </div>
 
             <div class="mm-group" data-mm-group="audits">
-              <a class="mm-group-node" href="./ecosystem.html#audits" data-mm-anchor="audits">
+              <div class="mm-group-node" data-mm-anchor="audits">
                 <span class="mm-group-dot" aria-hidden="true"></span>
                 <span>Audits</span>
-              </a>
+              </div>
               <div class="mm-items">
                 <div class="mm-item" tabindex="0" data-desc="Automated browser-standards checks that flag legacy DOM, CSS, and accessibility patterns early." style="--ic: light-dark(#65a30d, #a3e635);">
                   <svg class="mm-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
@@ -3192,10 +3185,10 @@
             </div>
 
             <div class="mm-group" data-mm-group="ownership">
-              <a class="mm-group-node" href="./ecosystem.html#ownership" data-mm-anchor="ownership">
+              <div class="mm-group-node" data-mm-anchor="ownership">
                 <span class="mm-group-dot" aria-hidden="true"></span>
                 <span>Ownership</span>
-              </a>
+              </div>
               <div class="mm-items">
                 <div class="mm-item" tabindex="0" data-desc="Rename the runtime under your own company namespace with a verifiable provenance lockfile." style="--ic: light-dark(#e1523d, #fb7a66);">
                   <svg class="mm-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>
