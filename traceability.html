@@ -1,0 +1,1608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Architecture Traceability — Ville UI v1.0.1</title>
+  <meta name="description" content="End-to-end engineering traceability for @villeui/core: trace all 5 Founding Tenets through 24 STRAT-* architectural decisions, 55 verified repository files, and 9 automated CI gates.">
+  <link rel="icon" type="image/svg+xml" href="./assets/villeui_logo.svg">
+  <script>
+    try {
+      const s = localStorage.getItem("color-scheme");
+      const eff = s === "light" || s === "dark" ? s : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.querySelector('meta[name="color-scheme"]').content = s || "light dark";
+      document.documentElement.setAttribute("data-theme", eff);
+      document.documentElement.setAttribute("data-mantine-color-scheme", eff);
+      document.documentElement.classList.toggle("dark", eff === "dark");
+    } catch (_) {}
+  </script>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: light-dark(#fafafa, #0a0b0c);
+      --surface: light-dark(#ffffff, #111315);
+      --surface-subtle: light-dark(#f4f5f6, #16191d);
+      --surface-hover: light-dark(#eef0f2, #1c2026);
+      --border: light-dark(rgba(15, 23, 42, 0.09), rgba(255, 255, 255, 0.09));
+      --border-strong: light-dark(rgba(15, 23, 42, 0.17), rgba(255, 255, 255, 0.18));
+      --text: light-dark(#18181b, #f4f4f5);
+      --text-secondary: light-dark(#3f3f46, #d4d4d8);
+      --muted: light-dark(#52525b, #a1a1aa);
+      --accent: light-dark(#25962b, #69d66c);
+      --accent-strong: light-dark(#166534, #86efac);
+      --accent-soft: light-dark(rgba(37, 150, 43, 0.10), rgba(105, 214, 108, 0.14));
+      --accent-border: light-dark(rgba(37, 150, 43, 0.30), rgba(105, 214, 108, 0.32));
+      --warn-fg: light-dark(#92400e, #fbbf24);
+      --warn-bg: light-dark(rgba(217, 119, 6, 0.10), rgba(251, 191, 36, 0.14));
+      --warn-bd: light-dark(rgba(217, 119, 6, 0.28), rgba(251, 191, 36, 0.30));
+      --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --radius: 12px;
+      --max-w: 84rem;
+      --topbar-h: 3.75rem;
+    }
+
+    :root[data-mantine-color-scheme="light"] { color-scheme: light; }
+    :root[data-mantine-color-scheme="dark"] { color-scheme: dark; }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--topbar-h) + 1.5rem);
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      min-block-size: 100dvh;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: clip;
+    }
+
+    /* Sticky Topbar */
+    .topbar {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 40;
+      block-size: var(--topbar-h);
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(12px);
+      border-block-end: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-inline-size: var(--max-w);
+      block-size: 100%;
+      margin-inline: auto;
+      padding-inline: 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 680;
+      font-size: 0.96rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-divider { color: var(--border-strong); }
+    .brand-section { font-size: 0.85rem; font-weight: 560; color: var(--muted); }
+
+    .ver-badge {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.14rem 0.45rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-strong);
+      border: 1px solid var(--accent-border);
+    }
+
+    .topbar-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .topbar-link {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 500;
+      padding: 0.34rem 0.62rem;
+      border-radius: 7px;
+      transition: color 140ms ease, background-color 140ms ease;
+    }
+
+    .topbar-link:hover { color: var(--text); background: var(--surface-hover); }
+    .topbar-link[aria-current="page"] {
+      color: var(--text);
+      font-weight: 620;
+      background: var(--surface-subtle);
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .scheme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      block-size: 2.05rem;
+      padding-inline: 0.65rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font: inherit;
+      font-size: 0.79rem;
+      font-weight: 560;
+      cursor: pointer;
+    }
+
+    .scheme-btn:hover { color: var(--text); border-color: var(--border-strong); background: var(--surface-hover); }
+    .scheme-btn .opt-light { display: none; }
+    .scheme-btn .opt-dark { display: inline-flex; align-items: center; gap: 0.34rem; }
+    :root[data-mantine-color-scheme="dark"] .scheme-btn .opt-dark { display: none; }
+    :root[data-mantine-color-scheme="dark"] .scheme-btn .opt-light { display: inline-flex; align-items: center; gap: 0.34rem; }
+
+    /* Page Main */
+    .page-wrap {
+      max-inline-size: var(--max-w);
+      margin-inline: auto;
+      padding: 2.25rem 1.25rem 4rem;
+    }
+
+    .hero {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-block-end: 1.75rem;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      align-self: flex-start;
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      font-weight: 620;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent-strong);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: 999px;
+      padding: 0.22rem 0.68rem;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(1.85rem, 3.2vw, 2.55rem);
+      font-weight: 740;
+      letter-spacing: -0.035em;
+      line-height: 1.12;
+    }
+
+    .hero-lead {
+      margin: 0;
+      max-inline-size: 56rem;
+      font-size: 1.02rem;
+      color: var(--muted);
+      line-height: 1.62;
+    }
+
+    /* Proof Strip (Honest Real Visuals) */
+    .proof-strip {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin-block: 1.35rem 1.75rem;
+    }
+
+    .proof-tile {
+      padding: 0.9rem 1rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .proof-val {
+      font-family: var(--font-mono);
+      font-size: 1.32rem;
+      font-weight: 720;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+
+    .proof-lbl {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .proof-sub {
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      color: var(--accent-strong);
+    }
+
+    /* Deep-link Arrival Banner */
+    .arrival-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      padding: 0.8rem 1rem;
+      margin-block-end: 1.25rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
+    }
+
+    .arrival-banner.is-visible { display: flex; }
+
+    .arrival-copy {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      font-size: 0.88rem;
+    }
+
+    .arrival-id {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 0.16rem 0.5rem;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--accent-border);
+      color: var(--accent-strong);
+    }
+
+    .arrival-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    /* Control Toolbar */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      margin-block-end: 1.25rem;
+    }
+
+    .view-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.2rem;
+      padding: 0.2rem;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+    }
+
+    .view-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.36rem 0.78rem;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: color 130ms ease, background-color 130ms ease, border-color 130ms ease;
+    }
+
+    .view-btn:hover { color: var(--text); }
+    .view-btn[aria-pressed="true"] {
+      background: var(--surface);
+      color: var(--accent-strong);
+      border-color: var(--accent-border);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    }
+
+    .search-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex: 1 1 16rem;
+      max-inline-size: 26rem;
+      padding: 0.36rem 0.7rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+    }
+
+    .search-box:focus-within {
+      border-color: var(--accent-border);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 22%, transparent);
+    }
+
+    .search-input {
+      flex: 1 1 auto;
+      min-inline-size: 0;
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      font: inherit;
+      font-size: 0.84rem;
+      outline: none;
+    }
+
+    .search-kbd {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      padding: 0.1rem 0.36rem;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      background: var(--surface);
+    }
+
+    .filter-row {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+      margin-block-end: 1.25rem;
+    }
+
+    .filter-pill {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.3rem 0.68rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font: inherit;
+      font-size: 0.78rem;
+      font-weight: 560;
+      cursor: pointer;
+      transition: color 130ms ease, background-color 130ms ease, border-color 130ms ease;
+    }
+
+    .filter-pill:hover { color: var(--text); border-color: var(--border-strong); background: var(--surface-hover); }
+    .filter-pill[aria-pressed="true"] {
+      color: var(--accent-strong);
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+      font-weight: 640;
+    }
+
+    .filter-sep {
+      inline-size: 1px;
+      block-size: 1.15rem;
+      background: var(--border);
+      margin-inline: 0.25rem;
+    }
+
+    .active-gate-pill {
+      display: none;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.28rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent-strong);
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      font-weight: 620;
+      cursor: pointer;
+    }
+
+    .active-gate-pill.is-visible { display: inline-flex; }
+
+    .result-meta {
+      margin-inline-start: auto;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    /* Matrix Grid */
+    .matrix-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .strat-card {
+      padding: 1.15rem 1.2rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      transition: border-color 150ms ease, box-shadow 150ms ease;
+    }
+
+    .strat-card:hover { border-color: var(--border-strong); }
+
+    .strat-card.is-focused {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 24%, transparent);
+    }
+
+    .strat-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .strat-id-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .strat-id {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent-strong);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: 6px;
+      padding: 0.14rem 0.48rem;
+      text-decoration: none;
+    }
+
+    .status-chip {
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      font-weight: 620;
+      padding: 0.14rem 0.48rem;
+      border-radius: 999px;
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent-strong);
+    }
+
+    .status-chip[data-status="exception"] {
+      color: var(--warn-fg);
+      background: var(--warn-bg);
+      border-color: var(--warn-bd);
+    }
+
+    .card-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .mini-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      font-weight: 600;
+      padding: 0.2rem 0.48rem;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .mini-btn:hover { color: var(--text); border-color: var(--border-strong); background: var(--surface-hover); }
+
+    .strat-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 680;
+      letter-spacing: -0.015em;
+      line-height: 1.32;
+      color: var(--text);
+    }
+
+    .strat-rationale {
+      margin: 0;
+      font-size: 0.855rem;
+      color: var(--text-secondary);
+      line-height: 1.56;
+    }
+
+    .chain-row {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    .chain-label {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      font-weight: 650;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      min-inline-size: 3.8rem;
+    }
+
+    .tenet-chip {
+      appearance: none;
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      font-weight: 650;
+      padding: 0.14rem 0.45rem;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .tenet-chip:hover { border-color: var(--accent-border); color: var(--accent-strong); }
+
+    .file-link {
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      color: var(--text-secondary);
+      text-decoration: none;
+      padding: 0.14rem 0.45rem;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      max-inline-size: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .file-link:hover {
+      color: var(--accent-strong);
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+    }
+
+    .gate-chip {
+      appearance: none;
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      font-weight: 600;
+      padding: 0.15rem 0.48rem;
+      border-radius: 5px;
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent-strong);
+      cursor: pointer;
+    }
+
+    .gate-chip:hover { background: color-mix(in srgb, var(--accent) 22%, transparent); }
+
+    .card-foot {
+      margin-block-start: auto;
+      padding-block-start: 0.55rem;
+      border-block-start: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.77rem;
+      color: var(--muted);
+    }
+
+    .docs-backlink {
+      color: var(--accent-strong);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .docs-backlink:hover { text-decoration: underline; }
+
+    /* Visual Dependency Graph View */
+    .graph-section { display: none; }
+    .graph-section.is-visible { display: block; }
+    .matrix-section.is-hidden { display: none; }
+
+    .graph-frame {
+      position: relative;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 1.25rem;
+      overflow-x: auto;
+    }
+
+    .graph-hint {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-block-end: 1rem;
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    .graph-canvas {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(12.5rem, 1fr) minmax(18rem, 1.55fr) minmax(13.5rem, 1fr);
+      gap: 3.5rem;
+      min-inline-size: 54rem;
+      align-items: start;
+    }
+
+    .graph-svg {
+      position: absolute;
+      inset: 0;
+      inline-size: 100%;
+      block-size: 100%;
+      pointer-events: none;
+      z-index: 1;
+      overflow: visible;
+    }
+
+    .graph-edge {
+      fill: none;
+      stroke: var(--border-strong);
+      stroke-width: 1.25;
+      opacity: 0.55;
+      transition: stroke 140ms ease, stroke-width 140ms ease, opacity 140ms ease;
+    }
+
+    .graph-edge.is-dimmed { opacity: 0.1; }
+    .graph-edge.is-active {
+      stroke: var(--accent);
+      stroke-width: 2.35;
+      opacity: 0.96;
+    }
+
+    .graph-col {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .graph-col-title {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-block-end: 0.35rem;
+    }
+
+    .graph-node {
+      appearance: none;
+      inline-size: 100%;
+      text-align: start;
+      padding: 0.52rem 0.7rem;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font: inherit;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 0.14rem;
+      transition: border-color 130ms ease, background-color 130ms ease, opacity 130ms ease, transform 130ms ease;
+    }
+
+    .graph-node:hover {
+      border-color: var(--accent-border);
+      background: var(--surface-hover);
+    }
+
+    .graph-node.is-dimmed { opacity: 0.32; }
+    .graph-node.is-connected {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+    }
+    .graph-node.is-selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 26%, transparent);
+    }
+
+    .graph-node-id {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--accent-strong);
+    }
+
+    .graph-node-title {
+      font-size: 0.8rem;
+      font-weight: 600;
+      line-height: 1.28;
+      color: var(--text);
+    }
+
+    .graph-node-sub {
+      font-size: 0.71rem;
+      color: var(--muted);
+      line-height: 1.3;
+    }
+
+    .graph-decisions-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.42rem;
+    }
+
+    /* Lineage Inspector Panel under Graph */
+    .inspector-panel {
+      margin-block-start: 1.15rem;
+      padding: 1.15rem 1.25rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--accent-border);
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .inspector-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .inspector-title {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 700;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      padding: 2.5rem 1.25rem;
+      border-radius: var(--radius);
+      border: 1px dashed var(--border-strong);
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .page-footer {
+      margin-block-start: 3rem;
+      padding-block-start: 1.4rem;
+      border-block-start: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .page-footer a { color: var(--accent-strong); text-decoration: none; font-weight: 600; }
+    .page-footer a:hover { text-decoration: underline; }
+
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    @media (max-width: 960px) {
+      .proof-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .matrix-grid { grid-template-columns: minmax(0, 1fr); }
+      .topbar-nav { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <a class="brand-link" href="./index.html">
+          <img src="./assets/villeui_logo.svg" alt="" width="24" height="24">
+          <span>Ville UI</span>
+        </a>
+        <span class="brand-divider" aria-hidden="true">/</span>
+        <span class="brand-section">Traceability</span>
+        <span class="ver-badge">v1.0.1</span>
+      </div>
+      <nav class="topbar-nav" aria-label="Site navigation">
+        <a class="topbar-link" href="./docs/get-started.html">Docs</a>
+        <a class="topbar-link" href="./ecosystem.html">Ecosystem</a>
+        <a class="topbar-link" href="./themes.html">Themes</a>
+        <a class="topbar-link" href="./traceability.html" aria-current="page">Traceability</a>
+        <a class="topbar-link" href="https://ville-software.github.io/villeui-apiviewer/" target="_blank" rel="noopener">API Viewer</a>
+      </nav>
+      <div class="topbar-controls">
+        <button type="button" id="schemeToggle" class="scheme-btn" aria-label="Toggle light and dark color scheme">
+          <span class="opt-dark"><span aria-hidden="true">☾</span><span>Dark</span></span>
+          <span class="opt-light"><span aria-hidden="true">☀</span><span>Light</span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <section class="hero">
+      <span class="hero-kicker">Verified Engineering Provenance · @villeui/core v1.0.1</span>
+      <h1>Architecture Traceability</h1>
+      <p class="hero-lead">
+        Every architectural claim in Ville UI maps to real repository code and an offline verification gate.
+        Trace all <strong>5 Founding Tenets</strong> through <strong>24 STRAT-* decisions</strong>,
+        <strong>55 disk-verified source files</strong>, and <strong>9 automated CI gates</strong>
+        — either in the filterable matrix below or interactively in the dependency graph.
+      </p>
+    </section>
+
+    <section class="proof-strip" aria-label="Build-verified provenance summary">
+      <div class="proof-tile">
+        <span class="proof-val">5</span>
+        <span class="proof-lbl">Founding Tenets</span>
+        <span class="proof-sub">T1–T5 Invariants</span>
+      </div>
+      <div class="proof-tile">
+        <span class="proof-val">24</span>
+        <span class="proof-lbl">STRAT-* Decisions</span>
+        <span class="proof-sub">21 locked · 3 guarded</span>
+      </div>
+      <div class="proof-tile">
+        <span class="proof-val">55</span>
+        <span class="proof-lbl">Verified Files Linked</span>
+        <span class="proof-sub">261 Path B classes</span>
+      </div>
+      <div class="proof-tile">
+        <span class="proof-val">9</span>
+        <span class="proof-lbl">Automated CI Gates</span>
+        <span class="proof-sub">Offline Node verification</span>
+      </div>
+      <div class="proof-tile">
+        <span class="proof-val">35</span>
+        <span class="proof-lbl">Baseline Web APIs</span>
+        <span class="proof-sub">Baseline &le; 2025 ceiling</span>
+      </div>
+    </section>
+
+    <div id="arrivalBanner" class="arrival-banner" role="status" aria-live="polite">
+      <div class="arrival-copy">
+        <span id="arrivalId" class="arrival-id"></span>
+        <span id="arrivalText"></span>
+      </div>
+      <div class="arrival-actions">
+        <button type="button" id="arrivalGraphBtn" class="mini-btn">Inspect in Graph</button>
+        <button type="button" id="arrivalClearBtn" class="mini-btn">Clear Focus</button>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="view-switcher" role="group" aria-label="Traceability view mode">
+        <button type="button" id="viewMatrixBtn" class="view-btn" aria-pressed="true">Matrix &amp; Outline</button>
+        <button type="button" id="viewGraphBtn" class="view-btn" aria-pressed="false">Visual Dependency Graph</button>
+      </div>
+      <label class="search-box">
+        <span aria-hidden="true">⌕</span>
+        <input type="search" id="traceSearch" class="search-input" placeholder="Search STRAT ID, widget, API, file, or CI gate..." aria-label="Filter traceability decisions">
+        <kbd class="search-kbd">/</kbd>
+      </label>
+    </div>
+
+    <div id="filterRow" class="filter-row" role="group" aria-label="Filter decisions"></div>
+
+    <section id="matrixSection" class="matrix-section" aria-label="Traceability Matrix">
+      <div id="matrixGrid" class="matrix-grid"></div>
+    </section>
+
+    <section id="graphSection" class="graph-section" aria-label="Interactive Dependency Graph">
+      <div class="graph-frame">
+        <div class="graph-hint">
+          <span>Click or hover any <strong>Founding Tenet</strong>, <strong>STRAT-* Decision</strong>, or <strong>CI Verification Gate</strong> to illuminate its connected proof chain.</span>
+          <button type="button" id="graphResetBtn" class="mini-btn">Reset Highlight</button>
+        </div>
+        <div id="graphCanvas" class="graph-canvas">
+          <svg id="graphSvg" class="graph-svg" aria-hidden="true"></svg>
+          <div id="colTenets" class="graph-col"></div>
+          <div id="colDecisions" class="graph-col"></div>
+          <div id="colGates" class="graph-col"></div>
+        </div>
+      </div>
+      <div id="inspectorPanel" class="inspector-panel" aria-live="polite"></div>
+    </section>
+
+    <footer class="page-footer">
+      <span>Generated directly from verified @villeui/core repository artifacts · MIT Code · CC BY-SA 4.0 Emblem</span>
+      <span><a href="./docs/get-started.html">Documentation</a> · <a href="./ecosystem.html">Ecosystem Status</a> · <a href="https://villesoftware.com">Ville Software</a></span>
+    </footer>
+  </main>
+
+  <script id="ville-traceability-data" type="application/json">{"schemaVersion":1,"version":"1.0.1","repoBlobBase":"https://github.com/Ville-Software/ville/blob/main/","stats":{"tenetCount":5,"decisionCount":24,"verifiedFileCount":55,"gateCount":9,"baselineFeatureCount":35,"exceptionCount":3,"pathBClassCount":261},"tenets":[{"id":"T1","name":"Browser-Native First","summary":"Prefer C++ browser primitives (Flexbox, Grid, Custom Properties, @layer, :has(), \u003cdialog\u003e, Popover API, ResizeObserver, IntersectionObserver, Web Locks) over JavaScript re-implementations."},{"id":"T2","name":"Semantic HTML5 & Flat DOM","summary":"Emit the most specific native HTML5 tag directly from _createContentElement() (\u003cbutton\u003e, \u003cinput\u003e, \u003cdialog\u003e, \u003cprogress\u003e, \u003ctable\u003e) with zero wrapper \u003cdiv\u003e soup."},{"id":"T3","name":"CSS-Vendor-Agnostic Widgets","summary":"Keep source/class/ville/ui/ free of hardcoded vendor classes; route styling through the 4-Tier State System and decoupled Appearance + 3-Layer CSS maps."},{"id":"T4","name":"Zero Legacy Bloat","summary":"Zero @qooxdoo/* runtime dependencies, zero Browserify/CommonJS shims, zero raw .innerHTML writes, and strict tree-shaking & bundle budgets."},{"id":"T5","name":"Ergonomic ES2025 OOP DX","summary":"Pure ES2025 .js + JSDoc supporting ville.Class.define, qx.Class.define, native class extends, reactive properties, .bind(), mixins, and interfaces."}],"gates":[{"id":"audit:risk","command":"npm run audit:risk","label":"4-Pillar Risk & License Gate","proof":"10/10 checks · MIT purity, canonical ville.* definitions, 0 qx.* leaks, 0 raw .innerHTML sinks","toolFile":"tools/check-ville-risk.js"},{"id":"audit:baseline","command":"npm run audit:baseline","label":"W3C Baseline \u003c= 2025 Gate","proof":"35 core features + 3/3 guarded exception checks","toolFile":"tools/check-baseline.js"},{"id":"audit:budgets","command":"npm run audit:budgets","label":"Tree-Shaking & Bundle Budgets","proof":"5/5 budgets · 0 cross-contamination across Vite & Turbopack","toolFile":"tools/check-bundle-budgets.js"},{"id":"build:core","command":"npm run build:core","label":"Core Build & MWG 1.0 Scan","proof":"0 Modern Web Guidance legacy-scan findings · 8 CSS themes","toolFile":"tools/build-core-package.js"},{"id":"test:kernel","command":"npm run test:kernel","label":"Strict-Mode Kernel Contracts","proof":"16/16 suites · 155 strict assertions (OOP, .bind(), Trusted Types)","toolFile":"tools/test-kernel-contracts.js"},{"id":"test:ssg-pwa","command":"npm run test:ssg-pwa","label":"SSG, Hydrator & PWA Suite","proof":"4/4 suites · Hydrator, SW manifest, BroadcastChannel & Web Locks","toolFile":"tools/test-ssg-pwa.js"},{"id":"test:backend","command":"npm run test:backend","label":"Backend Shapes Contract Suite","proof":"6/6 suites · 159 assertions (Laravel, RFC 9457, FastAPI, SSE/NDJSON)","toolFile":"tools/test-backend-shapes.js"},{"id":"test:mcp","command":"npm run test:mcp","label":"MCP Server & Testing Harness","proof":"4/4 gates · JSON-RPC 2.0 stdio + @villeui/core/testing","toolFile":"tools/test-mcp.js"},{"id":"test:v1","command":"npm run test:v1","label":"End-to-End v1.0 Verification","proof":"5/5 suites · SSR, NativeScript 9 bridge, Sprints 1-4 & Spotlight","toolFile":"tools/test-v1-first-iteration.js"}],"decisions":[{"id":"STRAT-SEC-01","title":"Trusted Types API & Zero Raw .innerHTML Sinks","category":"Security & CSP","status":"exception","statusLabel":"Guarded Exception (Baseline 2026)","tenets":["T1","T4"],"rationale":"Eliminates raw .innerHTML = writes across all Path B classes. Routes HTML and Service Worker script URL sinks through ville.core.TrustedTypes (setHTML, createHTML, createScriptURL), preserving caller-owned TrustedHTML on Baseline 2026 browsers while falling back cleanly with zero runtime dependencies.","files":["source/resource/ville/core/ville-kernel.js","source/class/ville/core/Pwa.js","tools/check-ville-risk.js"],"gates":["audit:risk","audit:baseline","test:kernel"],"docsHref":"./docs/concepts.html#security-baseline","docsLabel":"Core Concepts · Trusted Types"},{"id":"STRAT-RISK-01","title":"4-Pillar Risk, 4-Tier Licensing & 2-Tier Theme Boundary","category":"Governance & IP","status":"locked","statusLabel":"Locked v1.0","tenets":["T3","T4"],"rationale":"Enforces clean-room MIT purity across first-party themes (ville, clean) and core code, maintains file-scoped attribution and Independent Compatibility & Trademark Notices for optional ecosystem compat themes, and hard-blocks Tier 3/4 copyleft or proprietary contamination.","files":["tools/check-ville-risk.js","THIRD_PARTY_LICENSES.md","package.json"],"gates":["audit:risk","audit:budgets"],"docsHref":"./docs/themes.html#two-tier-themes","docsLabel":"Themes & Styling · 2-Tier Themes"},{"id":"STRAT-CORE-15","title":"Backend-Agnostic Core Shapes & AI Adaptation Kit","category":"Backend & Data","status":"locked","statusLabel":"Locked v1.0","tenets":["T1","T5"],"rationale":"Keeps @villeui/core decoupled from any server framework via composable DataAdapter presets (Laravel, Spring, DRF, offset, cursor), Form#applyServerErrors (Laravel 422, RFC 9457, FastAPI, DRF), Validator.fromJsonSchema(), symmetric snake_case/camelCase hydration, dirty toPatch(), and SSE/NDJSON Transport.","files":["source/class/ville/data/DataAdapter.js","source/class/ville/ui/form/Form.js","source/class/ville/data/store/Fetch.js","source/class/ville/io/Transport.js","llms/backend-integration.md"],"gates":["test:backend","test:mcp"],"docsHref":"./docs/ecosystem-guides.html#backend-shapes","docsLabel":"Ecosystem & Backends · Core Shapes"},{"id":"STRAT-CORE-14","title":"Modern Web Guidance 1.0 Zero-Findings Gate","category":"Web Standards","status":"locked","statusLabel":"Locked v1.0","tenets":["T1","T2"],"rationale":"Verifies zero legacy-scan urgent warnings across @villeui/core during build:core and audits every adopted web platform feature against the W3C WebDX web-features dataset before every release.","files":["tools/build-core-package.js","tools/check-baseline.js","tools/baseline-features.json"],"gates":["build:core","audit:baseline"],"docsHref":"./docs/concepts.html#security-baseline","docsLabel":"Core Concepts · Baseline Ceiling"},{"id":"STRAT-CORE-06","title":"Baseline \u003c= 2025 Web APIs, CSS Highlights & Web Locks","category":"Web Standards","status":"locked","statusLabel":"Locked v1.0","tenets":["T1","T2"],"rationale":"Systematically replaces legacy JS shims with Baseline \u003c= 2025 browser capabilities including \u003cdialog\u003e, Popover API, ResizeObserver, IntersectionObserver, W3C CSS Custom Highlight API (::highlight), BroadcastChannel, and Web Locks (Pwa.withLock()).","files":["tools/baseline-features.json","tools/check-baseline.js","source/class/ville/ui/core/MDataView.js","source/class/ville/core/Pwa.js"],"gates":["audit:baseline","test:ssg-pwa"],"docsHref":"./docs/concepts.html#five-tenets","docsLabel":"Core Concepts · Five Tenets"},{"id":"STRAT-CORE-07","title":"Web Workers, BroadcastChannel & Cross-Tab Concurrency","category":"Concurrency & PWA","status":"locked","statusLabel":"Locked v1.0","tenets":["T1","T4"],"rationale":"Offloads heavy table sorting and filtering to ES Module Web Workers via ville.core.WorkerClient with deterministic terminate() cleanup, and coordinates cross-tab state via BroadcastChannel and navigator.locks in ville.core.Pwa.","files":["source/class/ville/core/WorkerClient.js","source/class/ville/core/Pwa.js","source/class/ville/ui/table/model/Simple.js"],"gates":["test:kernel","test:ssg-pwa"],"docsHref":"./docs/concepts.html#ssr-ssg","docsLabel":"Core Concepts · SSR, SSG & PWA"},{"id":"STRAT-CORE-09","title":"Timeless OOP API Contracts vs. Legacy Plumbing Filter","category":"Kernel & Migration","status":"locked","statusLabel":"Locked v1.0","tenets":["T4","T5"],"rationale":"Preserves durable application-level OOP contracts (reactive properties, .bind(), Proxy JsonMarshal, FetchStore, composite pane delegation, standards-backed layouts) while stripping legacy DOM/BOM shims and event managers.","files":["source/resource/ville/core/ville-kernel.js","source/class/ville/data/store/Fetch.js","source/class/ville/ui/core/MRemoteChildrenHandling.js"],"gates":["test:kernel","audit:risk"],"docsHref":"./docs/migration.html#coexistence","docsLabel":"Migration · Incremental Coexistence"},{"id":"STRAT-CORE-10","title":"Sovereign ville.* Namespace & Dual ES2025 class extends","category":"Kernel & DX","status":"locked","statusLabel":"Locked v1.0","tenets":["T5"],"rationale":"Establishes ville.* as the canonical namespace while supporting both ville.Class.define / qx.Class.define and native ES2025 class extends syntax with zero compiler transpilation.","files":["source/resource/ville/core/ville-kernel.js","source/class/ville/ui/core/Widget.js"],"gates":["test:kernel"],"docsHref":"./docs/concepts.html#reactive-oop","docsLabel":"Core Concepts · Reactive OOP"},{"id":"STRAT-CORE-11","title":"Organization Namespace Ownership & 3-Layer Origins Lineage","category":"Enterprise DX","status":"locked","statusLabel":"Locked v1.0","tenets":["T5"],"rationale":"Lets teams brand the runtime under their own organization namespace (ville-own.js) while preserving deterministic provenance in ville-origins.lock.json so engineers and AI agents can trace any subclass to its canonical primitive.","files":["tools/ville-own.js","ville-origins.lock.json"],"gates":["test:kernel"],"docsHref":"./docs/migration.html#migration-cli","docsLabel":"Migration · Namespace Ownership"},{"id":"STRAT-CORE-13","title":"Lazy Baseline 2025/2026 Environment Capability Probes","category":"Web Standards","status":"locked","statusLabel":"Locked v1.0","tenets":["T1","T4"],"rationale":"Replaces legacy browser-sniffing matrices with O(1) memoized runtime capability checks in ville.core.Environment covering modern Web APIs (popover, dialog, cssHighlights, webLocks, anchorPositioning, baseSelect).","files":["source/resource/ville/core/ville-kernel.js","tools/check-baseline.js"],"gates":["test:kernel","audit:baseline"],"docsHref":"./docs/concepts.html#security-baseline","docsLabel":"Core Concepts · Baseline Ceiling"},{"id":"STRAT-STATE-01","title":"4-Tier Provider-Independent Widget State Taxonomy (WAP-02)","category":"Styling & State","status":"locked","statusLabel":"Locked v1.0","tenets":["T1","T3"],"rationale":"Routes hover/focus/active to Tier 0 native CSS pseudo-classes, semantics to Tier 1 HTML/ARIA attributes, async behavior to Tier 2 states, and design modifiers to Tier 3 data-* attributes — eliminating JS hover listeners and vendor lock-in.","files":["source/class/ville/ui/core/Widget.js","source/class/ville/theme/ville/Appearance.js"],"gates":["test:v1","audit:risk"],"docsHref":"./docs/themes.html#four-tier-states","docsLabel":"Themes & Styling · 4-Tier States"},{"id":"STRAT-STATE-02","title":"Zero-JS :checked, \u003cdetails\u003e, and Popover Control Mechanics","category":"Semantic HTML","status":"locked","statusLabel":"Locked v1.0","tenets":["T1","T2"],"rationale":"Uses native \u003cinput type='checkbox|radio'\u003e + :checked / :has(:checked) for CheckBox, Switch, and Radio controls, and native \u003cdetails name\u003e for exclusive Accordions with zero DOM icon-swapping boilerplate.","files":["source/class/ville/ui/form/CheckBox.js","source/class/ville/ui/form/Switch.js","source/class/ville/ui/disclosure/Accordion.js"],"gates":["test:v1","audit:baseline"],"docsHref":"./docs/themes.html#four-tier-states","docsLabel":"Themes & Styling · 4-Tier States"},{"id":"STRAT-CSS-06","title":"Clean-Room Core Themes & 6 Ecosystem Compatibility Themes","category":"Theming","status":"locked","statusLabel":"Locked v1.0","tenets":["T3"],"rationale":"Ships 2 clean-room MIT core themes (ville, clean) plus 6 optional ecosystem compat themes (fluent, carbon, mui, mantine, shadcn, graphite) built over shared Layer 1 mechanics and cascade @layers.","files":["source/class/ville/theme/ville/Appearance.js","source/class/ville/theme/clean/Appearance.js","source/resource/ville/css/mechanics/dialog.css"],"gates":["audit:risk","audit:budgets"],"docsHref":"./docs/themes.html#live-theme-lab","docsLabel":"Themes & Styling · Live Theme Lab"},{"id":"STRAT-EVENT-02","title":"Native \u003cdialog\u003e Top-Layer Overlays, Spotlight & Invoker Commands","category":"Overlays & A11y","status":"locked","statusLabel":"Locked v1.0","tenets":["T1","T2"],"rationale":"Builds Modal, AlertDialog, LightBox, and Spotlight (Cmd/Ctrl+K command palette) directly on HTML5 \u003cdialog\u003e showModal() in #top-layer with native focus containment, Escape dismissal, overscroll-behavior containment, and W3C Invoker Commands.","files":["source/class/ville/ui/overlay/Modal.js","source/class/ville/ui/overlay/Spotlight.js","source/class/ville/ui/overlay/AlertDialog.js","source/class/ville/ui/overlay/LightBox.js"],"gates":["test:v1","audit:baseline"],"docsHref":"./docs/get-started.html#first-widget","docsLabel":"Get Started · Live Widgets"},{"id":"STRAT-EVENT-03","title":"Accessible Motion (@starting-style & prefers-reduced-motion)","category":"Motion & A11y","status":"locked","statusLabel":"Locked v1.0","tenets":["T1","T2"],"rationale":"Expresses top-layer dialog and popover entry/exit transitions declaratively in Layer 1 CSS with @starting-style and allow-discrete, honoring prefers-reduced-motion: reduce across every overlay.","files":["source/resource/ville/css/mechanics/dialog.css","source/resource/ville/css/mechanics/popover.css"],"gates":["audit:risk","audit:baseline"],"docsHref":"./docs/themes.html#four-tier-states","docsLabel":"Themes & Styling · Motion & States"},{"id":"STRAT-OVERLAY-02","title":"CSS Anchor Positioning with Viewport Coordinate Fallback","category":"Overlays & A11y","status":"exception","statusLabel":"Guarded Exception (Baseline 2026)","tenets":["T1"],"rationale":"Tethers Popups, Menus, and ToolTips declaratively using CSS Anchor Positioning where supported, while MPlacement.updatePlacement() probes CSS.supports('anchor-name', ...) and falls back cleanly to getBoundingClientRect() geometry.","files":["source/class/ville/ui/core/MPlacement.js","source/class/ville/ui/overlay/Popup.js","source/resource/ville/css/mechanics/popover.css"],"gates":["audit:baseline","audit:risk"],"docsHref":"./docs/concepts.html#security-baseline","docsLabel":"Core Concepts · Baseline Ceiling"},{"id":"STRAT-FORM-01","title":"Composable Schema Validator + HTML5 Constraint Validation","category":"Forms & Validation","status":"locked","statusLabel":"Locked v1.0","tenets":["T1","T5"],"rationale":"Pairs a lightweight composable sync/async Validator (including JSON Schema / OpenAPI 3.1 import) and FieldError with native HTML5 setCustomValidity(), aria-invalid, and Form#applyServerErrors().","files":["source/class/ville/ui/form/Validator.js","source/class/ville/ui/form/FieldError.js","source/class/ville/ui/form/Form.js"],"gates":["test:v1","test:backend"],"docsHref":"./docs/ecosystem-guides.html#live-errors","docsLabel":"Ecosystem & Backends · Server Errors"},{"id":"STRAT-FORM-05","title":"Customizable \u003cselect\u003e (appearance: base-select) Progressive Enhancement","category":"Forms & Validation","status":"exception","statusLabel":"Guarded Progressive Exception","tenets":["T1","T2"],"rationale":"Enhances native \u003cselect\u003e option pickers strictly inside @supports (appearance: base-select), falling back cleanly to the native OS select menu on browsers without base-select support while retaining 100% native ARIA semantics.","files":["source/class/ville/ui/form/NativeSelect.js","source/resource/ville/css/mechanics/dialog.css"],"gates":["audit:baseline","audit:risk"],"docsHref":"./docs/concepts.html#security-baseline","docsLabel":"Core Concepts · Baseline Ceiling"},{"id":"STRAT-LAYOUT-01","title":"Standards-Backed Layouts (CSS Flexbox, Grid & ResizeObserver)","category":"Layout Engine","status":"locked","statusLabel":"Locked v1.0","tenets":["T1","T5"],"rationale":"Backs HBox, VBox, Flow, Grid, Dock, Grow, and AppShell directly on browser-native C++ CSS Flexbox and Grid with zero JavaScript layout queues, plus ResizeObserver for custom renderLayout() hooks.","files":["source/class/ville/ui/layout/HBox.js","source/class/ville/ui/layout/VBox.js","source/class/ville/ui/layout/Grid.js","source/class/ville/ui/layout/AppShell.js"],"gates":["test:v1","audit:baseline"],"docsHref":"./docs/concepts.html#five-tenets","docsLabel":"Core Concepts · Five Tenets"},{"id":"STRAT-WIDGET-05","title":"Build vs. Delegate Scope Gate (Tier A / B / B+ / C External)","category":"Widget Architecture","status":"locked","statusLabel":"Locked v1.0","tenets":["T2","T4"],"rationale":"Builds semantic core primitives, lean data views, and high-value semantic utilities (like Spotlight) in @villeui/core while delegating heavy WebGL/charting/SQL engines (Plotly.js partial bundles, DuckDB-WASM) to thin external adapters.","files":["source/class/ville/ui/table/Table.js","source/class/ville/ui/overlay/Spotlight.js","tools/optimize-plotly.js"],"gates":["audit:budgets","test:v1"],"docsHref":"./docs/get-started.html#choose-setup","docsLabel":"Get Started · Choose Your Setup"},{"id":"STRAT-WIDGET-08","title":"Unified Non-Virtual Data Views (MDataView & Two-Tier Scaling)","category":"Data Views","status":"locked","statusLabel":"Locked v1.0","tenets":["T1","T2","T4"],"rationale":"Ends the Widget vs. Virtual* widget split across List, Tree, Table, SelectBox, and ComboBox using cloned \u003ctemplate\u003e rows, Tier 1 CSS content-visibility: auto, Tier 2 windowed row-pool recycling, and CSS.highlights search.","files":["source/class/ville/ui/core/MDataView.js","source/class/ville/ui/table/Table.js","source/class/ville/ui/list/List.js","source/class/ville/ui/tree/Tree.js"],"gates":["test:kernel","test:v1"],"docsHref":"./docs/concepts.html#five-tenets","docsLabel":"Core Concepts · Five Tenets"},{"id":"STRAT-BUILD-06","title":"Zero-Compiler Pure ES2025 Kernel & Tree-Shakeable Delivery","category":"Build & Delivery","status":"locked","statusLabel":"Locked v1.0","tenets":["T4","T5"],"rationale":"Replaces legacy compiler lock-in with a standalone ~15 KB ES2025 kernel, zero-build drop-in ESM (@villeui/core/full), modular tree-shakeable ESM (@villeui/core), and Vite/Turbopack plugins verified under strict gzip budgets.","files":["source/resource/ville/core/ville-kernel.js","tools/build-core-package.js","tools/vite-plugin-villeui.js","tools/turbopack-loader-villeui.js"],"gates":["audit:budgets","test:kernel"],"docsHref":"./docs/get-started.html#choose-setup","docsLabel":"Get Started · Setup Options"},{"id":"STRAT-NATIVE-01","title":"NativeScript 9 + Vite 8 Zero-WebView Native Mobile Bridge","category":"Cross-Platform","status":"locked","statusLabel":"Locked v1.0","tenets":["T3","T5"],"rationale":"Runs the exact same DOM-free @villeui/core/kernel and reactive .bind() models on NativeScript 9.2 + Vite 8, rendering directly to native UIView / Android Views through ville.native.Element with zero bytes leaked into web bundles.","files":["source/class/ville/native/Element.js","tools/test-v1-first-iteration.js"],"gates":["test:v1","audit:budgets"],"docsHref":"./docs/ecosystem-guides.html#ecosystem-recipes","docsLabel":"Ecosystem · NativeScript 9"},{"id":"STRAT-QX7-02","title":"Zero-Skip Legacy Migration CLI & 198-Symbol Class Map","category":"Migration Tooling","status":"locked","statusLabel":"Locked v1.0","tenets":["T4","T5"],"rationale":"Provides deterministic offline static analysis (ville-migrate.js) and the 198-symbol QX7_TO_VILLEUI_CLASS_MAP.json queryable over npx villeui-mcp so legacy OOP teams can modernize incrementally view-by-view.","files":["tools/ville-migrate.js","llms/migration/QX7_TO_VILLEUI_CLASS_MAP.json"],"gates":["test:kernel","audit:risk"],"docsHref":"./docs/migration.html#class-map","docsLabel":"Migration · 198-Symbol Class Map"}]}</script>
+  <script>
+    (() => {
+      const dataNode = document.getElementById("ville-traceability-data");
+      if (!dataNode) return;
+      const manifest = JSON.parse(dataNode.textContent);
+      const { tenets, gates, decisions, repoBlobBase } = manifest;
+
+      const tenetById = new Map(tenets.map((t) => [t.id, t]));
+      const gateById = new Map(gates.map((g) => [g.id, g]));
+      const decisionById = new Map(decisions.map((d) => [d.id, d]));
+
+      // Light / Dark scheme toggle
+      const root = document.documentElement;
+      const metaScheme = document.querySelector('meta[name="color-scheme"]');
+      const schemeBtn = document.getElementById("schemeToggle");
+      const mql = window.matchMedia("(prefers-color-scheme: dark)");
+
+      function readScheme() {
+        try {
+          const v = localStorage.getItem("color-scheme");
+          return v === "light" || v === "dark" ? v : null;
+        } catch (_) { return null; }
+      }
+      function applyScheme(stored) {
+        const eff = stored || (mql.matches ? "dark" : "light");
+        if (metaScheme) metaScheme.content = stored || "light dark";
+        root.setAttribute("data-theme", eff);
+        root.setAttribute("data-mantine-color-scheme", eff);
+        root.classList.toggle("dark", eff === "dark");
+      }
+      applyScheme(readScheme());
+      if (schemeBtn) {
+        schemeBtn.addEventListener("click", () => {
+          const sys = mql.matches ? "dark" : "light";
+          const cur = readScheme() || sys;
+          const next = cur === "dark" ? "light" : "dark";
+          try {
+            if (next === sys) localStorage.removeItem("color-scheme");
+            else localStorage.setItem("color-scheme", next);
+          } catch (_) {}
+          applyScheme(next === sys ? null : next);
+        });
+      }
+
+      // DOM helper (zero .innerHTML)
+      function el(tag, attrs, children) {
+        const node = document.createElement(tag);
+        if (attrs) {
+          for (const [k, v] of Object.entries(attrs)) {
+            if (v === null || v === undefined || v === false) continue;
+            if (k === "textContent") node.textContent = String(v);
+            else node.setAttribute(k, String(v));
+          }
+        }
+        if (children !== undefined) {
+          const list = Array.isArray(children) ? children : [children];
+          for (const ch of list) {
+            if (ch == null || ch === false) continue;
+            node.appendChild(typeof ch === "string" ? document.createTextNode(ch) : ch);
+          }
+        }
+        return node;
+      }
+
+      // State
+      const state = {
+        view: "matrix",
+        tenet: "all",
+        status: "all",
+        gate: null,
+        query: "",
+        focusedId: null,
+        graphSelected: null // { type: "tenet"|"decision"|"gate", id: string }
+      };
+
+      const viewMatrixBtn = document.getElementById("viewMatrixBtn");
+      const viewGraphBtn = document.getElementById("viewGraphBtn");
+      const matrixSection = document.getElementById("matrixSection");
+      const graphSection = document.getElementById("graphSection");
+      const filterRow = document.getElementById("filterRow");
+      const matrixGrid = document.getElementById("matrixGrid");
+      const searchInput = document.getElementById("traceSearch");
+      const arrivalBanner = document.getElementById("arrivalBanner");
+      const arrivalId = document.getElementById("arrivalId");
+      const arrivalText = document.getElementById("arrivalText");
+      const arrivalGraphBtn = document.getElementById("arrivalGraphBtn");
+      const arrivalClearBtn = document.getElementById("arrivalClearBtn");
+      const graphResetBtn = document.getElementById("graphResetBtn");
+      const graphCanvas = document.getElementById("graphCanvas");
+      const graphSvg = document.getElementById("graphSvg");
+      const colTenets = document.getElementById("colTenets");
+      const colDecisions = document.getElementById("colDecisions");
+      const colGates = document.getElementById("colGates");
+      const inspectorPanel = document.getElementById("inspectorPanel");
+
+      function setView(nextView) {
+        state.view = nextView;
+        viewMatrixBtn.setAttribute("aria-pressed", String(nextView === "matrix"));
+        viewGraphBtn.setAttribute("aria-pressed", String(nextView === "graph"));
+        matrixSection.classList.toggle("is-hidden", nextView !== "matrix");
+        graphSection.classList.toggle("is-visible", nextView === "graph");
+        filterRow.hidden = nextView !== "matrix";
+        if (nextView === "graph") {
+          requestAnimationFrame(() => {
+            drawGraphEdges();
+            applyGraphHighlight();
+          });
+        }
+      }
+
+      viewMatrixBtn.addEventListener("click", () => setView("matrix"));
+      viewGraphBtn.addEventListener("click", () => setView("graph"));
+
+      function getFilteredDecisions() {
+        const q = state.query.trim().toLowerCase();
+        return decisions.filter((d) => {
+          if (state.tenet !== "all" && !d.tenets.includes(state.tenet)) return false;
+          if (state.status !== "all" && d.status !== state.status) return false;
+          if (state.gate && !d.gates.includes(state.gate)) return false;
+          if (q) {
+            const hay = [
+              d.id, d.title, d.category, d.rationale,
+              d.tenets.join(" "), d.files.join(" "), d.gates.join(" ")
+            ].join(" ").toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+      }
+
+      function renderFilters() {
+        filterRow.replaceChildren();
+        const addTenetBtn = (val, label) => {
+          const btn = el("button", {
+            type: "button",
+            class: "filter-pill",
+            "aria-pressed": String(state.tenet === val)
+          }, label);
+          btn.addEventListener("click", () => {
+            state.tenet = val;
+            renderFilters();
+            renderMatrix();
+          });
+          filterRow.appendChild(btn);
+        };
+
+        addTenetBtn("all", "All Tenets");
+        for (const t of tenets) {
+          addTenetBtn(t.id, t.id + " · " + t.name);
+        }
+
+        filterRow.appendChild(el("span", { class: "filter-sep", "aria-hidden": "true" }));
+
+        for (const [val, label] of [
+          ["all", "All Status"],
+          ["locked", "Locked v1.0"],
+          ["exception", "Guarded Exception"]
+        ]) {
+          const btn = el("button", {
+            type: "button",
+            class: "filter-pill",
+            "aria-pressed": String(state.status === val)
+          }, label);
+          btn.addEventListener("click", () => {
+            state.status = val;
+            renderFilters();
+            renderMatrix();
+          });
+          filterRow.appendChild(btn);
+        }
+
+        const gateChip = el("button", {
+          type: "button",
+          class: "active-gate-pill" + (state.gate ? " is-visible" : "")
+        }, state.gate ? ("Gate: " + state.gate + " ×") : "");
+        gateChip.addEventListener("click", () => {
+          state.gate = null;
+          renderFilters();
+          renderMatrix();
+        });
+        filterRow.appendChild(gateChip);
+
+        const filtered = getFilteredDecisions();
+        filterRow.appendChild(el("span", { class: "result-meta" },
+          filtered.length + " of " + decisions.length + " decisions"
+        ));
+      }
+
+      function renderMatrix() {
+        matrixGrid.replaceChildren();
+        const filtered = getFilteredDecisions();
+        if (filtered.length === 0) {
+          matrixGrid.appendChild(el("div", { class: "empty-state" },
+            "No STRAT-* decisions match your current filter. Clear the search or reset the Tenet/Gate filter."
+          ));
+          return;
+        }
+
+        for (const d of filtered) {
+          const card = el("article", {
+            id: d.id,
+            class: "strat-card" + (state.focusedId === d.id ? " is-focused" : "")
+          });
+
+          const copyBtn = el("button", { type: "button", class: "mini-btn" }, "Link");
+          copyBtn.addEventListener("click", () => {
+            const url = window.location.origin && window.location.origin !== "null"
+              ? window.location.origin + window.location.pathname + "#" + d.id
+              : "#" + d.id;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(url).then(() => {
+                copyBtn.textContent = "Copied";
+                setTimeout(() => { copyBtn.textContent = "Link"; }, 1400);
+              }).catch(() => {});
+            }
+            window.location.hash = d.id;
+          });
+
+          const traceBtn = el("button", { type: "button", class: "mini-btn" }, "Graph →");
+          traceBtn.addEventListener("click", () => {
+            state.graphSelected = { type: "decision", id: d.id };
+            setView("graph");
+          });
+
+          card.appendChild(el("div", { class: "strat-card-head" }, [
+            el("div", { class: "strat-id-group" }, [
+              el("a", { class: "strat-id", href: "#" + d.id }, d.id),
+              el("span", { class: "status-chip", "data-status": d.status }, d.statusLabel)
+            ]),
+            el("div", { class: "card-actions" }, [copyBtn, traceBtn])
+          ]));
+
+          card.appendChild(el("h2", { class: "strat-title" }, d.title));
+          card.appendChild(el("p", { class: "strat-rationale" }, d.rationale));
+
+          // Tenets row
+          const tRow = el("div", { class: "chain-row" }, [el("span", { class: "chain-label" }, "Tenets")]);
+          for (const tid of d.tenets) {
+            const tObj = tenetById.get(tid);
+            const tBtn = el("button", {
+              type: "button",
+              class: "tenet-chip",
+              title: tObj ? (tObj.id + ": " + tObj.name) : tid
+            }, tid);
+            tBtn.addEventListener("click", () => {
+              state.tenet = state.tenet === tid ? "all" : tid;
+              renderFilters();
+              renderMatrix();
+            });
+            tRow.appendChild(tBtn);
+          }
+          card.appendChild(tRow);
+
+          // Verified Source Files row
+          const fRow = el("div", { class: "chain-row" }, [el("span", { class: "chain-label" }, "Source")]);
+          for (const file of d.files) {
+            const shortName = file.split("/").slice(-2).join("/");
+            fRow.appendChild(el("a", {
+              class: "file-link",
+              href: repoBlobBase + file,
+              target: "_blank",
+              rel: "noopener",
+              title: file
+            }, shortName));
+          }
+          card.appendChild(fRow);
+
+          // Automated CI Gates row
+          const gRow = el("div", { class: "chain-row" }, [el("span", { class: "chain-label" }, "CI Gates")]);
+          for (const gid of d.gates) {
+            const gObj = gateById.get(gid);
+            const gBtn = el("button", {
+              type: "button",
+              class: "gate-chip",
+              title: gObj ? (gObj.command + " — " + gObj.proof) : gid
+            }, gid);
+            gBtn.addEventListener("click", () => {
+              state.gate = state.gate === gid ? null : gid;
+              renderFilters();
+              renderMatrix();
+            });
+            gRow.appendChild(gBtn);
+          }
+          card.appendChild(gRow);
+
+          card.appendChild(el("div", { class: "card-foot" }, [
+            el("span", null, d.category),
+            el("a", { class: "docs-backlink", href: d.docsHref }, d.docsLabel + " →")
+          ]));
+
+          matrixGrid.appendChild(card);
+        }
+      }
+
+      // Build Visual Dependency Graph DOM
+      const nodeEls = { tenet: new Map(), decision: new Map(), gate: new Map() };
+      const edgeRecords = [];
+
+      function buildGraphDom() {
+        colTenets.replaceChildren(el("div", { class: "graph-col-title" }, "1. Founding Tenets (5)"));
+        for (const t of tenets) {
+          const btn = el("button", { type: "button", class: "graph-node" }, [
+            el("span", { class: "graph-node-id" }, t.id),
+            el("span", { class: "graph-node-title" }, t.name),
+            el("span", { class: "graph-node-sub" }, decisions.filter((d) => d.tenets.includes(t.id)).length + " linked decisions")
+          ]);
+          btn.addEventListener("click", () => selectGraphNode("tenet", t.id));
+          btn.addEventListener("mouseenter", () => previewGraphNode("tenet", t.id));
+          btn.addEventListener("mouseleave", () => applyGraphHighlight());
+          nodeEls.tenet.set(t.id, btn);
+          colTenets.appendChild(btn);
+        }
+
+        colDecisions.replaceChildren(el("div", { class: "graph-col-title" }, "2. STRAT-* Decisions (" + decisions.length + ")"));
+        const decGrid = el("div", { class: "graph-decisions-grid" });
+        for (const d of decisions) {
+          const btn = el("button", { type: "button", class: "graph-node" }, [
+            el("span", { class: "graph-node-id" }, d.id),
+            el("span", { class: "graph-node-title" }, d.title)
+          ]);
+          btn.addEventListener("click", () => selectGraphNode("decision", d.id));
+          btn.addEventListener("mouseenter", () => previewGraphNode("decision", d.id));
+          btn.addEventListener("mouseleave", () => applyGraphHighlight());
+          nodeEls.decision.set(d.id, btn);
+          decGrid.appendChild(btn);
+        }
+        colDecisions.appendChild(decGrid);
+
+        colGates.replaceChildren(el("div", { class: "graph-col-title" }, "3. Automated CI Gates (" + gates.length + ")"));
+        for (const g of gates) {
+          const btn = el("button", { type: "button", class: "graph-node" }, [
+            el("span", { class: "graph-node-id" }, g.id),
+            el("span", { class: "graph-node-title" }, g.label),
+            el("span", { class: "graph-node-sub" }, g.proof)
+          ]);
+          btn.addEventListener("click", () => selectGraphNode("gate", g.id));
+          btn.addEventListener("mouseenter", () => previewGraphNode("gate", g.id));
+          btn.addEventListener("mouseleave", () => applyGraphHighlight());
+          nodeEls.gate.set(g.id, btn);
+          colGates.appendChild(btn);
+        }
+      }
+
+      function drawGraphEdges() {
+        const NS = "http://www.w3.org/2000/svg";
+        graphSvg.replaceChildren();
+        edgeRecords.length = 0;
+
+        const baseRect = graphCanvas.getBoundingClientRect();
+        if (baseRect.width === 0) return;
+        graphSvg.setAttribute("viewBox", "0 0 " + baseRect.width + " " + baseRect.height);
+
+        function addCurve(fromEl, toEl, meta) {
+          const r1 = fromEl.getBoundingClientRect();
+          const r2 = toEl.getBoundingClientRect();
+          const x1 = r1.right - baseRect.left;
+          const y1 = r1.top + r1.height / 2 - baseRect.top;
+          const x2 = r2.left - baseRect.left;
+          const y2 = r2.top + r2.height / 2 - baseRect.top;
+          const dx = Math.max(24, (x2 - x1) * 0.45);
+          const dStr = "M " + x1.toFixed(1) + " " + y1.toFixed(1) +
+            " C " + (x1 + dx).toFixed(1) + " " + y1.toFixed(1) + ", " +
+            (x2 - dx).toFixed(1) + " " + y2.toFixed(1) + ", " +
+            x2.toFixed(1) + " " + y2.toFixed(1);
+          const p = document.createElementNS(NS, "path");
+          p.setAttribute("d", dStr);
+          p.setAttribute("class", "graph-edge");
+          graphSvg.appendChild(p);
+          edgeRecords.push(Object.assign({ el: p }, meta));
+        }
+
+        for (const d of decisions) {
+          const dEl = nodeEls.decision.get(d.id);
+          if (!dEl) continue;
+          for (const tid of d.tenets) {
+            const tEl = nodeEls.tenet.get(tid);
+            if (tEl) addCurve(tEl, dEl, { kind: "td", tenet: tid, decision: d.id });
+          }
+          for (const gid of d.gates) {
+            const gEl = nodeEls.gate.get(gid);
+            if (gEl) addCurve(dEl, gEl, { kind: "dg", decision: d.id, gate: gid });
+          }
+        }
+      }
+
+      function computeChain(target) {
+        const activeTenets = new Set();
+        const activeDecisions = new Set();
+        const activeGates = new Set();
+
+        if (!target) return null;
+        if (target.type === "tenet") {
+          activeTenets.add(target.id);
+          for (const d of decisions) {
+            if (d.tenets.includes(target.id)) {
+              activeDecisions.add(d.id);
+              for (const gid of d.gates) activeGates.add(gid);
+            }
+          }
+        } else if (target.type === "decision") {
+          const d = decisionById.get(target.id);
+          if (d) {
+            activeDecisions.add(d.id);
+            for (const tid of d.tenets) activeTenets.add(tid);
+            for (const gid of d.gates) activeGates.add(gid);
+          }
+        } else if (target.type === "gate") {
+          activeGates.add(target.id);
+          for (const d of decisions) {
+            if (d.gates.includes(target.id)) {
+              activeDecisions.add(d.id);
+              for (const tid of d.tenets) activeTenets.add(tid);
+            }
+          }
+        }
+        return { activeTenets, activeDecisions, activeGates };
+      }
+
+      function paintHighlight(target) {
+        const chain = computeChain(target);
+        for (const [id, btn] of nodeEls.tenet) {
+          const sel = target && target.type === "tenet" && target.id === id;
+          const conn = chain ? chain.activeTenets.has(id) : false;
+          btn.classList.toggle("is-selected", Boolean(sel));
+          btn.classList.toggle("is-connected", Boolean(chain && conn && !sel));
+          btn.classList.toggle("is-dimmed", Boolean(chain && !conn));
+        }
+        for (const [id, btn] of nodeEls.decision) {
+          const sel = target && target.type === "decision" && target.id === id;
+          const conn = chain ? chain.activeDecisions.has(id) : false;
+          btn.classList.toggle("is-selected", Boolean(sel));
+          btn.classList.toggle("is-connected", Boolean(chain && conn && !sel));
+          btn.classList.toggle("is-dimmed", Boolean(chain && !conn));
+        }
+        for (const [id, btn] of nodeEls.gate) {
+          const sel = target && target.type === "gate" && target.id === id;
+          const conn = chain ? chain.activeGates.has(id) : false;
+          btn.classList.toggle("is-selected", Boolean(sel));
+          btn.classList.toggle("is-connected", Boolean(chain && conn && !sel));
+          btn.classList.toggle("is-dimmed", Boolean(chain && !conn));
+        }
+        for (const edge of edgeRecords) {
+          let active = false;
+          if (chain) {
+            if (edge.kind === "td") {
+              active = chain.activeTenets.has(edge.tenet) && chain.activeDecisions.has(edge.decision);
+            } else {
+              active = chain.activeDecisions.has(edge.decision) && chain.activeGates.has(edge.gate);
+            }
+          }
+          edge.el.classList.toggle("is-active", active);
+          edge.el.classList.toggle("is-dimmed", Boolean(chain && !active));
+        }
+      }
+
+      function renderInspector(target) {
+        inspectorPanel.replaceChildren();
+        if (!target) {
+          inspectorPanel.appendChild(el("p", { class: "strat-rationale" },
+            "Select any Founding Tenet, STRAT-* Decision, or CI Verification Gate above to inspect its full provenance, verified GitHub source files, and verification command."
+          ));
+          return;
+        }
+
+        if (target.type === "decision") {
+          const d = decisionById.get(target.id);
+          if (!d) return;
+          const openCardBtn = el("button", { type: "button", class: "mini-btn" }, "Open in Matrix");
+          openCardBtn.addEventListener("click", () => {
+            focusDecision(d.id, true);
+            setView("matrix");
+          });
+          inspectorPanel.appendChild(el("div", { class: "inspector-head" }, [
+            el("div", { class: "strat-id-group" }, [
+              el("span", { class: "strat-id" }, d.id),
+              el("span", { class: "status-chip", "data-status": d.status }, d.statusLabel)
+            ]),
+            openCardBtn
+          ]));
+          inspectorPanel.appendChild(el("h3", { class: "inspector-title" }, d.title));
+          inspectorPanel.appendChild(el("p", { class: "strat-rationale" }, d.rationale));
+          const filesRow = el("div", { class: "chain-row" }, [el("span", { class: "chain-label" }, "Source")]);
+          for (const f of d.files) {
+            filesRow.appendChild(el("a", { class: "file-link", href: repoBlobBase + f, target: "_blank", rel: "noopener" }, f));
+          }
+          inspectorPanel.appendChild(filesRow);
+          const gatesRow = el("div", { class: "chain-row" }, [el("span", { class: "chain-label" }, "Verify")]);
+          for (const gid of d.gates) {
+            const gObj = gateById.get(gid);
+            gatesRow.appendChild(el("span", { class: "gate-chip" }, gObj ? gObj.command : gid));
+          }
+          inspectorPanel.appendChild(gatesRow);
+          return;
+        }
+
+        if (target.type === "tenet") {
+          const t = tenetById.get(target.id);
+          const linked = decisions.filter((d) => d.tenets.includes(t.id));
+          inspectorPanel.appendChild(el("div", { class: "inspector-head" }, [
+            el("span", { class: "strat-id" }, t.id + " · Founding Tenet"),
+            el("span", { class: "status-chip" }, linked.length + " linked decisions")
+          ]));
+          inspectorPanel.appendChild(el("h3", { class: "inspector-title" }, t.name));
+          inspectorPanel.appendChild(el("p", { class: "strat-rationale" }, t.summary));
+          const row = el("div", { class: "chain-row" }, [el("span", { class: "chain-label" }, "Decisions")]);
+          for (const d of linked) {
+            const b = el("button", { type: "button", class: "tenet-chip" }, d.id);
+            b.addEventListener("click", () => selectGraphNode("decision", d.id));
+            row.appendChild(b);
+          }
+          inspectorPanel.appendChild(row);
+          return;
+        }
+
+        if (target.type === "gate") {
+          const g = gateById.get(target.id);
+          const linked = decisions.filter((d) => d.gates.includes(g.id));
+          inspectorPanel.appendChild(el("div", { class: "inspector-head" }, [
+            el("span", { class: "strat-id" }, g.command),
+            el("a", { class: "file-link", href: repoBlobBase + g.toolFile, target: "_blank", rel: "noopener" }, g.toolFile)
+          ]));
+          inspectorPanel.appendChild(el("h3", { class: "inspector-title" }, g.label));
+          inspectorPanel.appendChild(el("p", { class: "strat-rationale" }, g.proof));
+          const row = el("div", { class: "chain-row" }, [el("span", { class: "chain-label" }, "Enforces")]);
+          for (const d of linked) {
+            const b = el("button", { type: "button", class: "tenet-chip" }, d.id);
+            b.addEventListener("click", () => selectGraphNode("decision", d.id));
+            row.appendChild(b);
+          }
+          inspectorPanel.appendChild(row);
+        }
+      }
+
+      function selectGraphNode(type, id) {
+        if (state.graphSelected && state.graphSelected.type === type && state.graphSelected.id === id) {
+          state.graphSelected = null;
+        } else {
+          state.graphSelected = { type, id };
+        }
+        applyGraphHighlight();
+      }
+
+      function previewGraphNode(type, id) {
+        paintHighlight({ type, id });
+      }
+
+      function applyGraphHighlight() {
+        paintHighlight(state.graphSelected);
+        renderInspector(state.graphSelected);
+      }
+
+      graphResetBtn.addEventListener("click", () => {
+        state.graphSelected = null;
+        applyGraphHighlight();
+      });
+
+      function focusDecision(id, shouldScroll) {
+        const d = decisionById.get(id);
+        if (!d) {
+          state.focusedId = null;
+          arrivalBanner.classList.remove("is-visible");
+          renderMatrix();
+          return;
+        }
+        state.focusedId = d.id;
+        state.tenet = "all";
+        state.status = "all";
+        state.gate = null;
+        state.query = "";
+        searchInput.value = "";
+        arrivalId.textContent = d.id;
+        arrivalText.textContent = d.title + " — " + d.tenets.join(", ") + " → " + d.gates.join(", ");
+        arrivalBanner.classList.add("is-visible");
+        renderFilters();
+        renderMatrix();
+        if (shouldScroll) {
+          requestAnimationFrame(() => {
+            const targetCard = document.getElementById(d.id);
+            if (targetCard) targetCard.scrollIntoView({ behavior: "smooth", block: "center" });
+          });
+        }
+      }
+
+      arrivalGraphBtn.addEventListener("click", () => {
+        if (state.focusedId) {
+          state.graphSelected = { type: "decision", id: state.focusedId };
+          setView("graph");
+        }
+      });
+
+      arrivalClearBtn.addEventListener("click", () => {
+        state.focusedId = null;
+        arrivalBanner.classList.remove("is-visible");
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState(null, "", window.location.pathname);
+        }
+        renderMatrix();
+      });
+
+      searchInput.addEventListener("input", () => {
+        state.query = searchInput.value;
+        renderFilters();
+        renderMatrix();
+      });
+
+      window.addEventListener("keydown", (e) => {
+        if ((e.key === "/" || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k")) &&
+            document.activeElement !== searchInput) {
+          const tag = document.activeElement && document.activeElement.tagName;
+          if (e.key === "/" && (tag === "INPUT" || tag === "TEXTAREA")) return;
+          e.preventDefault();
+          if (state.view !== "matrix") setView("matrix");
+          searchInput.focus();
+          searchInput.select();
+        }
+      });
+
+      function handleHash() {
+        const raw = (window.location.hash || "").replace(/^#/, "").trim();
+        if (raw && decisionById.has(raw)) {
+          focusDecision(raw, true);
+        }
+      }
+      window.addEventListener("hashchange", handleHash);
+
+      // Initial render
+      renderFilters();
+      renderMatrix();
+      buildGraphDom();
+      renderInspector(null);
+      handleHash();
+
+      if ("ResizeObserver" in window) {
+        const ro = new ResizeObserver(() => {
+          if (state.view === "graph") {
+            drawGraphEdges();
+            applyGraphHighlight();
+          }
+        });
+        ro.observe(graphCanvas);
+      }
+    })();
+  </script>
+</body>
+</html>

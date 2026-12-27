@@ -113,6 +113,7 @@
       localStorage.setItem("ville-docs-theme", key);
     } catch (_) {}
   }
+  window.__villeDocsApplyTheme = applyTheme;
 
   try {
     const savedTheme = localStorage.getItem("ville-docs-theme");
@@ -321,6 +322,211 @@
         };
         if (nextBtn) nextBtn.addEventListener("click", () => { idx = (idx + 1) % stages.length; paint(); });
         if (resetBtn) resetBtn.addEventListener("click", () => { idx = 0; paint(); });
+      }
+
+      // 7. file:// Progressive Spotlight Cmd/Ctrl+K Fallback (when ES module Hydrator cannot run over file://)
+      if (!window.__villeDocsSpotlightReady) {
+        let items = [];
+        try {
+          const idxNode = document.getElementById("ville-docs-search-index");
+          if (idxNode && idxNode.textContent) items = JSON.parse(idxNode.textContent);
+        } catch (_) {}
+
+        if (Array.isArray(items) && items.length > 0) {
+          const dlg = document.createElement("dialog");
+          dlg.className = "ville-modal ville-spotlight";
+          dlg.setAttribute("aria-label", "Ville UI documentation command palette");
+          dlg.setAttribute("closedby", "any");
+
+          const shell = document.createElement("div");
+          shell.className = "ville-spotlight-shell";
+
+          const header = document.createElement("div");
+          header.className = "ville-spotlight-header";
+          const icon = document.createElement("span");
+          icon.className = "ville-spotlight-icon";
+          icon.setAttribute("aria-hidden", "true");
+          icon.textContent = "⌕";
+          const input = document.createElement("input");
+          input.type = "search";
+          input.className = "ville-spotlight-input";
+          input.setAttribute("role", "combobox");
+          input.setAttribute("aria-label", "Ville UI documentation command palette");
+          input.setAttribute("aria-expanded", "true");
+          input.setAttribute("autocomplete", "off");
+          input.placeholder = "Search docs, STRAT-* decisions, themes, or commands...";
+          const closeBtn = document.createElement("button");
+          closeBtn.type = "button";
+          closeBtn.className = "ville-spotlight-close";
+          closeBtn.setAttribute("aria-label", "Close command palette");
+          closeBtn.textContent = "ESC";
+          header.append(icon, input, closeBtn);
+
+          const list = document.createElement("div");
+          list.className = "ville-spotlight-list";
+          list.setAttribute("role", "listbox");
+
+          const footer = document.createElement("div");
+          footer.className = "ville-spotlight-footer";
+          const hints = document.createElement("div");
+          hints.textContent = "↑↓ Navigate  ·  ↵ Select  ·  ESC Close";
+          const countEl = document.createElement("span");
+          footer.append(hints, countEl);
+
+          shell.append(header, list, footer);
+          dlg.appendChild(shell);
+          document.body.appendChild(dlg);
+
+          let filtered = [];
+          let activeIdx = 0;
+          let optionButtons = [];
+
+          function runItem(item) {
+            if (!item) return;
+            dlg.close();
+            if (item.actionType === "toggle-scheme") {
+              if (schemeBtn) schemeBtn.click();
+            } else if (item.actionType === "theme" && item.themeKey) {
+              applyTheme(item.themeKey);
+            } else if (item.href) {
+              if (item.external) window.open(item.href, "_blank", "noopener");
+              else window.location.href = item.href;
+            }
+          }
+
+          function syncActive() {
+            optionButtons.forEach((b, i) => {
+              const on = i === activeIdx;
+              b.setAttribute("aria-selected", String(on));
+              b.setAttribute("data-active", on ? "true" : "false");
+            });
+            if (optionButtons[activeIdx]) {
+              optionButtons[activeIdx].scrollIntoView({ block: "nearest" });
+            }
+          }
+
+          function paintList() {
+            const q = input.value.trim().toLowerCase();
+            const tokens = q ? q.split(/\s+/).filter(Boolean) : [];
+            const matched = tokens.length === 0
+              ? items.slice()
+              : items.filter((it) => {
+                  const hay = [
+                    it.label, it.description, it.group,
+                    Array.isArray(it.keywords) ? it.keywords.join(" ") : ""
+                  ].join(" ").toLowerCase();
+                  return tokens.every((t) => hay.includes(t));
+                });
+
+            const grouped = new Map();
+            matched.forEach((it) => {
+              const g = it.group || "Docs";
+              if (!grouped.has(g)) grouped.set(g, []);
+              grouped.get(g).push(it);
+            });
+
+            filtered = [];
+            optionButtons = [];
+            list.replaceChildren();
+            countEl.textContent = matched.length === 1 ? "1 result" : matched.length + " results";
+
+            if (matched.length === 0) {
+              const empty = document.createElement("div");
+              empty.className = "ville-spotlight-empty";
+              empty.textContent = "No matching docs, STRAT-* decisions, or commands.";
+              list.appendChild(empty);
+              return;
+            }
+
+            grouped.forEach((bucket, gName) => {
+              const gh = document.createElement("div");
+              gh.className = "ville-spotlight-group";
+              gh.textContent = gName;
+              list.appendChild(gh);
+              bucket.forEach((item) => {
+                const idx = filtered.length;
+                filtered.push(item);
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "ville-spotlight-action";
+                btn.setAttribute("role", "option");
+                const body = document.createElement("span");
+                body.className = "ville-spotlight-action-body";
+                const lbl = document.createElement("span");
+                lbl.className = "ville-spotlight-action-label";
+                lbl.textContent = item.label;
+                body.appendChild(lbl);
+                if (item.description) {
+                  const desc = document.createElement("span");
+                  desc.className = "ville-spotlight-action-desc";
+                  desc.textContent = item.description;
+                  body.appendChild(desc);
+                }
+                btn.appendChild(body);
+                if (item.badge) {
+                  const bd = document.createElement("span");
+                  bd.className = "ville-spotlight-action-badge";
+                  bd.textContent = item.badge;
+                  btn.appendChild(bd);
+                }
+                btn.addEventListener("mouseenter", () => { activeIdx = idx; syncActive(); });
+                btn.addEventListener("click", () => runItem(item));
+                optionButtons.push(btn);
+                list.appendChild(btn);
+              });
+            });
+            activeIdx = 0;
+            syncActive();
+          }
+
+          function openPalette() {
+            input.value = "";
+            paintList();
+            if (!dlg.open) dlg.showModal();
+            input.focus();
+          }
+
+          input.addEventListener("input", paintList);
+          input.addEventListener("keydown", (e) => {
+            if (e.key === "ArrowDown" && filtered.length) {
+              e.preventDefault();
+              activeIdx = (activeIdx + 1) % filtered.length;
+              syncActive();
+            } else if (e.key === "ArrowUp" && filtered.length) {
+              e.preventDefault();
+              activeIdx = (activeIdx - 1 + filtered.length) % filtered.length;
+              syncActive();
+            } else if (e.key === "Enter" && filtered.length) {
+              e.preventDefault();
+              if (e.isComposing || e.keyCode === 229) return;
+              runItem(filtered[activeIdx]);
+            } else if (e.key === "Escape" && input.value) {
+              e.preventDefault();
+              e.stopPropagation();
+              input.value = "";
+              paintList();
+            }
+          });
+          closeBtn.addEventListener("click", () => dlg.close());
+          dlg.addEventListener("click", (e) => {
+            if (e.target === dlg) {
+              const r = dlg.getBoundingClientRect();
+              if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) {
+                dlg.close();
+              }
+            }
+          });
+
+          const triggerBtn = document.getElementById("docsSpotlightTrigger");
+          if (triggerBtn) triggerBtn.addEventListener("click", openPalette);
+          window.addEventListener("keydown", (e) => {
+            if ((e.metaKey || e.ctrlKey) && !e.altKey && e.key.toLowerCase() === "k") {
+              e.preventDefault();
+              if (dlg.open) dlg.close();
+              else openPalette();
+            }
+          });
+        }
       }
     }, 250);
   });

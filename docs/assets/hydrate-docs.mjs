@@ -18,7 +18,8 @@ const {
   ProgressBar,
   Button,
   Badge,
-  Alert
+  Alert,
+  Spotlight
 } = Core;
 
 const THEME_KEY_MAP = {
@@ -390,6 +391,63 @@ function hydrateMigrationInlineIsland(existingDomId, staticNode) {
   return rootEl;
 }
 
+/* --------------------------------------------------------------------------
+   Global Docs Command Palette (`ville.ui.overlay.Spotlight` — Cmd/Ctrl+K)
+   -------------------------------------------------------------------------- */
+function mountDocsSpotlight() {
+  if (typeof Spotlight !== "function") return null;
+  let rawItems = [];
+  try {
+    const idxNode = document.getElementById("ville-docs-search-index");
+    if (idxNode && idxNode.textContent) {
+      rawItems = JSON.parse(idxNode.textContent);
+    }
+  } catch (_) {}
+  if (!Array.isArray(rawItems) || rawItems.length === 0) return null;
+
+  const actions = rawItems.map((item) => ({
+    id: item.id,
+    label: item.label,
+    description: item.description || "",
+    group: item.group || "Docs",
+    keywords: item.keywords || [],
+    badge: item.badge || null,
+    shortcut: item.shortcut || null,
+    onClick() {
+      if (item.actionType === "toggle-scheme") {
+        const schemeBtn = document.getElementById("docsSchemeToggle");
+        if (schemeBtn) schemeBtn.click();
+      } else if (item.actionType === "theme" && item.themeKey) {
+        if (typeof window.__villeDocsApplyTheme === "function") {
+          window.__villeDocsApplyTheme(item.themeKey);
+        }
+      } else if (item.href) {
+        if (item.external) {
+          window.open(item.href, "_blank", "noopener");
+        } else {
+          window.location.href = item.href;
+        }
+      }
+    }
+  }));
+
+  const spotlight = new Spotlight(actions, {
+    placeholder: "Search docs, STRAT-* decisions, themes, or commands...",
+    nothingFound: "No matching docs, STRAT-* decisions, or commands.",
+    shortcut: "mod+k",
+    searchLabel: "Ville UI documentation command palette"
+  });
+  registerWidgets(spotlight);
+
+  const triggerBtn = document.getElementById("docsSpotlightTrigger");
+  if (triggerBtn) {
+    triggerBtn.addEventListener("click", () => spotlight.open());
+  }
+
+  window.__villeDocsSpotlightReady = true;
+  return spotlight;
+}
+
 if (typeof document !== "undefined") {
   const boot = () => {
     const result = Hydrator.hydrateAll({
@@ -400,9 +458,11 @@ if (typeof document !== "undefined") {
       "migration-inline-playground": hydrateMigrationInlineIsland
     });
 
+    mountDocsSpotlight();
+
     window.__villeDocsSyncAppearance = (themeName) => {
       const key = THEME_KEY_MAP[themeName] || "ville";
-      const appMgr = qx?.theme?.manager?.Appearance?.getInstance?.();
+      const appMgr = ville?.theme?.manager?.Appearance?.getInstance?.();
       if (appMgr && ville?.theme?.[key]?.Appearance) {
         appMgr.setTheme(ville.theme[key].Appearance);
         hydratedWidgets.forEach((w) => {

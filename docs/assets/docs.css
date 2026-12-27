@@ -208,6 +208,74 @@ body {
   gap: 0.55rem;
 }
 
+.docs-spotlight-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.55rem;
+  min-inline-size: 9.75rem;
+  block-size: 2.05rem;
+  padding-inline: 0.7rem 0.45rem;
+  border-radius: 8px;
+  border: 1px solid var(--doc-border);
+  background: var(--doc-surface);
+  color: var(--doc-muted);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 540;
+  cursor: pointer;
+  transition: color 140ms ease, border-color 140ms ease, background-color 140ms ease;
+}
+
+.docs-spotlight-trigger-text {
+  margin-inline-end: auto;
+}
+
+.docs-spotlight-trigger:hover {
+  color: var(--doc-text);
+  border-color: var(--doc-accent-border);
+  background: var(--doc-surface-hover);
+}
+
+.docs-spotlight-trigger-icon {
+  font-size: 0.9rem;
+  opacity: 0.78;
+}
+
+.docs-spotlight-trigger-kbd {
+  font-family: var(--doc-font-mono);
+  font-size: 0.67rem;
+  font-weight: 620;
+  padding: 0.08rem 0.34rem;
+  border-radius: 5px;
+  border: 1px solid var(--doc-border);
+  background: var(--doc-surface-subtle);
+  color: var(--doc-muted);
+}
+
+/* Inline clickable STRAT-* traceability pills */
+.docs-strat-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+  font-family: var(--doc-font-mono);
+  font-size: 0.77em;
+  font-weight: 650;
+  padding: 0.08rem 0.42rem;
+  border-radius: 5px;
+  border: 1px solid var(--doc-accent-border);
+  background: var(--doc-accent-soft);
+  color: var(--doc-accent-strong);
+  text-decoration: none;
+  vertical-align: baseline;
+  transition: background-color 130ms ease, border-color 130ms ease;
+}
+
+.docs-strat-link:hover {
+  background: color-mix(in srgb, var(--doc-accent) 20%, transparent);
+  text-decoration: none;
+}
+
 .docs-theme-picker-wrap {
   display: inline-flex;
   align-items: center;
@@ -1078,8 +1146,13 @@ body {
 }
 
 @media (max-width: 880px) {
-  .docs-topbar-nav {
+  .docs-topbar-nav,
+  .docs-spotlight-trigger-text {
     display: none;
+  }
+  .docs-spotlight-trigger {
+    min-inline-size: auto;
+    padding-inline: 0.55rem;
   }
   .docs-menu-btn {
     display: inline-flex;
