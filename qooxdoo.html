@@ -1276,8 +1276,8 @@
               <span>Crisp bordered surfaces · Light &amp; Dark charcoal palettes · 96/96 semantic color parity</span>
               <span class="swatches" aria-hidden="true">
                 <span class="swatch" style="--sw: #ffffff;"></span>
-                <span class="swatch" style="--sw: #35bdb2;"></span>
-                <span class="swatch" style="--sw: #222426;"></span>
+                <span class="swatch" style="--sw: #1E90FF;"></span>
+                <span class="swatch" style="--sw: #6694E3;"></span>
                 <span class="swatch" style="--sw: #161718;"></span>
               </span>
             </div>
@@ -1551,8 +1551,8 @@ qx.<span class="tok-type">Class</span>.<span class="tok-fn">define</span>(<span 
 
           <article class="card">
             <div class="step-num">6</div>
-            <h3>Dry-Run Upstream <code>qx migrate</code> &amp; Review <code>migration.log</code></h3>
-            <p>Qooxdoo 8.0 includes an upgraded <strong>automatic migration tool</strong> that updates manifests, adjusts dependencies, flags deprecated packages (such as lingering <code>qooxdoo/deprecated.qx.io.remote</code> usage), and lists manual follow-up items on a branch.</p>
+            <h3>Enable v8 Flags &amp; Dry-Run <code>qx migrate</code></h3>
+            <p>Set <code>"qx.data.marshal.Json.breakOnNonPojos": true</code> in <code>compile.json</code> to adopt v8's POJO-only JSON marshaling early, then dry-run upstream <code>qx migrate</code> on a branch to review <code>migration.log</code> and flag deprecated packages (such as <code>qooxdoo/deprecated.qx.io.remote</code>).</p>
           </article>
         </div>
       </div>
@@ -1636,7 +1636,7 @@ Report counts and file paths for:
 <span class="tok-num">3.</span> Direct access to private property internals (<span class="tok-type">$$user_*</span>, <span class="tok-type">$$init_*</span>, <span class="tok-type">$$theme_*</span>) ahead of v8's redesigned property system.
 <span class="tok-num">4.</span> Custom <span class="tok-string">`compile.js`</span> hooks or CLI scripts to verify against the rebuilt v8 CLI.
 <span class="tok-num">5.</span> Legacy <span class="tok-string">`.eslintrc.*`</span> files ready to move to ESLint <span class="tok-num">9</span> flat config (<span class="tok-string">`eslint.config.js`</span>).
-<span class="tok-num">6.</span> Deprecated package usage (e.g. <span class="tok-string">`deprecated.qx.io.remote`</span>) to clean up before running <span class="tok-string">`qx migrate`</span>.
+<span class="tok-num">6.</span> Deprecated packages (<span class="tok-string">`deprecated.qx.io.remote`</span>) &amp; <span class="tok-string">`qx.data.marshal.Json.breakOnNonPojos`</span> before running <span class="tok-string">`qx migrate`</span>.
 Return a prioritized checklist without modifying files yet.</code></pre>
               </div>
             </details>
