@@ -1042,6 +1042,7 @@
         <nav class="jump-strip" aria-label="Companion hub sections">
           <a class="jump-pill" href="#enhancements">Drop-In Enhancements</a>
           <a class="jump-pill" href="#qx-themes">Qooxdoo Themes</a>
+          <a class="jump-pill" href="#theme-shaker">Theme Tree-Shaker</a>
           <a class="jump-pill" href="#iconify-compile">Iconify compile.js Hook</a>
           <a class="jump-pill" href="#v8-playbook">Qooxdoo v8 Playbook</a>
           <a class="jump-pill" href="#ai-assets">AI Agent Assets</a>
@@ -1267,17 +1268,17 @@
             <div class="card-head">
               <div>
                 <h3>ville.Clean</h3>
-                <p>The familiar Semantic UI-inspired Qooxdoo theme — updated for current v7.9 builds and readied for Qooxdoo v8.</p>
+                <p>The familiar Semantic UI-inspired Qooxdoo theme — updated for v7.9 with a full Dark palette (<code>Clean</code> / <code>CleanDark</code>) and readied for Qooxdoo v8.</p>
               </div>
               <span class="badge">v7 · v8 Ready</span>
             </div>
             <div class="theme-preview-bar">
-              <span>Crisp bordered surfaces · Approachable Lato/system typography · High-contrast states</span>
+              <span>Crisp bordered surfaces · Light &amp; Dark charcoal palettes · 96/96 semantic color parity</span>
               <span class="swatches" aria-hidden="true">
                 <span class="swatch" style="--sw: #ffffff;"></span>
-                <span class="swatch" style="--sw: #2185d0;"></span>
-                <span class="swatch" style="--sw: #0d9488;"></span>
+                <span class="swatch" style="--sw: #35bdb2;"></span>
                 <span class="swatch" style="--sw: #222426;"></span>
+                <span class="swatch" style="--sw: #161718;"></span>
               </span>
             </div>
             <div class="cmd-strip">
@@ -1291,7 +1292,7 @@
               </span>
             </div>
             <div class="card-meta">
-              <span>MIT · Zero Ville UI runtime</span>
+              <span>MIT · Light &amp; Dark palettes</span>
               <a href="https://github.com/sqville/ville.Clean" target="_blank" rel="noopener">GitHub ↗</a>
             </div>
           </article>
@@ -1358,7 +1359,73 @@
       </div>
     </section>
 
-    <!-- Section 3: On-Demand Iconify compile.js Workflow -->
+    <!-- Section 3: Automated Theme Tree-Shaking (`qx-theme-shaker.js`) -->
+    <section id="theme-shaker">
+      <div class="wrap">
+        <div class="eyebrow">Build-Time Theme Pruning · Zero Dependencies</div>
+        <h2>Automated Theme Tree-Shaking (<code>qx-theme-shaker.js</code>)</h2>
+        <p class="section-intro">
+          Because Qooxdoo theme entries live inside dynamic string-keyed maps, every build normally bundles 100% of a theme's <code>Appearance</code>, <code>Decoration</code>, <code>Font</code>, and <code>Color</code> definitions — even for widgets an app never instantiates. Our zero-dependency Node CLI traces your app's reachable widgets through a 4-stage transitive closure (child-control prefixes, <code>alias</code>/<code>include</code> chains, and paired Light/Dark color unions), reports dynamic <code>setAppearance(...)</code> call sites to safelist, and emits flattened lean theme files ready for <code>qx compile</code>.
+        </p>
+
+        <div class="grid-2">
+          <div class="code-panel">
+            <div class="code-header">
+              <span>1. Safe Read-Only Audit (--analyze)</span>
+              <span class="copy-wrap">
+                <button type="button" class="copy-btn" command="--copy" commandfor="code-shaker-analyze" aria-label="Copy qx-theme-shaker analyze command">
+                  <span class="icon-copy" aria-hidden="true">Copy</span>
+                  <span class="icon-check" aria-hidden="true">✓ Copied</span>
+                </button>
+                <span class="copy-tip" role="status"></span>
+              </span>
+            </div>
+            <pre tabindex="0"><code id="code-shaker-analyze"><span class="tok-comment"># Inspect unused Appearance, Decoration, Font &amp; Color entries safely</span>
+<span class="tok-keyword">node</span> qx-theme-shaker.js \
+  <span class="tok-attr">--scan</span> <span class="tok-string">./source/class/myapp</span> \
+  <span class="tok-attr">--appearance</span> <span class="tok-string">./source/class/ville/theme/clean/Appearance.js</span> \
+  <span class="tok-attr">--decoration</span> <span class="tok-string">./source/class/ville/theme/clean/Decoration.js</span> \
+  <span class="tok-attr">--font</span> <span class="tok-string">./source/class/ville/theme/clean/Font.js</span> \
+  <span class="tok-attr">--color</span> <span class="tok-string">./source/class/ville/theme/clean/Color.js</span> \
+  <span class="tok-attr">--color-dark</span> <span class="tok-string">./source/class/ville/theme/clean/ColorDark.js</span>
+
+<span class="tok-comment"># Example measured on a focused Basic + ToolBar + Control app (ville.Clean):</span>
+<span class="tok-comment"># Appearances kept 147 / 319 (-53.9%) · Decorations 60 / 184 (-67.4%) · Colors 32 / 96 (-66.7%)</span></code></pre>
+          </div>
+
+          <div class="code-panel">
+            <div class="code-header">
+              <span>2. Emit Flattened Lean Theme (--emit) + Safelist</span>
+              <span class="copy-wrap">
+                <button type="button" class="copy-btn" command="--copy" commandfor="code-shaker-emit" aria-label="Copy qx-theme-shaker emit command">
+                  <span class="icon-copy" aria-hidden="true">Copy</span>
+                  <span class="icon-check" aria-hidden="true">✓ Copied</span>
+                </button>
+                <span class="copy-tip" role="status"></span>
+              </span>
+            </div>
+            <pre tabindex="0"><code id="code-shaker-emit"><span class="tok-comment"># Emit pruned Light &amp; Dark theme files with guaranteed color-key union</span>
+<span class="tok-keyword">node</span> qx-theme-shaker.js \
+  <span class="tok-attr">--scan</span> <span class="tok-string">./source/class/myapp</span> \
+  <span class="tok-attr">--appearance</span> <span class="tok-string">./source/class/ville/theme/clean/Appearance.js</span> \
+  <span class="tok-attr">--decoration</span> <span class="tok-string">./source/class/ville/theme/clean/Decoration.js</span> \
+  <span class="tok-attr">--font</span> <span class="tok-string">./source/class/ville/theme/clean/Font.js</span> \
+  <span class="tok-attr">--color</span> <span class="tok-string">./source/class/ville/theme/clean/Color.js</span> \
+  <span class="tok-attr">--color-dark</span> <span class="tok-string">./source/class/ville/theme/clean/ColorDark.js</span> \
+  <span class="tok-attr">--safelist</span> <span class="tok-string">"custom-*,badge-*"</span> \
+  <span class="tok-attr">--namespace</span> <span class="tok-string">myapp.theme.lean</span> \
+  <span class="tok-attr">--emit</span> <span class="tok-string">./source/class/myapp/theme/lean</span></code></pre>
+          </div>
+        </div>
+
+        <p style="margin-top: 1rem; font-size: 0.92rem; color: var(--muted);">
+          Download the standalone zero-dependency script (works on Qooxdoo v7 &amp; v8 with any Qooxdoo theme, also importable in <code>compile.js</code>):
+          <a href="https://github.com/Ville-Software/ville/blob/main/llms/qooxdoo-companion/qx-theme-shaker.js" target="_blank" rel="noopener"><code>llms/qooxdoo-companion/qx-theme-shaker.js</code> ↗</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- Section 4: On-Demand Iconify compile.js Workflow -->
     <section id="iconify-compile">
       <div class="wrap">
         <div class="eyebrow">Build-Time Asset Pipeline · Zero Repo Bloat</div>
@@ -1543,10 +1610,10 @@ qx.<span class="tok-type">Class</span>.<span class="tok-fn">define</span>(<span 
           <article class="card">
             <div class="card-head">
               <div>
-                <h3>Qooxdoo v7 &amp; v8 Prompt Pack (6 Recipes)</h3>
-                <p>Ready-to-paste prompts for authoring custom widgets, auditing <code>destruct()</code> leaks, replacing deprecated <code>qx.io.remote</code> packages, running an upstream v8 readiness check, extracting inline styles, and wiring Iconify into <code>compile.js</code>.</p>
+                <h3>Qooxdoo v7 &amp; v8 Prompt Pack (7 Recipes)</h3>
+                <p>Ready-to-paste prompts for authoring custom widgets, auditing <code>destruct()</code> leaks, replacing deprecated <code>qx.io.remote</code> packages, running an upstream v8 readiness check, extracting inline styles, tree-shaking themes, and wiring Iconify into <code>compile.js</code>.</p>
               </div>
-              <span class="badge">6 Prompts</span>
+              <span class="badge">7 Prompts</span>
             </div>
 
             <details class="asset-preview">
@@ -1576,7 +1643,7 @@ Return a prioritized checklist without modifying files yet.</code></pre>
 
             <div class="card-meta">
               <span>Zero Ville UI lock-in</span>
-              <a href="https://github.com/Ville-Software/ville/blob/main/llms/qooxdoo-companion/qooxdoo-v7-v8-prompts.md" target="_blank" rel="noopener">Get all 6 prompts on GitHub ↗</a>
+              <a href="https://github.com/Ville-Software/ville/blob/main/llms/qooxdoo-companion/qooxdoo-v7-v8-prompts.md" target="_blank" rel="noopener">Get all 7 prompts on GitHub ↗</a>
             </div>
           </article>
         </div>
