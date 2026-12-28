@@ -6,6 +6,20 @@
   <meta name="color-scheme" content="light dark" />
   <title>Qooxdoo v7 &amp; v8 Community Companion Hub — Ville UI</title>
   <meta name="description" content="Practical drop-in enhancements, Qooxdoo v7 themes (ville.Clean &amp; ville.Fluent), an on-demand Iconify compile.js hook, an upstream-aligned Qooxdoo v8 readiness checklist, and free portable AI agent assets for Qooxdoo v7 &amp; v8 apps." />
+  <link rel="canonical" href="https://villeui.com/qooxdoo.html" />
+  <meta property="og:site_name" content="Ville UI" />
+  <meta property="og:title" content="Qooxdoo v7 &amp; v8 Community Companion Hub — Ville UI" />
+  <meta property="og:description" content="Practical drop-in enhancements, Qooxdoo v7 themes (ville.Clean &amp; ville.Fluent), automated theme tree-shaker, Iconify compile.js hook, Qooxdoo v8 readiness checklist, and free portable AI agent assets." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://villeui.com/qooxdoo.html" />
+  <meta property="og:image" content="https://villeui.com/assets/og-villeui.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Ville UI — Pure ES2025 JavaScript UI built on Semantic HTML5 and Modern CSS" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Qooxdoo v7 &amp; v8 Community Companion Hub — Ville UI" />
+  <meta name="twitter:description" content="Drop-in web standards patterns, ville.Clean (Light &amp; Dark) &amp; ville.Fluent themes, theme tree-shaker, Iconify compile hook, v8 checklist &amp; AI assets for Qooxdoo v7 &amp; v8." />
+  <meta name="twitter:image" content="https://villeui.com/assets/og-villeui.png" />
   <link rel="icon" type="image/svg+xml" href="./assets/villeui_logo.svg" />
   <script>
     (function () {
@@ -34,7 +48,9 @@
       --border: #dfe6df;
       --border-strong: #c8d3c9;
       --accent: #25962b;
-      --accent-hover: #1e7c23;
+      --accent-text: #166534;
+      --accent-fill: #1b7420;
+      --accent-hover: #145918;
       --accent-soft: #e7f6e8;
       --code-bg: #111813;
       --code-header: #18211b;
@@ -55,7 +71,9 @@
         --border: light-dark(#dfe6df, #253028);
         --border-strong: light-dark(#c8d3c9, #344438);
         --accent: light-dark(#25962b, #69d66c);
-        --accent-hover: light-dark(#1e7c23, #87e48a);
+        --accent-text: light-dark(#166534, #69d66c);
+        --accent-fill: light-dark(#1b7420, #69d66c);
+        --accent-hover: light-dark(#145918, #87e48a);
         --accent-soft: light-dark(#e7f6e8, rgba(105, 214, 108, 0.14));
         --code-bg: light-dark(#111813, #0c110e);
         --code-header: light-dark(#18211b, #141c17);
@@ -76,6 +94,8 @@
       --border: #253028;
       --border-strong: #344438;
       --accent: #69d66c;
+      --accent-text: #69d66c;
+      --accent-fill: #69d66c;
       --accent-hover: #87e48a;
       --accent-soft: rgba(105, 214, 108, 0.14);
       --code-bg: #0c110e;
@@ -93,7 +113,9 @@
       --border: #dfe6df;
       --border-strong: #c8d3c9;
       --accent: #25962b;
-      --accent-hover: #1e7c23;
+      --accent-text: #166534;
+      --accent-fill: #1b7420;
+      --accent-hover: #145918;
       --accent-soft: #e7f6e8;
       --code-bg: #111813;
       --code-header: #18211b;
@@ -111,8 +133,15 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    a { color: var(--accent); text-decoration: none; }
+    a { color: var(--accent-text); text-decoration: none; }
     a:hover { text-decoration: underline; }
+    p a:not(.btn),
+    .section-intro a:not(.btn),
+    footer div:first-child a:not(.btn) {
+      text-decoration: underline;
+      text-underline-offset: 0.18em;
+      text-decoration-thickness: 1.5px;
+    }
     code {
       font-family: var(--mono);
       font-size: 0.88em;
@@ -184,7 +213,7 @@
       text-decoration: none;
     }
     .nav-link[aria-current="page"] {
-      color: var(--accent);
+      color: var(--accent-text);
       background: var(--accent-soft);
       font-weight: 600;
     }
@@ -230,7 +259,7 @@
       padding: 0.34rem 0.85rem;
       border-radius: 999px;
       background: var(--accent-soft);
-      color: var(--accent);
+      color: var(--accent-text);
       font-size: 0.82rem;
       font-weight: 700;
       margin-bottom: 1.15rem;
@@ -277,7 +306,7 @@
     }
     .btn:hover { text-decoration: none; transform: translateY(-1px); }
     .btn-primary {
-      background: var(--accent);
+      background: var(--accent-fill);
       color: #ffffff;
     }
     [data-theme="dark"] .btn-primary { color: #08130a; }
@@ -334,7 +363,7 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--accent);
+      color: var(--accent-text);
       margin-bottom: 0.45rem;
     }
     h2 {
@@ -391,7 +420,7 @@
       font-size: 0.74rem;
       font-weight: 700;
       background: var(--accent-soft);
-      color: var(--accent);
+      color: var(--accent-text);
     }
     .badge-muted {
       background: var(--surface-subtle);
@@ -452,7 +481,7 @@
     }
     .tab-btn:hover { color: var(--text); }
     .tab-btn[aria-selected="true"] {
-      color: var(--accent);
+      color: var(--accent-text);
     }
     /* Shape-based border underline on pseudo-element (WCAG 1.4.1 + forced-colors safe) */
     .tab-btn[aria-selected="true"]::after {
@@ -1661,7 +1690,7 @@ Return a prioritized checklist without modifying files yet.</code></pre>
               If a future project ever requires native Semantic HTML5, Node.js SSR/SSG, CSP Trusted Types, or standard Vite/ESM delivery while keeping familiar object-oriented ergonomics, <code>@villeui/core</code> ships dual-compatible <code>ville.Class.define</code> / <code>qx.Class.define</code> support, <code>InlineRoot</code> mounting, a 198-symbol class map (queryable via <code>npx villeui-mcp</code>), and the read-only <code>ville-migrate.js --analyze</code> scanner.
             </p>
             <p style="margin-bottom: 0;">
-              Until then, enjoy the Qooxdoo themes, Iconify hook, v8 checklist, and AI agent assets above — and reach out any time through <a href="https://villesoftware.com" target="_blank" rel="noopener" style="color: #87e48a;">Ville Software</a>.
+              Until then, enjoy the Qooxdoo themes, Iconify hook, v8 checklist, and AI agent assets above — and reach out any time through <a href="https://villesoftware.com" target="_blank" rel="noopener" style="color: #87e48a; text-decoration: underline; text-underline-offset: 0.18em;">Ville Software</a>.
             </p>
           </div>
           <div class="cta-links">

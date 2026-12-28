@@ -6,6 +6,20 @@
   <meta name="color-scheme" content="light dark" />
   <title>Ville UI — Pure ES2025 JavaScript UI Built on Semantic HTML5 &amp; Modern CSS</title>
   <meta name="description" content="Pure ES2025 JavaScript UI built on Semantic HTML5, modern CSS, and W3C Baseline Web APIs — zero JSX, zero virtual DOM diffing, zero mandatory build toolchain, and 8 switchable themes." />
+  <link rel="canonical" href="https://villeui.com/" />
+  <meta property="og:site_name" content="Ville UI" />
+  <meta property="og:title" content="Ville UI — Pure ES2025 JavaScript UI Built on Semantic HTML5 &amp; Modern CSS" />
+  <meta property="og:description" content="Pure ES2025 JavaScript UI built on Semantic HTML5, modern CSS, and W3C Baseline Web APIs — zero JSX, zero virtual DOM diffing, zero mandatory build toolchain, and 8 switchable themes." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://villeui.com/" />
+  <meta property="og:image" content="https://villeui.com/assets/og-villeui.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Ville UI — Pure ES2025 JavaScript UI built on Semantic HTML5 and Modern CSS" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Ville UI — Pure ES2025 JavaScript UI Built on Semantic HTML5 &amp; Modern CSS" />
+  <meta name="twitter:description" content="Pure ES2025 JavaScript UI built on Semantic HTML5, modern CSS, and W3C Baseline Web APIs — zero JSX, zero virtual DOM diffing, zero mandatory build toolchain, and 8 switchable themes." />
+  <meta name="twitter:image" content="https://villeui.com/assets/og-villeui.png" />
   <link rel="icon" type="image/svg+xml" href="./assets/villeui_logo.svg" />
   <script>
     (function () {
@@ -55,7 +69,7 @@
       --pv-border: #dce5dd;
       --pv-text: #161b17;
       --pv-muted: #526055;
-      --pv-accent: #25962b;
+      --pv-accent: #1b7420;
       --pv-accent-fg: #ffffff;
       --pv-radius: 12px;
       --pv-ctrl-radius: 8px;
@@ -684,13 +698,13 @@
     }
 
     :root[data-theme="dark"] .btn-start {
-      background: #30a133;
+      background: #1f7a24;
       color: #f4faf4;
     }
 
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme="light"]) .btn-start {
-        background: #30a133;
+        background: #1f7a24;
         color: #f4faf4;
       }
     }
@@ -1361,7 +1375,7 @@
       padding: 0.18rem 0.55rem;
       border-radius: var(--pv-ctrl-radius);
       background: color-mix(in oklab, var(--pv-accent) 14%, transparent);
-      color: var(--pv-accent);
+      color: color-mix(in oklab, var(--pv-accent) 78%, var(--pv-text));
     }
 
     .demo-top-right {
@@ -1510,7 +1524,7 @@
 
     .pv-nav-item[aria-current="page"] {
       background: color-mix(in oklab, var(--pv-accent) 14%, transparent);
-      color: var(--pv-accent);
+      color: color-mix(in oklab, var(--pv-accent) 78%, var(--pv-text));
       font-weight: 600;
     }
 
@@ -1562,7 +1576,7 @@
 
     .pv-nav-item[aria-current="page"] .pv-nav-badge {
       background: color-mix(in oklab, var(--pv-accent) 18%, transparent);
-      color: var(--pv-accent);
+      color: color-mix(in oklab, var(--pv-accent) 78%, var(--pv-text));
     }
 
     .pv-nav-chevron {
@@ -1816,7 +1830,7 @@
     .pv-mini-pill[aria-pressed="true"] {
       border-color: color-mix(in oklab, var(--pv-accent) 45%, var(--pv-border));
       background: color-mix(in oklab, var(--pv-accent) 13%, transparent);
-      color: var(--pv-accent);
+      color: color-mix(in oklab, var(--pv-accent) 78%, var(--pv-text));
       font-weight: 600;
     }
 
@@ -1999,7 +2013,7 @@
       padding: 0.14rem 0.48rem;
       border-radius: 999px;
       background: color-mix(in oklab, var(--pv-accent) 14%, transparent);
-      color: var(--pv-accent);
+      color: color-mix(in oklab, var(--pv-accent) 78%, var(--pv-text));
     }
 
     /* Theme-Reactive Analytics Chart Card */
@@ -2901,7 +2915,7 @@
     .trademark-line {
       margin-block-start: 0.85rem;
       font-size: 0.75rem;
-      opacity: 0.8;
+      color: var(--muted);
     }
 
     /* Container-query responsiveness inside the preview frame when docked or resized */
@@ -4019,14 +4033,14 @@
           title: 'Ville Theme', tier: 'Core MIT',
           caption: 'Original mineral-neutral surfaces with calm green accents — balanced for everyday web apps.',
           radius: 8, depth: 'elevated',
-          light: { bg: '#ffffff', panel: '#f7faf7', controlBg: '#ffffff', border: '#dce5dd', text: '#161b17', muted: '#526055', accent: '#25962b', accentFg: '#ffffff' },
+          light: { bg: '#ffffff', panel: '#f7faf7', controlBg: '#ffffff', border: '#dce5dd', text: '#161b17', muted: '#526055', accent: '#1b7420', accentFg: '#ffffff' },
           dark: { bg: '#141916', panel: '#1a211d', controlBg: '#101512', border: '#2a352e', text: '#f1f5f2', muted: '#9aa99e', accent: '#48cd4a', accentFg: '#0b260c' }
         },
         clean: {
           title: 'Clean Theme', tier: 'Core MIT',
           caption: 'Airy editorial simplicity paired with crisp raised depth and zero visual noise.',
           radius: 8, depth: 'raised',
-          light: { bg: '#ffffff', panel: '#f7f8fa', controlBg: '#ffffff', border: '#cbd5e1', text: '#111827', muted: '#4b5563', accent: '#0d9488', accentFg: '#ffffff' },
+          light: { bg: '#ffffff', panel: '#f7f8fa', controlBg: '#ffffff', border: '#cbd5e1', text: '#111827', muted: '#4b5563', accent: '#0f766e', accentFg: '#ffffff' },
           dark: { bg: '#14171c', panel: '#1b2028', controlBg: '#101318', border: '#334155', text: '#f1f5f9', muted: '#94a3b8', accent: '#2dd4bf', accentFg: '#042f2e' }
         },
         fluent: {
@@ -4054,7 +4068,7 @@
           title: 'Mantine-Compatible', tier: 'Compat · MIT',
           caption: 'Friendly spacing and complete open-source polish suited for dashboards and SaaS forms.',
           radius: 6, depth: 'elevated',
-          light: { bg: '#ffffff', panel: '#f8f9fa', controlBg: '#ffffff', border: '#dee2e6', text: '#212529', muted: '#6c757d', accent: '#228be6', accentFg: '#ffffff' },
+          light: { bg: '#ffffff', panel: '#f8f9fa', controlBg: '#ffffff', border: '#dee2e6', text: '#212529', muted: '#6c757d', accent: '#1971c2', accentFg: '#ffffff' },
           dark: { bg: '#1a1b1e', panel: '#25262b', controlBg: '#141517', border: '#373a40', text: '#c1c2c5', muted: '#909296', accent: '#339af0', accentFg: '#ffffff' }
         },
         shadcn: {

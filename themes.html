@@ -11,6 +11,21 @@
     } catch (_) {}
   </script>
   <title>Ville UI Themes — First-Party Core &amp; Ecosystem Compatibility</title>
+  <meta name="description" content="Explore all 8 switchable CSS themes in @villeui/core: 2 clean-room MIT first-party themes (Ville, Clean) and 6 optional ecosystem compatibility presets (Fluent, Carbon, MUI, Mantine, shadcn, Graphite)." />
+  <link rel="canonical" href="https://villeui.com/themes.html" />
+  <meta property="og:site_name" content="Ville UI" />
+  <meta property="og:title" content="Ville UI Themes — First-Party Core &amp; Ecosystem Compatibility" />
+  <meta property="og:description" content="Explore all 8 switchable CSS themes in @villeui/core: 2 clean-room MIT first-party themes (Ville, Clean) and 6 optional ecosystem compatibility presets (Fluent, Carbon, MUI, Mantine, shadcn, Graphite)." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://villeui.com/themes.html" />
+  <meta property="og:image" content="https://villeui.com/assets/og-villeui.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Ville UI — Pure ES2025 JavaScript UI built on Semantic HTML5 and Modern CSS" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Ville UI Themes — First-Party Core &amp; Ecosystem Compatibility" />
+  <meta name="twitter:description" content="Explore all 8 switchable CSS themes in @villeui/core: 2 clean-room MIT first-party themes (Ville, Clean) and 6 optional ecosystem compatibility presets." />
+  <meta name="twitter:image" content="https://villeui.com/assets/og-villeui.png" />
   <link rel="icon" type="image/svg+xml" href="./assets/villeui_logo.svg" />
   <style>
     :root {
@@ -38,6 +53,8 @@
 
       --accent-light: #25962b;
       --accent-dark: #69d66c;
+      --accent-text-light: #166534;
+      --accent-text-dark: #69d66c;
       --accent-soft-light: rgba(37, 150, 43, 0.10);
       --accent-soft-dark: rgba(105, 214, 108, 0.14);
 
@@ -52,6 +69,7 @@
       --muted: var(--muted-light);
       --faint: var(--faint-light);
       --accent: var(--accent-light);
+      --accent-text: var(--accent-text-light);
       --accent-soft: var(--accent-soft-light);
 
       @media (prefers-color-scheme: dark) {
@@ -65,6 +83,7 @@
         --muted: var(--muted-dark);
         --faint: var(--faint-dark);
         --accent: var(--accent-dark);
+        --accent-text: var(--accent-text-dark);
         --accent-soft: var(--accent-soft-dark);
       }
 
@@ -79,6 +98,7 @@
         --muted: light-dark(var(--muted-light), var(--muted-dark));
         --faint: light-dark(var(--faint-light), var(--faint-dark));
         --accent: light-dark(var(--accent-light), var(--accent-dark));
+        --accent-text: light-dark(var(--accent-text-light), var(--accent-text-dark));
         --accent-soft: light-dark(var(--accent-soft-light), var(--accent-soft-dark));
       }
 
@@ -337,7 +357,6 @@
       font-size: 0.75rem;
       font-variant-numeric: tabular-nums;
       color: var(--muted);
-      opacity: 0.8;
     }
 
     .tier-badge {
@@ -352,7 +371,7 @@
     }
 
     .tier-badge.is-core {
-      color: var(--accent);
+      color: var(--accent-text);
       border-color: color-mix(in oklab, var(--accent) 35%, transparent);
       background: var(--accent-soft);
     }
@@ -469,7 +488,7 @@
       font-weight: 500;
       padding: 0.14rem 0.5rem;
       border-radius: 6px;
-      color: var(--tc);
+      color: color-mix(in oklab, var(--tc) 70%, var(--text));
       background: color-mix(in oklab, var(--tc) 11%, transparent);
       border: 1px solid color-mix(in oklab, var(--tc) 26%, transparent);
     }
@@ -891,7 +910,7 @@
           --prev-bg: light-dark(#f8f9fa, #181a1d);
           --prev-surface: light-dark(#ffffff, #22252a);
           --prev-border: light-dark(rgba(34,36,38,0.16), rgba(255,255,255,0.14));
-          --prev-primary: #0d9488;
+          --prev-primary: #0f766e;
           --prev-primary-fg: #ffffff;
           --prev-ink: light-dark(rgba(0,0,0,0.87), #edf0f3);
           --prev-radius: 4px;
@@ -1167,7 +1186,7 @@
           --prev-bg: light-dark(#f8f9fa, #1a1b1e);
           --prev-surface: light-dark(#ffffff, #25262b);
           --prev-border: light-dark(#dee2e6, #373a40);
-          --prev-primary: #228be6;
+          --prev-primary: #1971c2;
           --prev-primary-fg: #ffffff;
           --prev-ink: light-dark(#212529, #c1c2c5);
           --prev-radius: 6px;
@@ -1295,7 +1314,7 @@
           --prev-bg: light-dark(#f6f6f6, #1e1e1e);
           --prev-surface: light-dark(#ffffff, #262626);
           --prev-border: light-dark(#e0e0e0, #363636);
-          --prev-primary: light-dark(#7c3aed, #8b5cf6);
+          --prev-primary: #7c3aed;
           --prev-primary-fg: #ffffff;
           --prev-ink: light-dark(#222222, #dadada);
           --prev-radius: 6px;
