@@ -409,6 +409,16 @@
       flex-wrap: wrap;
       font-size: 0.84rem;
     }
+    .card-coming-soon {
+      border-style: dashed;
+      border-color: var(--border-strong);
+      background: color-mix(in oklab, var(--surface) 72%, var(--surface-subtle));
+    }
+    .cmd-strip-muted {
+      background: var(--surface-subtle);
+      color: var(--muted);
+      border: 1px dashed var(--border-strong);
+    }
 
     /* Accessible Tabs (Modern Web Guidance `tabs` + `search-hidden-content`) */
     .tabs-shell {
@@ -1243,23 +1253,23 @@
       </div>
     </section>
 
-    <!-- Section 2: Native Qooxdoo v7 Themes -->
+    <!-- Section 2: Native Qooxdoo v7 & v8 Themes -->
     <section id="qx-themes">
       <div class="wrap">
-        <div class="eyebrow">Qooxdoo v7 Themes · MIT</div>
-        <h2>Drop-In Themes for Qooxdoo v7 Applications</h2>
+        <div class="eyebrow">Qooxdoo v7 &amp; v8 Themes · MIT</div>
+        <h2>Qooxdoo Themes — Updated for v7, Ready for v8</h2>
         <p class="section-intro">
-          Want a crisp, modern look in your existing Qooxdoo v7 application without introducing an external CSS toolchain? Install our open-source Qooxdoo themes directly via <code>qx package</code>.
+          Familiar Qooxdoo themes kept current for v7.9 applications and readied for upcoming Qooxdoo v8 releases via <code>qx package</code> — alongside a new theme currently in the works.
         </p>
 
-        <div class="grid-2">
+        <div class="grid-3">
           <article class="card">
             <div class="card-head">
               <div>
                 <h3>ville.Clean</h3>
-                <p>Semantic UI-inspired clarity built as a classic, zero-CSS-pipeline Qooxdoo theme.</p>
+                <p>The familiar Semantic UI-inspired Qooxdoo theme — updated for current v7.9 builds and readied for Qooxdoo v8.</p>
               </div>
-              <span class="badge">MIT · Qooxdoo v7</span>
+              <span class="badge">v7 · v8 Ready</span>
             </div>
             <div class="theme-preview-bar">
               <span>Crisp bordered surfaces · Approachable Lato/system typography · High-contrast states</span>
@@ -1281,8 +1291,8 @@
               </span>
             </div>
             <div class="card-meta">
-              <span>Zero Ville UI runtime needed</span>
-              <a href="https://github.com/sqville/ville.Clean" target="_blank" rel="noopener">View ville.Clean on GitHub ↗</a>
+              <span>MIT · Zero Ville UI runtime</span>
+              <a href="https://github.com/sqville/ville.Clean" target="_blank" rel="noopener">GitHub ↗</a>
             </div>
           </article>
 
@@ -1290,9 +1300,9 @@
             <div class="card-head">
               <div>
                 <h3>ville.Fluent</h3>
-                <p>Microsoft Fluent-inspired Light &amp; Dark Qooxdoo themes (<code>ville.theme.Fluent</code> / <code>FluentDark</code>).</p>
+                <p>The Microsoft Fluent-inspired Light &amp; Dark Qooxdoo themes (<code>Fluent</code> / <code>FluentDark</code>) — updated for v7.9 and readied for Qooxdoo v8.</p>
               </div>
-              <span class="badge">MIT · Light &amp; Dark</span>
+              <span class="badge">v7 · v8 Ready</span>
             </div>
             <div class="theme-preview-bar">
               <span>Neutral grey ramps · Subtle elevation &amp; focus accents · Built for dense enterprise UIs</span>
@@ -1314,8 +1324,34 @@
               </span>
             </div>
             <div class="card-meta">
-              <span>Supports subclassed app theme layers</span>
-              <a href="https://github.com/sqville/ville.Fluent" target="_blank" rel="noopener">View ville.Fluent on GitHub ↗</a>
+              <span>MIT · Light &amp; Dark layers</span>
+              <a href="https://github.com/sqville/ville.Fluent" target="_blank" rel="noopener">GitHub ↗</a>
+            </div>
+          </article>
+
+          <article class="card card-coming-soon">
+            <div class="card-head">
+              <div>
+                <h3>New Theme Coming Soon</h3>
+                <p>A new native Qooxdoo theme designed for v7.9 and Qooxdoo v8, bringing fresh surfaces, crisp contrast, and first-class Light &amp; Dark palettes.</p>
+              </div>
+              <span class="badge badge-muted">Coming Soon</span>
+            </div>
+            <div class="theme-preview-bar">
+              <span>Mineral neutrals · Tactile depth · Built natively for Qooxdoo v7 &amp; v8</span>
+              <span class="swatches" aria-hidden="true">
+                <span class="swatch" style="--sw: #fcfcfb;"></span>
+                <span class="swatch" style="--sw: #25962b;"></span>
+                <span class="swatch" style="--sw: #69d66c;"></span>
+                <span class="swatch" style="--sw: #111813;"></span>
+              </span>
+            </div>
+            <div class="cmd-strip cmd-strip-muted">
+              <code># In development for Qooxdoo v7.9 &amp; v8.0</code>
+            </div>
+            <div class="card-meta">
+              <span>MIT · Release via qx package</span>
+              <a href="https://github.com/Ville-Software" target="_blank" rel="noopener">Follow Updates ↗</a>
             </div>
           </article>
         </div>
@@ -1461,7 +1497,7 @@ qx.<span class="tok-type">Class</span>.<span class="tok-fn">define</span>(<span 
         <div class="eyebrow">Verification-First AI Workflows · MIT</div>
         <h2>Free Portable AI Agent Assets for Qooxdoo v7 &amp; v8</h2>
         <p class="section-intro">
-          Because Qooxdoo has a smaller public training footprint than mainstream web frameworks — and spans two decades of v1 through v7 APIs — general-purpose AI coding assistants often mix older v3/v5 APIs into v7 code, miss <code>@asset</code> hints, <code>_createChildControlImpl</code> / <code>Appearance.js</code> conventions, or <code>destruct()</code> cleanup, or suggest generic browser/npm patterns that bypass <code>qx compile</code>. Drop these MIT-licensed files into your Qooxdoo repository so Claude, Codex, Cursor, Gemini, Google Antigravity, and Copilot follow accurate Qooxdoo rules from the first prompt.
+          These MIT-licensed rules and prompt recipes capture what we learned along the way while building Ville UI and working closely with Qooxdoo codebases. Drop them into a Qooxdoo repository — or fold useful pieces into the AI workflow your team already runs across Claude, Codex, Cursor, Gemini, Google Antigravity, or Copilot.
         </p>
 
         <div class="grid-2">
