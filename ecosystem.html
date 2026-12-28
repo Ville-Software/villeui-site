@@ -898,7 +898,7 @@
             </div>
             <span class="status-pill status-ready"><span class="status-dot" aria-hidden="true"></span>v1.0 Ready</span>
           </div>
-          <p>Tree-shakeable Gear 2 ESM, <code>@villeui/core/vite</code> &amp; <code>@villeui/core/turbopack</code> ambient QxDX adapters, Gear 1 zero-build bundles, and a unified <code>source/build/deploy</code> lifecycle.</p>
+          <p>Tree-shakeable ES2025 ESM, <code>@villeui/core/vite</code> &amp; <code>@villeui/core/turbopack</code> plugins, zero-build drop-in browser bundles, and a unified <code>source/build/deploy</code> lifecycle.</p>
           <div class="tool-deps" aria-label="Compatibility targets">
             <span class="dep-label">Stack</span>
             <span class="dep-chip">Vite 6</span>
@@ -918,13 +918,13 @@
             </div>
             <span class="status-pill status-ready"><span class="status-dot" aria-hidden="true"></span>v1.0 Ready</span>
           </div>
-          <p>Installable, offline-capable web apps via <code>ville.core.Pwa</code> (Trusted Types SW registration, install prompts, cross-tab sync) and <code>@villeui/core/pwa</code> manifest + hashed Service Worker emitter.</p>
+          <p>Installable, offline-capable web apps via <code>ville.core.Pwa</code> (Trusted Types SW registration, install prompts, <code>Pwa.withLock()</code> Web Locks, cross-tab sync) and <code>@villeui/core/pwa</code> manifest + hashed Service Worker emitter.</p>
           <div class="tool-deps" aria-label="Compatibility targets">
             <span class="dep-label">Stack</span>
             <span class="dep-chip">Web App Manifest</span>
             <span class="dep-chip">Service Worker</span>
+            <span class="dep-chip">Web Locks API</span>
             <span class="dep-chip">BroadcastChannel</span>
-            <span class="dep-chip">Baseline 2025</span>
           </div>
         </article>
       </div>
@@ -992,17 +992,18 @@
           <svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg>
           <div class="tool-head">
             <div class="tool-title-wrap">
-              <h3>Qooxdoo</h3>
+              <h3>Qooxdoo v7/v8 Companion</h3>
               <span class="ver-tag">v1.3.0</span>
             </div>
             <span class="status-pill status-ready"><span class="status-dot" aria-hidden="true"></span>v1.0 Ready</span>
           </div>
-          <p>Zero-skip migration scanner (<code>ville-migrate.js</code>), 198-symbol class map, <code>qx.*</code> kernel aliases, and an optional <code>node:test</code> unit-test bridge.</p>
+          <p><a href="./qooxdoo.html" style="color:var(--accent);font-weight:600;">Community Companion Hub</a> — drop-in web-standards patterns, Qooxdoo <code>ville.Clean</code> &amp; <code>ville.Fluent</code> themes, Iconify <code>compile.js</code> hook, v8 checklist, free Qooxdoo <code>AGENTS.md</code>, plus optional <code>ville-migrate.js</code> tooling.</p>
           <div class="tool-deps" aria-label="Compatibility targets">
             <span class="dep-label">Stack</span>
-            <span class="dep-chip">Qooxdoo 7.9</span>
-            <span class="dep-chip">Qx7 Map v1.2</span>
-            <span class="dep-chip">Node.js 22+ (node:test)</span>
+            <span class="dep-chip">Qooxdoo 7.9 / v8</span>
+            <span class="dep-chip">Qooxdoo Themes</span>
+            <span class="dep-chip">198-Symbol Map</span>
+            <span class="dep-chip">AGENTS.md</span>
           </div>
         </article>
 
@@ -1184,7 +1185,7 @@
             </div>
             <span class="status-pill status-ready"><span class="status-dot" aria-hidden="true"></span>v1.0 Ready</span>
           </div>
-          <p>Compile-time Baseline 2025–2026 standards hook and offline WebDX dataset checker (<code>audit:baseline</code>) that flags legacy DOM, CSS, and accessibility patterns before commit.</p>
+          <p>Compile-time Baseline 2025–2026 standards hook and offline WebDX dataset checker (<code>audit:baseline</code>, 35 verified features) that flags legacy DOM, CSS, and accessibility patterns before commit.</p>
           <div class="tool-deps" aria-label="Compatibility targets">
             <span class="dep-label">Stack</span>
             <span class="dep-chip">Modern Web Guidance 1.0</span>
@@ -1203,7 +1204,7 @@
             </div>
             <span class="status-pill status-ready"><span class="status-dot" aria-hidden="true"></span>v1.0 Ready</span>
           </div>
-          <p>Automated 4-pillar MIT licensing, zero-legacy-leak &amp; Trusted Types checks (<code>audit:risk</code>), kernel contract verification, and strict CI gzipped bundle budgets.</p>
+          <p>Automated 10-check MIT licensing, pure <code>ville.*</code> core purity, zero-legacy-leak &amp; Trusted Types gate (<code>audit:risk</code>), 155 kernel contract assertions, and strict CI gzipped bundle budgets.</p>
           <div class="tool-deps" aria-label="Compatibility targets">
             <span class="dep-label">Stack</span>
             <span class="dep-chip">SPDX MIT / Apache-2.0</span>
