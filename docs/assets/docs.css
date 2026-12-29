@@ -589,6 +589,7 @@ body {
   border-radius: var(--doc-radius);
   background: var(--doc-surface);
   overflow-x: auto;
+  container-type: inline-size;
 }
 
 .docs-table-wrap table.ville-simpletable {
@@ -598,6 +599,7 @@ body {
   background: var(--doc-surface);
   color: var(--doc-text);
   border: 0;
+  table-layout: auto;
 }
 
 .docs-table-wrap table.ville-simpletable th {
@@ -611,7 +613,8 @@ body {
   background: var(--doc-surface-subtle);
   padding: 0.68rem 0.8rem;
   border-block-end: 1px solid var(--doc-border);
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: break-word;
 }
 
 .docs-table-wrap table.ville-simpletable td {

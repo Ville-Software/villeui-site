@@ -658,6 +658,28 @@
     .graph-section.is-visible { display: block; }
     .matrix-section.is-hidden { display: none; }
 
+    .graph-section:fullscreen,
+    .graph-section.is-fullscreen {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      inline-size: 100vw;
+      block-size: 100dvh;
+      max-inline-size: none;
+      padding: 1.25rem 1.5rem;
+      background: var(--bg);
+      overflow: auto;
+      overscroll-behavior: contain;
+    }
+
+    .graph-section:fullscreen .graph-frame,
+    .graph-section.is-fullscreen .graph-frame {
+      flex: 1 0 auto;
+    }
+
     .graph-frame {
       position: relative;
       border-radius: var(--radius);
@@ -676,6 +698,19 @@
       margin-block-end: 1rem;
       font-size: 0.83rem;
       color: var(--muted);
+    }
+
+    .graph-hint-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .mini-btn-icon {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
     }
 
     .graph-canvas {
@@ -956,7 +991,13 @@
       <div class="graph-frame">
         <div class="graph-hint">
           <span>Click or hover any <strong>Founding Tenet</strong>, <strong>STRAT-* Decision</strong>, or <strong>CI Verification Gate</strong> to illuminate its connected proof chain.</span>
-          <button type="button" id="graphResetBtn" class="mini-btn">Reset Highlight</button>
+          <div class="graph-hint-actions">
+            <button type="button" id="graphResetBtn" class="mini-btn">Reset Highlight</button>
+            <button type="button" id="graphFullscreenBtn" class="mini-btn mini-btn-icon" aria-pressed="false">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+              <span id="graphFullscreenLabel">Full Screen</span>
+            </button>
+          </div>
         </div>
         <div id="graphCanvas" class="graph-canvas">
           <svg id="graphSvg" class="graph-svg" aria-hidden="true"></svg>
@@ -1531,6 +1572,73 @@
         applyGraphHighlight();
       });
 
+      const graphFullscreenBtn = document.getElementById("graphFullscreenBtn");
+      const graphFullscreenLabel = document.getElementById("graphFullscreenLabel");
+
+      function isGraphFullscreen() {
+        return document.fullscreenElement === graphSection || graphSection.classList.contains("is-fullscreen");
+      }
+
+      function syncFullscreenUi() {
+        const active = isGraphFullscreen();
+        if (graphFullscreenBtn) {
+          graphFullscreenBtn.setAttribute("aria-pressed", active ? "true" : "false");
+        }
+        if (graphFullscreenLabel) {
+          graphFullscreenLabel.textContent = active ? "Exit Full Screen" : "Full Screen";
+        }
+        if (state.view === "graph") {
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              drawGraphEdges();
+              applyGraphHighlight();
+            });
+          });
+        }
+      }
+
+      async function enterGraphFullscreen() {
+        if (typeof graphSection.requestFullscreen === "function") {
+          try {
+            await graphSection.requestFullscreen();
+            syncFullscreenUi();
+            return;
+          } catch (_) {
+            // Fall through to viewport full-screen fallback
+          }
+        }
+        graphSection.classList.add("is-fullscreen");
+        syncFullscreenUi();
+      }
+
+      async function exitGraphFullscreen() {
+        if (document.fullscreenElement === graphSection && typeof document.exitFullscreen === "function") {
+          try {
+            await document.exitFullscreen();
+          } catch (_) {}
+        }
+        graphSection.classList.remove("is-fullscreen");
+        syncFullscreenUi();
+        if (graphFullscreenBtn) graphFullscreenBtn.focus();
+      }
+
+      if (graphFullscreenBtn) {
+        graphFullscreenBtn.addEventListener("click", () => {
+          if (isGraphFullscreen()) {
+            exitGraphFullscreen();
+          } else {
+            enterGraphFullscreen();
+          }
+        });
+      }
+
+      document.addEventListener("fullscreenchange", () => {
+        if (document.fullscreenElement !== graphSection) {
+          graphSection.classList.remove("is-fullscreen");
+        }
+        syncFullscreenUi();
+      });
+
       function focusDecision(id, shouldScroll) {
         const d = decisionById.get(id);
         if (!d) {
@@ -1581,6 +1689,11 @@
       });
 
       window.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && isGraphFullscreen()) {
+          e.preventDefault();
+          exitGraphFullscreen();
+          return;
+        }
         if ((e.key === "/" || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k")) &&
             document.activeElement !== searchInput) {
           const tag = document.activeElement && document.activeElement.tagName;

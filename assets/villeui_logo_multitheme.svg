@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270.93332 270.93332" width="270.93332" height="270.93332">
+  <defs>
+    <linearGradient id="mtBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#0f62fe" />
+    </linearGradient>
+    <linearGradient id="mtPurple" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#a855f7" />
+      <stop offset="100%" stop-color="#6d28d9" />
+    </linearGradient>
+    <linearGradient id="mtGreen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#54d056" />
+      <stop offset="100%" stop-color="#25962b" />
+    </linearGradient>
+    <linearGradient id="mtOrange" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbbf24" />
+      <stop offset="100%" stop-color="#ea580c" />
+    </linearGradient>
+  </defs>
+  <g transform="translate(219.11694,-24.805731)">
+    <!-- Back Right: Fluent / Carbon Blue -->
+    <path fill="url(#mtBlue)" d="M -83.65,295.74 C -106,232 -98,148 -32.44,57.65 C 35.18,132.35 34.8,224 -83.65,295.74 Z" />
+    <!-- Outer Left: Graphite Violet -->
+    <path fill="url(#mtPurple)" d="M -83.65,295.74 C -108,248 -135,169 -219.12,160.27 C -219.04,195.73 -204.58,229.04 -184.43,250.00 C -157.43,278.10 -119.33,288.54 -83.65,295.74 Z" />
+    <!-- Main Center-Left: Ville Green -->
+    <path fill="url(#mtGreen)" d="M -83.65,295.74 C -247.96,211.12 -190.99,101.61 -83.65,24.81 C -9.36,117.23 -34.99,161.15 -93.36,244.40 C -95.5,264 -91,282 -83.65,295.74 Z" />
+    <!-- Outer Right: Warm Amber / Semantic Accent -->
+    <path fill="url(#mtOrange)" d="M -83.65,295.74 C -40.24,287.33 -4.51,273.17 17.21,250.02 C 38.55,227.28 51.52,195.39 51.82,160.27 C -39.15,154.67 -70.19,181.53 -85.76,217.77 C -104.28,249.94 -83.39,295.17 -83.65,295.74 Z" />
+  </g>
+</svg>
