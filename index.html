@@ -1139,7 +1139,112 @@
 
     /* Full-Width Live UI Demo (macOS-styled Window Box) */
     .demo-section {
+      position: relative;
+      isolation: isolate;
       padding-block: 0.85rem clamp(3.5rem, 6vw, 5rem);
+      transition: padding-block 420ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .demo-section > .full-pad {
+      position: relative;
+      z-index: 1;
+      transition: padding-inline 420ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Subtle Dot Movement Canvas — scoped strictly to #demo edit area */
+    .demo-dots-canvas {
+      position: absolute;
+      inset-inline: 0;
+      inset-block-start: -76px;
+      inset-block-end: 0;
+      inline-size: 100%;
+      block-size: calc(100% + 76px);
+      z-index: 0;
+      pointer-events: none;
+      -webkit-mask-image: linear-gradient(
+        to bottom,
+        transparent 0px,
+        rgba(0, 0, 0, 0.85) 68px,
+        #000 120px,
+        #000 calc(100% - 44px),
+        transparent 100%
+      );
+      mask-image: linear-gradient(
+        to bottom,
+        transparent 0px,
+        rgba(0, 0, 0, 0.85) 68px,
+        #000 120px,
+        #000 calc(100% - 44px),
+        transparent 100%
+      );
+    }
+
+    /* Give the preview frame gentle studio-mat breathing room when editing in Demo Mode */
+    @media (min-width: 768px) {
+      body.in-demo-mode.editor-docked .demo-section {
+        padding-block: 1.5rem clamp(4.25rem, 7vw, 5.75rem);
+      }
+
+      body.in-demo-mode.editor-docked .demo-section > .full-pad {
+        padding-inline: clamp(2rem, 4vw, 3.5rem);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .demo-section,
+      .demo-section > .full-pad {
+        transition-duration: 120ms;
+      }
+    }
+
+    /* WCAG 2.2.2 subtle pause/play control in Theme Properties footer */
+    .editor-foot {
+      flex-wrap: nowrap;
+      gap: 0.65rem;
+    }
+
+    .editor-reset {
+      white-space: nowrap;
+    }
+
+    .editor-foot-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-inline-size: 0;
+    }
+
+    .editor-foot:has(.dots-motion-btn:not([hidden])) .editor-foot-hint {
+      display: none;
+    }
+
+    .dots-motion-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      padding: 0.32rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid var(--ed-border-strong);
+      background: var(--ed-field);
+      color: var(--ed-muted);
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: color 150ms ease, border-color 150ms ease, background-color 150ms ease;
+    }
+
+    .dots-motion-btn:hover {
+      color: var(--ed-text);
+      border-color: var(--ed-accent);
+      background: var(--ed-accent-soft);
+    }
+
+    .dots-motion-btn svg {
+      inline-size: 11px;
+      block-size: 11px;
+      flex: none;
     }
 
     /* In-page Demo Heading: visible above preview, smoothly transitions up into header in Demo Mode */
@@ -3232,6 +3337,7 @@
 
     <!-- Full-Width Interactive Theme Preview -->
     <section id="demo" class="demo-section" aria-labelledby="demoHeading">
+      <canvas class="demo-dots-canvas" id="demoDotsCanvas" aria-hidden="true"></canvas>
       <div class="full-pad">
         <h2 class="section-center-label demo-inpage-heading" id="demoHeading">Interactive Theme Preview</h2>
         <div class="demo-frame" id="demoFrame" data-surface="web">
@@ -4014,7 +4120,14 @@
 
       <div class="editor-foot">
         <button class="editor-reset" id="resetPropsBtn" type="button">Reset Defaults</button>
-        <span style="font-size:0.76rem;color:var(--muted);">Live CSS tokens</span>
+        <div class="editor-foot-meta">
+          <button class="dots-motion-btn" id="dotsMotionToggle" type="button" hidden aria-label="Pause subtle background dots">
+            <svg class="dots-icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+            <svg class="dots-icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden><polygon points="6,4 20,12 6,20"/></svg>
+            <span id="dotsMotionLabel">Pause dots</span>
+          </button>
+          <span class="editor-foot-hint" style="font-size:0.76rem;color:var(--muted);white-space:nowrap;">Live CSS tokens</span>
+        </div>
       </div>
     </div>
   </dialog>
@@ -4262,6 +4375,7 @@
         }
         editorMode = 'closed';
         syncThemesToggleUI(false);
+        syncDemoDots();
         setTimeout(drawMindmapLines, 300);
       }
 
@@ -4297,6 +4411,7 @@
         }
         syncThemesToggleUI(true);
         syncPlatformThumb();
+        syncDemoDots();
       }
 
       function toggleEditor() {
@@ -4664,6 +4779,7 @@
         if (!inDemo && editorMode === 'docked') {
           closeEditor();
         }
+        syncDemoDots();
       }
 
       /* Dynamic 2-Level SVG Bezier Connectors: Hub -> Group Nodes -> Compact Items */
@@ -4781,10 +4897,327 @@
         });
       });
 
+      /* =========================================================================
+         Subtle Canvas Dot Field (Clean-room 3D Perlin gradient noise)
+         Gradually fades in strictly inside #demo when Demo Mode + Theme Properties
+         sidebar are active; gradually fades out and halts rAF when toggled off.
+         ========================================================================= */
+      var dotsCanvas = document.getElementById('demoDotsCanvas');
+      var dotsCtx = dotsCanvas ? dotsCanvas.getContext('2d') : null;
+      var dotsMotionBtn = document.getElementById('dotsMotionToggle');
+      var dotsMotionLabel = document.getElementById('dotsMotionLabel');
+      var dotsIconPause = dotsMotionBtn ? dotsMotionBtn.querySelector('.dots-icon-pause') : null;
+      var dotsIconPlay = dotsMotionBtn ? dotsMotionBtn.querySelector('.dots-icon-play') : null;
+
+      /* Deterministic 3D Perlin gradient noise (clean-room improved Perlin math) */
+      var PERM = new Uint8Array(512);
+      (function initPerm() {
+        var p = new Uint8Array(256);
+        for (var i = 0; i < 256; i++) p[i] = i;
+        var seed = 1337;
+        for (var j = 255; j > 0; j--) {
+          seed = (seed * 16807) % 2147483647;
+          var k = seed % (j + 1);
+          var tmp = p[j];
+          p[j] = p[k];
+          p[k] = tmp;
+        }
+        for (var m = 0; m < 512; m++) PERM[m] = p[m & 255];
+      })();
+
+      function fade(t) { return t * t * t * (t * (t * 6 - 15) + 10); }
+      function lerp(a, b, t) { return a + t * (b - a); }
+      function grad3(hash, x, y, z) {
+        var h = hash & 15;
+        var u = h < 8 ? x : y;
+        var v = h < 4 ? y : (h === 12 || h === 14 ? x : z);
+        return ((h & 1) === 0 ? u : -u) + ((h & 2) === 0 ? v : -v);
+      }
+
+      function noise3(x, y, z) {
+        var X = Math.floor(x) & 255;
+        var Y = Math.floor(y) & 255;
+        var Z = Math.floor(z) & 255;
+        x -= Math.floor(x);
+        y -= Math.floor(y);
+        z -= Math.floor(z);
+        var u = fade(x);
+        var v = fade(y);
+        var w = fade(z);
+        var A = PERM[X] + Y;
+        var AA = PERM[A] + Z;
+        var AB = PERM[A + 1] + Z;
+        var B = PERM[X + 1] + Y;
+        var BA = PERM[B] + Z;
+        var BB = PERM[B + 1] + Z;
+        return lerp(
+          lerp(
+            lerp(grad3(PERM[AA], x, y, z), grad3(PERM[BA], x - 1, y, z), u),
+            lerp(grad3(PERM[AB], x, y - 1, z), grad3(PERM[BB], x - 1, y - 1, z), u),
+            v
+          ),
+          lerp(
+            lerp(grad3(PERM[AA + 1], x, y, z - 1), grad3(PERM[BA + 1], x - 1, y, z - 1), u),
+            lerp(grad3(PERM[AB + 1], x, y - 1, z - 1), grad3(PERM[BB + 1], x - 1, y - 1, z - 1), u),
+            v
+          ),
+          w
+        );
+      }
+
+      function hexToRgb(hex) {
+        var clean = String(hex || '#25962b').replace('#', '').trim();
+        if (clean.length === 3) {
+          clean = clean[0] + clean[0] + clean[1] + clean[1] + clean[2] + clean[2];
+        }
+        var num = parseInt(clean, 16);
+        if (Number.isNaN(num)) return [37, 150, 43];
+        return [(num >> 16) & 255, (num >> 8) & 255, num & 255];
+      }
+
+      var dotsState = {
+        targetPresence: 0,
+        presence: 0,
+        motionBlend: 0,
+        userPaused: false,
+        rafId: 0,
+        lastTs: 0,
+        elapsed: 0,
+        w: 0,
+        h: 0,
+        dpr: 1,
+        points: []
+      };
+
+      var DOT_SPACING = 15;
+      var DOT_RADIUS = 1.4;
+      var FLOW_RADIUS = 5.6;
+
+      function rebuildDotGrid() {
+        if (!dotsCanvas) return;
+        var rect = dotsCanvas.getBoundingClientRect();
+        var w = Math.max(1, Math.round(rect.width));
+        var h = Math.max(1, Math.round(rect.height));
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        if (w === dotsState.w && h === dotsState.h && dpr === dotsState.dpr && dotsState.points.length) {
+          return;
+        }
+        dotsState.w = w;
+        dotsState.h = h;
+        dotsState.dpr = dpr;
+        dotsCanvas.width = Math.round(w * dpr);
+        dotsCanvas.height = Math.round(h * dpr);
+
+        var pts = [];
+        var offsetX = (w % DOT_SPACING) * 0.5;
+        var offsetY = (h % DOT_SPACING) * 0.5;
+        for (var y = offsetY; y <= h + DOT_SPACING; y += DOT_SPACING) {
+          for (var x = offsetX; x <= w + DOT_SPACING; x += DOT_SPACING) {
+            pts.push(x, y);
+          }
+        }
+        dotsState.points = pts;
+      }
+
+      function getDotsPalette() {
+        var mode = resolvedMode();
+        var dark = mode === 'dark';
+        var neutral = dark ? [156, 174, 162] : [68, 86, 73];
+        var themeDef = THEMES[state.theme] && THEMES[state.theme][mode];
+        var activeAccent = state.accentOverride || (themeDef ? themeDef.accent : '#25962b');
+        var accent = hexToRgb(activeAccent);
+        /* Harmonize subtly with active theme accent (~30% tint) while staying calm and unobtrusive */
+        var r = Math.round(neutral[0] * 0.70 + accent[0] * 0.30);
+        var g = Math.round(neutral[1] * 0.70 + accent[1] * 0.30);
+        var b = Math.round(neutral[2] * 0.70 + accent[2] * 0.30);
+        return {
+          rgb: r + ',' + g + ',' + b,
+          minAlpha: dark ? 0.14 : 0.13,
+          maxAlpha: dark ? 0.44 : 0.38
+        };
+      }
+
+      function drawDotsFrame() {
+        if (!dotsCtx || !dotsState.w || !dotsState.h) return;
+        var ctx = dotsCtx;
+        var dpr = dotsState.dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, dotsState.w, dotsState.h);
+
+        if (dotsState.presence <= 0.002) return;
+
+        var palette = getDotsPalette();
+        var pts = dotsState.points;
+        var t = dotsState.elapsed;
+        var p = dotsState.presence;
+        var m = dotsState.motionBlend;
+        var scale = 0.0038;
+        var minA = palette.minAlpha;
+        var spanA = palette.maxAlpha - minA;
+        var rgb = palette.rgb;
+
+        for (var i = 0; i < pts.length; i += 2) {
+          var gx = pts[i];
+          var gy = pts[i + 1];
+          var n = noise3(gx * scale, gy * scale, t * 0.14);
+          var wave = 0.5 + 0.5 * Math.sin(t * 0.52 + gx * 0.0075 + gy * 0.0055 + n * 2.5);
+          var angle = n * Math.PI * 2.6;
+          var dist = FLOW_RADIUS * (0.42 + 0.58 * wave) * m;
+          var px = gx + Math.cos(angle) * dist;
+          var py = gy + Math.sin(angle) * dist;
+          var radius = DOT_RADIUS * (0.82 + 0.34 * wave);
+          var alpha = (minA + spanA * wave) * p;
+
+          ctx.fillStyle = 'rgba(' + rgb + ',' + alpha.toFixed(3) + ')';
+          ctx.beginPath();
+          ctx.arc(px, py, radius, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      function stopDotsLoop() {
+        if (dotsState.rafId) {
+          cancelAnimationFrame(dotsState.rafId);
+          dotsState.rafId = 0;
+        }
+        dotsState.lastTs = 0;
+      }
+
+      function tickDots(ts) {
+        dotsState.rafId = 0;
+        if (document.hidden) {
+          dotsState.lastTs = 0;
+          return;
+        }
+
+        if (!dotsState.lastTs) dotsState.lastTs = ts;
+        var dt = Math.min(Math.max((ts - dotsState.lastTs) / 1000, 0.016), 0.05);
+        dotsState.lastTs = ts;
+
+        var reduced = prefersReducedMotion.matches;
+        var allowMotion = !reduced && !dotsState.userPaused && dotsState.targetPresence > 0;
+
+        /* Gradual exponential smoothing: ~1.0s smooth emergence on open, ~0.8s gradual dissolve on close */
+        var presenceRate = reduced ? 16 : (dotsState.targetPresence > dotsState.presence ? 2.8 : 3.5);
+        dotsState.presence += (dotsState.targetPresence - dotsState.presence) * (1 - Math.exp(-dt * presenceRate));
+
+        var targetMotion = allowMotion ? 1 : 0;
+        var motionRate = targetMotion > dotsState.motionBlend ? 2.2 : 4.0;
+        dotsState.motionBlend += (targetMotion - dotsState.motionBlend) * (1 - Math.exp(-dt * motionRate));
+
+        if (dotsState.motionBlend > 0.002) {
+          dotsState.elapsed += dt * dotsState.motionBlend;
+        }
+
+        if (dotsState.targetPresence === 0 && dotsState.presence < 0.004) {
+          dotsState.presence = 0;
+          dotsState.motionBlend = 0;
+          drawDotsFrame();
+          dotsState.lastTs = 0;
+          return;
+        }
+
+        drawDotsFrame();
+
+        var presenceSettled = Math.abs(dotsState.targetPresence - dotsState.presence) < 0.003;
+        var motionSettled = Math.abs(targetMotion - dotsState.motionBlend) < 0.003;
+        if (presenceSettled) dotsState.presence = dotsState.targetPresence;
+        if (motionSettled) dotsState.motionBlend = targetMotion;
+
+        /* Keep animating while fading OR while active unpaused motion is running */
+        if (!presenceSettled || !motionSettled || (allowMotion && dotsState.presence > 0.002)) {
+          dotsState.rafId = requestAnimationFrame(tickDots);
+        } else {
+          dotsState.lastTs = 0;
+        }
+      }
+
+      function ensureDotsLoop() {
+        if (!dotsCtx || document.hidden) return;
+        if (!dotsState.rafId) {
+          dotsState.lastTs = 0;
+          dotsState.rafId = requestAnimationFrame(tickDots);
+        }
+      }
+
+      function syncDotsMotionControl(active) {
+        if (!dotsMotionBtn || !dotsMotionLabel) return;
+        var showCtrl = active && !prefersReducedMotion.matches;
+        dotsMotionBtn.hidden = !showCtrl;
+        var paused = dotsState.userPaused;
+        dotsMotionLabel.textContent = paused ? 'Play dots' : 'Pause dots';
+        dotsMotionBtn.setAttribute('aria-label', paused ? 'Play subtle background dots' : 'Pause subtle background dots');
+        if (dotsIconPause) dotsIconPause.hidden = paused;
+        if (dotsIconPlay) dotsIconPlay.hidden = !paused;
+      }
+
+      function syncDemoDots() {
+        if (!dotsCanvas || !demoSection) return;
+        var inDemo = document.body.classList.contains('in-demo-mode');
+        var sidebarOpen = Boolean(dialog && dialog.open);
+        var active = inDemo && sidebarOpen;
+
+        demoSection.classList.toggle('is-dots-active', active);
+        dotsState.targetPresence = active ? 1 : 0;
+        syncDotsMotionControl(active);
+
+        if (active) {
+          rebuildDotGrid();
+          ensureDotsLoop();
+        } else if (dotsState.presence > 0.002) {
+          ensureDotsLoop();
+        }
+      }
+
+      if (dotsMotionBtn) {
+        dotsMotionBtn.addEventListener('click', function () {
+          dotsState.userPaused = !dotsState.userPaused;
+          syncDotsMotionControl(dotsState.targetPresence > 0);
+          ensureDotsLoop();
+        });
+      }
+
+      if (dotsCanvas && typeof ResizeObserver !== 'undefined') {
+        var dotsResizeObserver = new ResizeObserver(function () {
+          if (dotsState.targetPresence > 0 || dotsState.presence > 0.002) {
+            rebuildDotGrid();
+            drawDotsFrame();
+          }
+        });
+        dotsResizeObserver.observe(demoSection);
+      }
+
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) {
+          stopDotsLoop();
+        } else if (dotsState.targetPresence > 0 || dotsState.presence > 0.002) {
+          ensureDotsLoop();
+        }
+      });
+
+      if (typeof prefersReducedMotion.addEventListener === 'function') {
+        prefersReducedMotion.addEventListener('change', function () {
+          syncDotsMotionControl(dotsState.targetPresence > 0);
+          if (dotsState.presence > 0.002) {
+            ensureDotsLoop();
+          }
+        });
+      }
+
+      /* Repaint dots immediately whenever theme preset, accent, or light/dark changes */
+      var origRenderTheme = renderTheme;
+      renderTheme = function () {
+        origRenderTheme();
+        if (dotsState.presence > 0.002) {
+          drawDotsFrame();
+        }
+      };
+
       renderTheme();
       requestAnimationFrame(function () {
         selectPlatform('web');
         drawMindmapLines();
+        syncDemoDots();
       });
     })();
   </script>
