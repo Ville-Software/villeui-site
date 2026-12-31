@@ -62,17 +62,17 @@
       --page-pad: clamp(1.25rem, 3.2vw, 2.75rem);
       --editor-w: 350px;
 
-      /* Live Demo Theme Tokens (Default: ville light) */
+      /* Live Demo Theme Tokens (Default: clean light, 4px radius, elevated depth) */
       --pv-bg: #ffffff;
-      --pv-panel: #f7faf7;
+      --pv-panel: #f7f8fa;
       --pv-control-bg: #ffffff;
-      --pv-border: #dce5dd;
-      --pv-text: #161b17;
-      --pv-muted: #526055;
-      --pv-accent: #1b7420;
+      --pv-border: #cbd5e1;
+      --pv-text: #111827;
+      --pv-muted: #4b5563;
+      --pv-accent: #0f766e;
       --pv-accent-fg: #ffffff;
-      --pv-radius: 12px;
-      --pv-ctrl-radius: 8px;
+      --pv-radius: 8px;
+      --pv-ctrl-radius: 4px;
       --pv-shadow: 0 14px 36px -14px rgba(16, 24, 18, 0.14), 0 1px 3px rgba(16, 24, 18, 0.06);
       --pv-btn-shadow: none;
       --pv-pad: 1.25rem;
@@ -573,6 +573,17 @@
       display: none;
     }
 
+    @property --themes-border-angle {
+      syntax: "<angle>";
+      initial-value: 0deg;
+      inherits: false;
+    }
+
+    @keyframes themesRainbowSpin {
+      from { --themes-border-angle: 0deg; }
+      to { --themes-border-angle: 360deg; }
+    }
+
     .nav-themes-btn {
       display: none;
       color: var(--text);
@@ -586,14 +597,50 @@
       display: inline-flex;
     }
 
-    .nav-themes-btn:hover,
-    .nav-themes-btn.is-active {
-      background: var(--emerald-soft);
-      color: var(--emerald);
-      border-color: color-mix(in oklab, var(--emerald) 42%, transparent);
+    .site-header.is-demo-mode .nav-themes-btn:not(.is-active) {
+      border: 1.75px solid transparent;
+      background:
+        linear-gradient(var(--surface), var(--surface)) padding-box,
+        conic-gradient(
+          from var(--themes-border-angle),
+          #25962b 0deg,
+          #0ea5e9 65deg,
+          #6366f1 130deg,
+          #a855f7 195deg,
+          #ec4899 255deg,
+          #f59e0b 310deg,
+          #25962b 360deg
+        ) border-box;
+      box-shadow: 0 2px 10px -4px rgba(99, 102, 241, 0.24);
     }
 
-    .nav-themes-btn.is-active {
+    @media (prefers-reduced-motion: no-preference) {
+      .site-header.is-demo-mode .nav-themes-btn:not(.is-active) {
+        animation: themesRainbowSpin 6s linear infinite;
+      }
+    }
+
+    .site-header.is-demo-mode .nav-themes-btn:not(.is-active):hover {
+      background:
+        linear-gradient(var(--surface-soft), var(--surface-soft)) padding-box,
+        conic-gradient(
+          from var(--themes-border-angle),
+          #25962b 0deg,
+          #0ea5e9 65deg,
+          #6366f1 130deg,
+          #a855f7 195deg,
+          #ec4899 255deg,
+          #f59e0b 310deg,
+          #25962b 360deg
+        ) border-box;
+      color: var(--text);
+    }
+
+    .nav-themes-btn.is-active,
+    .nav-themes-btn.is-active:hover {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border: 1px solid color-mix(in oklab, var(--emerald) 42%, transparent);
       box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.08);
     }
 
@@ -604,21 +651,6 @@
       background: var(--pv-accent);
       box-shadow: 0 0 0 2px color-mix(in oklab, var(--pv-accent) 26%, transparent);
       flex: none;
-    }
-
-    @keyframes themeDotPulse {
-      0%, 100% {
-        box-shadow: 0 0 0 2px color-mix(in oklab, var(--pv-accent) 26%, transparent),
-                    0 0 6px 0 color-mix(in oklab, var(--pv-accent) 35%, transparent);
-      }
-      50% {
-        box-shadow: 0 0 0 5px color-mix(in oklab, var(--pv-accent) 16%, transparent),
-                    0 0 12px 2px color-mix(in oklab, var(--pv-accent) 55%, transparent);
-      }
-    }
-
-    .site-header.is-demo-mode .active-swatch-dot {
-      animation: themeDotPulse 2.4s ease-in-out infinite;
     }
 
     /* Centered Hero with Flowing Contour Lines */
@@ -1068,8 +1100,8 @@
       transform: translateY(10px) scale(0.97);
       pointer-events: none;
       transition:
-        opacity 600ms cubic-bezier(0.22, 1, 0.36, 1) 120ms,
-        transform 600ms cubic-bezier(0.22, 1, 0.36, 1) 120ms,
+        opacity 420ms cubic-bezier(0.22, 1, 0.36, 1) 40ms,
+        transform 420ms cubic-bezier(0.22, 1, 0.36, 1) 40ms,
         background-color 160ms ease,
         border-color 160ms ease,
         box-shadow 160ms ease;
@@ -2659,12 +2691,11 @@
       gap: 0.55rem;
     }
 
-    .editor-head-dot {
-      inline-size: 8px;
-      block-size: 8px;
-      border-radius: 999px;
-      background: var(--ed-accent);
-      box-shadow: 0 0 0 3px var(--ed-accent-soft);
+    .editor-head-logo {
+      inline-size: 20px;
+      block-size: 20px;
+      display: block;
+      flex: none;
     }
 
     .editor-head h2 {
@@ -3358,7 +3389,7 @@
                 <span class="browser-newtab" aria-hidden="true">+</span>
               </div>
               <div class="browser-tabstrip-meta">
-                <span class="demo-chip js-pv-title">Ville Theme</span>
+                <span class="demo-chip js-pv-title">Clean Theme</span>
                 <span class="demo-chip js-pv-tier">Core MIT</span>
               </div>
             </div>
@@ -3384,7 +3415,7 @@
                 <span class="dot-min"></span>
                 <span class="dot-max"></span>
               </span>
-              <span class="demo-app-title js-pv-title">Ville Theme</span>
+              <span class="demo-app-title js-pv-title">Clean Theme</span>
               <span class="demo-chip">Desktop</span>
               <span class="demo-chip js-pv-tier">Core MIT</span>
             </div>
@@ -3403,7 +3434,7 @@
               </span>
               <span class="demo-app-title">Mobile OS Simulator</span>
               <span class="demo-chip">390 &times; 844</span>
-              <span class="demo-chip js-pv-title">Ville Theme</span>
+              <span class="demo-chip js-pv-title">Clean Theme</span>
               <span class="demo-chip js-pv-tier">Core MIT</span>
             </div>
             <div class="demo-top-right">
@@ -3517,7 +3548,7 @@
                       <div>
                         <h3>Workspace Dashboard</h3>
                         <p class="pv-page-sub" id="pvCaption">
-                          Original mineral-neutral surfaces with calm green accents — balanced for everyday web apps.
+                          Airy editorial simplicity paired with crisp borders and calm elevated depth.
                         </p>
                       </div>
                       <div class="pv-filter-pills" role="group" aria-label="Time range">
@@ -3551,8 +3582,8 @@
                         </div>
                         <div class="pv-kpi-val" id="kpiFavCount">2</div>
                         <div class="pv-kpi-meta">
-                          <span class="pv-mini-pill">Theme: <strong id="kpiTheme">ville</strong></span>
-                          <span class="pv-mini-pill">Radius: <strong id="kpiRadius">8px</strong></span>
+                          <span class="pv-mini-pill">Theme: <strong id="kpiTheme">clean</strong></span>
+                          <span class="pv-mini-pill">Radius: <strong id="kpiRadius">4px</strong></span>
                         </div>
                       </div>
 
@@ -4006,14 +4037,14 @@
     <div class="editor-shell">
       <div class="editor-head">
         <div class="editor-head-title">
-          <span class="editor-head-dot" aria-hidden="true"></span>
+          <img class="editor-head-logo" src="./assets/villeui_logo_multitheme.svg" alt="" width="20" height="20" aria-hidden="true" />
           <h2 id="editorTitle">Theme Properties</h2>
         </div>
         <span class="editor-head-pill">ville</span>
       </div>
 
       <div class="editor-body">
-        <!-- 0. Target Environment (Web / Desktop / Native) -->
+        <!-- 0. Target Environment (Web / Desktop; Native hidden for now) -->
         <div class="prop-group">
           <div class="prop-label-row">
             <span>Target Surface</span>
@@ -4023,7 +4054,7 @@
             <span class="platform-thumb" id="platformThumb" aria-hidden="true"></span>
             <button class="platform-opt" type="button" data-platform="web" aria-pressed="true">Web</button>
             <button class="platform-opt" type="button" data-platform="desktop" aria-pressed="false">Desktop</button>
-            <button class="platform-opt" type="button" data-platform="native" aria-pressed="false">Native</button>
+            <button class="platform-opt" type="button" data-platform="native" aria-pressed="false" hidden>Native</button>
           </div>
         </div>
 
@@ -4044,13 +4075,13 @@
         <div class="prop-group">
           <div class="prop-label-row">
             <span>Theme Preset</span>
-            <span class="prop-val" id="presetReadout">ville</span>
+            <span class="prop-val" id="presetReadout">clean</span>
           </div>
 
           <div class="tier-sub">Core Themes (MIT)</div>
           <div class="preset-grid" role="group" aria-label="Core themes">
-            <button class="preset-chip" type="button" data-pv="ville" aria-pressed="true" style="--dot:#25962b;"><span class="preset-dot"></span>ville</button>
-            <button class="preset-chip" type="button" data-pv="clean" aria-pressed="false" style="--dot:#0d9488;"><span class="preset-dot"></span>clean</button>
+            <button class="preset-chip" type="button" data-pv="ville" aria-pressed="false" style="--dot:#25962b;"><span class="preset-dot"></span>ville</button>
+            <button class="preset-chip" type="button" data-pv="clean" aria-pressed="true" style="--dot:#0d9488;"><span class="preset-dot"></span>clean</button>
           </div>
 
           <div class="tier-sub">Ecosystem Compatibility</div>
@@ -4068,17 +4099,17 @@
         <div class="prop-group">
           <div class="prop-label-row">
             <span>Accent Color</span>
-            <span class="prop-val" id="accentReadout">#25962b</span>
+            <span class="prop-val" id="accentReadout">#0f766e</span>
           </div>
           <div class="swatch-row">
-            <button class="color-dot-btn" type="button" data-accent="#25962b" aria-label="Ville Green" style="background:#25962b;" aria-pressed="true"></button>
+            <button class="color-dot-btn" type="button" data-accent="#25962b" aria-label="Ville Green" style="background:#25962b;" aria-pressed="false"></button>
             <button class="color-dot-btn" type="button" data-accent="#0f6cbd" aria-label="Blue" style="background:#0f6cbd;" aria-pressed="false"></button>
             <button class="color-dot-btn" type="button" data-accent="#0f62fe" aria-label="Cobalt" style="background:#0f62fe;" aria-pressed="false"></button>
             <button class="color-dot-btn" type="button" data-accent="#0d9488" aria-label="Teal" style="background:#0d9488;" aria-pressed="false"></button>
             <button class="color-dot-btn" type="button" data-accent="#7c3aed" aria-label="Violet" style="background:#7c3aed;" aria-pressed="false"></button>
             <button class="color-dot-btn" type="button" data-accent="#d97706" aria-label="Amber" style="background:#d97706;" aria-pressed="false"></button>
             <button class="color-dot-btn" type="button" data-accent="#18181b" aria-label="Charcoal" style="background:#18181b;" aria-pressed="false"></button>
-            <input class="color-picker-input" id="accentPicker" type="color" value="#25962b" aria-label="Custom accent color" />
+            <input class="color-picker-input" id="accentPicker" type="color" value="#0f766e" aria-label="Custom accent color" />
           </div>
         </div>
 
@@ -4086,9 +4117,9 @@
         <div class="prop-group">
           <div class="prop-label-row">
             <label for="radiusSlider">Corner Radius</label>
-            <span class="prop-val" id="radiusReadout">8px</span>
+            <span class="prop-val" id="radiusReadout">4px</span>
           </div>
-          <input class="editor-range" id="radiusSlider" type="range" min="0" max="16" step="1" value="8" />
+          <input class="editor-range" id="radiusSlider" type="range" min="0" max="16" step="1" value="4" />
         </div>
 
         <!-- 5. Surface Depth -->
@@ -4151,8 +4182,8 @@
         },
         clean: {
           title: 'Clean Theme', tier: 'Core MIT',
-          caption: 'Airy editorial simplicity paired with crisp raised depth and zero visual noise.',
-          radius: 8, depth: 'raised',
+          caption: 'Airy editorial simplicity paired with crisp borders and calm elevated depth.',
+          radius: 4, depth: 'elevated',
           light: { bg: '#ffffff', panel: '#f7f8fa', controlBg: '#ffffff', border: '#cbd5e1', text: '#111827', muted: '#4b5563', accent: '#0f766e', accentFg: '#ffffff' },
           dark: { bg: '#14171c', panel: '#1b2028', controlBg: '#101318', border: '#334155', text: '#f1f5f9', muted: '#94a3b8', accent: '#2dd4bf', accentFg: '#042f2e' }
         },
@@ -4201,10 +4232,10 @@
       };
 
       var state = {
-        theme: 'ville',
+        theme: 'clean',
         modePref: document.documentElement.dataset.theme || 'system',
         accentOverride: null,
-        radius: 8,
+        radius: 4,
         depth: 'elevated',
         density: 'default'
       };
@@ -4319,6 +4350,8 @@
       }
 
       function selectPlatform(key) {
+        var targetBtn = platBtns.find(function (b) { return b.dataset.platform === key && !b.hidden; });
+        if (!targetBtn) key = 'web';
         platBtns.forEach(function (b) {
           var isMatch = b.dataset.platform === key;
           b.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
@@ -4852,8 +4885,10 @@
         var groupNode = grp.querySelector('.mm-group-node');
         if (groupNode) {
           groupNode.addEventListener('mouseenter', function () {
+            revealEcoCta();
             (mmGroupPaths[key] || []).forEach(function (p) { p.classList.add('is-highlight'); });
           });
+          groupNode.addEventListener('click', revealEcoCta);
           groupNode.addEventListener('mouseleave', function () {
             (mmGroupPaths[key] || []).forEach(function (p) { p.classList.remove('is-highlight'); });
           });
@@ -4877,6 +4912,11 @@
           item.addEventListener('blur', unhiItem);
         });
       });
+
+      if (mmHub) {
+        mmHub.addEventListener('mouseenter', revealEcoCta);
+        mmHub.addEventListener('click', revealEcoCta);
+      }
 
       window.addEventListener('scroll', updateHeaderMode, { passive: true });
       appMainPane.addEventListener('scroll', updateHeaderMode, { passive: true });
