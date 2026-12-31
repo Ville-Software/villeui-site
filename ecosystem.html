@@ -813,17 +813,17 @@
         <span>@villeui/core v1.0.2 Guadalupe · Status Board</span>
       </div>
       <h1>Ville UI Ecosystem</h1>
-      <p>Tools, build integrations, rendering targets, and governance services built around Zero-Compiler ES2025 &amp; Baseline Web Standards — with release status and major/minor compatibility targets.</p>
+      <p>Tools, build integrations, rendering targets, and governance services built around Zero-Compiler ES2025 Single Page Applications &amp; Baseline Web Standards — with release status and major/minor compatibility targets.</p>
 
       <div class="status-board-bar" role="group" aria-label="Filter ecosystem items by v1.0 status">
         <button class="status-filter" type="button" data-filter="all" aria-pressed="true">
           <span>All</span>
-          <span class="filter-count" id="count-all">17</span>
+          <span class="filter-count" id="count-all">18</span>
         </button>
         <button class="status-filter" type="button" data-filter="ready" aria-pressed="false">
           <span class="status-dot dot-ready" aria-hidden="true"></span>
           <span>v1.0 Ready</span>
-          <span class="filter-count" id="count-ready">15</span>
+          <span class="filter-count" id="count-ready">16</span>
         </button>
         <button class="status-filter" type="button" data-filter="in-progress" aria-pressed="false">
           <span class="status-dot dot-progress" aria-hidden="true"></span>
@@ -859,9 +859,28 @@
     <section class="category" id="rendering" aria-labelledby="cat-rendering">
       <div class="category-head">
         <h2 id="cat-rendering">Rendering</h2>
-        <span class="category-count" data-total="2">02</span>
+        <span class="category-count" data-total="3">03</span>
       </div>
       <div class="board-grid">
+        <article class="tool-card" data-status="ready" style="--ic: light-dark(#15803d, #4ade80);">
+          <svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M9 9v11"/></svg>
+          <div class="tool-head">
+            <div class="tool-title-wrap">
+              <h3>SPA (Single Page Applications)</h3>
+              <span class="ver-tag">v1.0.0</span>
+            </div>
+            <span class="status-pill status-ready"><span class="status-dot" aria-hidden="true"></span>v1.0 Ready</span>
+          </div>
+          <p>Primary rendering architecture: stateful client-side web applications mounted via <code>Application</code>, <code>AppShell</code>, or <code>InlineRoot</code> with OOP layouts, reactive <code>.bind()</code>, and zero virtual DOM diffing.</p>
+          <div class="tool-deps" aria-label="Compatibility targets">
+            <span class="dep-label">Stack</span>
+            <span class="dep-chip">Standalone Root</span>
+            <span class="dep-chip">AppShell</span>
+            <span class="dep-chip">Reactive .bind()</span>
+            <span class="dep-chip">InlineRoot</span>
+          </div>
+        </article>
+
         <article class="tool-card" data-status="ready" style="--ic: light-dark(#0284c7, #38bdf8);">
           <svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><path d="M6 6.5h.01M6 17.5h.01"/></svg>
           <div class="tool-head">

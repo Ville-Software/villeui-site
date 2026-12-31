@@ -4,21 +4,21 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="light dark" />
-  <title>Ville UI — Pure ES2025 JavaScript UI Built on Semantic HTML5 &amp; Modern CSS</title>
-  <meta name="description" content="Pure ES2025 JavaScript UI built on Semantic HTML5, modern CSS, and W3C Baseline Web APIs — zero JSX, zero virtual DOM diffing, zero mandatory build toolchain, and 8 switchable themes." />
+  <title>Ville UI — Pure ES2025 JavaScript SPA UI Built on Semantic HTML5 &amp; Modern CSS</title>
+  <meta name="description" content="Build Single Page Applications (SPAs) with pure ES2025 JavaScript, Semantic HTML5, modern CSS, and W3C Baseline Web APIs — zero JSX, zero virtual DOM diffing, zero mandatory build toolchain, and 8 switchable themes." />
   <link rel="canonical" href="https://villeui.com/" />
   <meta property="og:site_name" content="Ville UI" />
-  <meta property="og:title" content="Ville UI — Pure ES2025 JavaScript UI Built on Semantic HTML5 &amp; Modern CSS" />
-  <meta property="og:description" content="Pure ES2025 JavaScript UI built on Semantic HTML5, modern CSS, and W3C Baseline Web APIs — zero JSX, zero virtual DOM diffing, zero mandatory build toolchain, and 8 switchable themes." />
+  <meta property="og:title" content="Ville UI — Pure ES2025 JavaScript SPA UI Built on Semantic HTML5 &amp; Modern CSS" />
+  <meta property="og:description" content="Build Single Page Applications (SPAs) with pure ES2025 JavaScript, Semantic HTML5, modern CSS, and W3C Baseline Web APIs — zero JSX, zero virtual DOM diffing, zero mandatory build toolchain, and 8 switchable themes." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://villeui.com/" />
   <meta property="og:image" content="https://villeui.com/assets/og-villeui.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Ville UI — Pure ES2025 JavaScript UI built on Semantic HTML5 and Modern CSS" />
+  <meta property="og:image:alt" content="Ville UI — Pure ES2025 JavaScript SPA UI built on Semantic HTML5 and Modern CSS" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Ville UI — Pure ES2025 JavaScript UI Built on Semantic HTML5 &amp; Modern CSS" />
-  <meta name="twitter:description" content="Pure ES2025 JavaScript UI built on Semantic HTML5, modern CSS, and W3C Baseline Web APIs — zero JSX, zero virtual DOM diffing, zero mandatory build toolchain, and 8 switchable themes." />
+  <meta name="twitter:title" content="Ville UI — Pure ES2025 JavaScript SPA UI Built on Semantic HTML5 &amp; Modern CSS" />
+  <meta name="twitter:description" content="Build Single Page Applications (SPAs) with pure ES2025 JavaScript, Semantic HTML5, modern CSS, and W3C Baseline Web APIs — zero JSX, zero virtual DOM diffing, zero mandatory build toolchain, and 8 switchable themes." />
   <meta name="twitter:image" content="https://villeui.com/assets/og-villeui.png" />
   <link rel="icon" type="image/svg+xml" href="./assets/villeui_logo.svg" />
   <script>
@@ -690,10 +690,11 @@
 
     .hero-sub {
       margin: 0.9rem auto 0;
-      max-inline-size: 600px;
+      max-inline-size: 630px;
       font-size: 1rem;
       color: var(--muted);
       line-height: 1.6;
+      text-wrap: balance;
     }
 
     /* Hero Action Row: Ville-style rounded pill buttons */
@@ -3162,7 +3163,7 @@
         <div class="hero-inner">
           <h1>UI built to last, look sharp and fit in &mdash; in the good way.</h1>
           <p class="hero-sub">
-            Pure ES2025 JavaScript, Semantic HTML5, and modern CSS &mdash; zero JSX, zero virtual DOM diffing, and zero mandatory build toolchain. Switch visual design systems whenever your product needs a new home.
+            Build Single Page Applications with pure ES2025 JavaScript, Semantic HTML5, and modern CSS &mdash; zero JSX, zero virtual DOM diffing, and zero mandatory build toolchain. Switch visual design systems whenever your product needs a new home.
           </p>
 
           <div class="hero-controls">
@@ -3192,6 +3193,10 @@
                 <span class="mm-group-dot" aria-hidden="true"></span>
               </div>
               <div class="mm-items">
+                <div class="mm-item" tabindex="0" data-desc="Primary model: stateful Single Page Applications built with OOP layouts, reactive .bind(), and zero virtual DOM diffing." style="--ic: light-dark(#15803d, #4ade80);">
+                  <svg class="mm-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M9 9v11"/></svg>
+                  <span>SPA</span>
+                </div>
                 <div class="mm-item" tabindex="0" data-desc="Headless Node.js server rendering via @villeui/core/ssr with zero browser overhead." style="--ic: light-dark(#0284c7, #38bdf8);">
                   <svg class="mm-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><path d="M6 6.5h.01M6 17.5h.01"/></svg>
                   <span>SSR</span>
