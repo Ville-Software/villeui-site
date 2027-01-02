@@ -1259,13 +1259,13 @@ html[data-ville-theme] .docs-main .ville-badge[data-variant="filled"][data-sever
   background-color: #f59f00;
   color: #18181b;
 }
-html[data-ville-theme][data-mantine-color-scheme="dark"] .docs-main .ville-btn[data-variant="filled"],
-html[data-ville-theme].dark .docs-main .ville-btn[data-variant="filled"] {
+html[data-ville-theme="ville"][data-mantine-color-scheme="dark"] .docs-main .ville-btn[data-variant="filled"],
+html[data-ville-theme="ville"].dark .docs-main .ville-btn[data-variant="filled"] {
   background-color: #1f7a24;
   color: #ffffff;
 }
-html[data-ville-theme][data-mantine-color-scheme="dark"] .docs-main .ville-btn[data-variant="filled"]:hover:not(:disabled),
-html[data-ville-theme].dark .docs-main .ville-btn[data-variant="filled"]:hover:not(:disabled) {
+html[data-ville-theme="ville"][data-mantine-color-scheme="dark"] .docs-main .ville-btn[data-variant="filled"]:hover:not(:disabled),
+html[data-ville-theme="ville"].dark .docs-main .ville-btn[data-variant="filled"]:hover:not(:disabled) {
   background-color: #18631d;
 }
 
